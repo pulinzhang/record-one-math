@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../css/site.css?v=4">
     <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
-    <title>互为反函数 · 记一数学</title>
+    <title>互为反函数图像示例 · 记一数学</title>
     <script>
         window.MathJax = {
             tex: {
@@ -61,7 +61,7 @@
     <div class="container">
         <header>
             <div class="section-kicker">方法</div>
-            <h1>互为反函数</h1>
+            <h1>互为反函数图像示例</h1>
             <p>图象关于 \(y=x\) 对称：\((a,b)\) 换成 \((b,a)\)。</p>
             <p>左边指数和对数是一对，中间 \(x^2\) 先留下 \(x\ge 0\)，右边每条的反函数都是自己。</p>
             <div class="badge-group">
@@ -150,14 +150,40 @@
                 return { name: "", size: 3.2, face: "o", fillColor: color, strokeColor: "#fff", strokeWidth: 1.5, fixed: true, highlight: false, showInfobox: false, withLabel: false };
             }
 
+            var mathLabels = [];
+
             function say(b, x, y, text, color, size) {
                 var opts = Object.assign({ strokeColor: color }, label);
                 if (size) {
                     opts.fontSize = size;
                     opts.cssStyle = label.cssStyle + ";background:rgba(255,255,255,.9);padding:0 3px";
                 }
-                if (text.indexOf("<") !== -1) opts.display = "html";
-                b.create("text", [x, y, text], opts);
+                if (text.indexOf("<") !== -1 || text.indexOf("\\(") !== -1) opts.display = "html";
+                if (text.indexOf("\\(") !== -1) opts.useMathJax = true;
+                var t = b.create("text", [x, y, text], opts);
+                if (opts.useMathJax) mathLabels.push({ node: t.rendNode, color: color });
+                return t;
+            }
+
+            function paintFormula(item) {
+                var node = item.node;
+                if (!node) return;
+                node.style.color = item.color;
+                node.querySelectorAll("svg, svg *").forEach(function (el) {
+                    if (el.getAttribute && el.getAttribute("fill") && el.getAttribute("fill") !== "none") {
+                        el.setAttribute("fill", "currentColor");
+                    }
+                    if (el.getAttribute && el.getAttribute("stroke") && el.getAttribute("stroke") !== "none") {
+                        el.setAttribute("stroke", "currentColor");
+                    }
+                });
+            }
+
+            function typesetFormulas() {
+                if (!mathLabels.length || !window.MathJax || !MathJax.typesetPromise) return;
+                MathJax.typesetPromise(mathLabels.map(function (item) { return item.node; })).then(function () {
+                    mathLabels.forEach(paintFormula);
+                });
             }
 
             function inside(y, L, T) {
@@ -181,11 +207,11 @@
                 b1.create("segment", [[1, 2], [2, 1]], { strokeColor: blueD, strokeWidth: 1.5, dash: 2, highlight: false });
                 b1.create("point", [1, 2], dot(blueD));
                 b1.create("point", [2, 1], dot(blueL));
-                say(b1, 1.28, 2.78, "y=2<sup>x</sup>", blueD, 18);
-                say(b1, 3.2, 1.95, "y=log₂x", blueL, 18);
+                say(b1, 0.28, 3.05, "y=2<sup>x</sup>", blueD, 18);
+                say(b1, 3.25, 1.2, "y=log₂x", blueL, 18);
                 say(b1, 3.55, 4.55, "y = x", yx);
-                say(b1, 0.15, 2.7, "(1, 2)", blueD);
-                say(b1, 2.25, 0.35, "(2, 1)", blueL);
+                say(b1, 0.18, 2.48, "(1, 2)", blueD);
+                say(b1, 2.2, 0.66, "(2, 1)", blueL);
                 boards.push(b1);
 
                 var b2 = board("g-pow", -1.15, 5.15);
@@ -199,11 +225,11 @@
                 b2.create("point", [0, 0], dot(greenD));
                 b2.create("point", [2, 4], dot(greenD));
                 b2.create("point", [4, 2], dot(greenL));
-                say(b2, -0.05, 2.2, "y=x² (x≥0)", greenD, 18);
-                say(b2, 2.45, 1.85, "y=√x", greenL, 18);
+                say(b2, 0.02, 3.7, "y=x² (x≥0)", greenD, 18);
+                say(b2, 2.35, 1.15, "\\(y=\\sqrt{x}\\)", greenL, 18);
                 say(b2, 3.35, 4.45, "y = x", yx);
-                say(b2, 0.7, 3.35, "(2, 4)", greenD);
-                say(b2, 4.05, 1.28, "(4, 2)", greenL);
+                say(b2, 1.1, 4.38, "(2, 4)", greenD);
+                say(b2, 4.2, 1.68, "(4, 2)", greenL);
                 boards.push(b2);
 
                 var b3 = board("g-self", -3.3, 3.5);
@@ -218,10 +244,10 @@
                 }, 0.3, 3.5], curve(orangeD));
                 b3.create("point", [2, 0.5], dot(orangeD));
                 b3.create("point", [0.5, 2], dot(orangeD));
-                say(b3, -2.2, -0.75, "y=1/x", orangeD, 18);
+                say(b3, -2.65, -1.36, "\\(y=\\dfrac{1}{x}\\)", orangeD, 18);
                 say(b3, 2.15, 2.85, "y = x", yx);
-                say(b3, 0.72, 2.45, "(1/2, 2)", orangeD);
-                say(b3, 2.2, 0.95, "(2, 1/2)", orangeD);
+                say(b3, 0.7, 2.32, "\\(\\left(\\dfrac{1}{2},\\,2\\right)\\)", orangeD);
+                say(b3, 2.22, 1.08, "\\(\\left(2,\\,\\dfrac{1}{2}\\right)\\)", orangeD);
                 boards.push(b3);
             } catch (err) {
                 failAll();
@@ -239,6 +265,13 @@
 
             function fitAll() { boards.forEach(fit); }
             requestAnimationFrame(fitAll);
+            (function waitMath(left) {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise.then(typesetFormulas);
+                    return;
+                }
+                if (left > 0) setTimeout(function () { waitMath(left - 1); }, 80);
+            })(50);
             window.addEventListener("resize", fitAll);
             window.addEventListener("beforeprint", fitAll);
         })();
