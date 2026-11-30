@@ -313,6 +313,114 @@ body.lecture .canvas-pair > .canvas-wrap {
     margin: 0;
 }
 
+body.lecture .canvas-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0 auto 0.35rem;
+    align-items: stretch;
+}
+
+body.lecture .canvas-trio > .canvas-wrap {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0 auto;
+    justify-self: center;
+    overflow: hidden;
+}
+
+body.wall .canvas-trio > .canvas-wrap {
+    padding: 0.4rem 0.35rem 0.45rem;
+}
+
+body.wall .jxgbox {
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.wall header {
+    padding: 0.75rem 1rem 0.8rem;
+    margin-bottom: 0.55rem;
+}
+
+body.wall header h1 {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+body.wall header p { font-size: 0.98rem; }
+
+body.wall .badge-group { margin-top: 0.45rem; }
+
+body.wall .card {
+    padding: 0.85rem 0.85rem 1rem;
+}
+
+body.wall .wall-name,
+body.wall .wall-sub,
+body.wall .wall-cap {
+    text-align: center;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+body.wall .wall-name {
+    font-size: 1rem;
+    margin: 0 0 0.1rem;
+    min-height: 2.4em;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+body.wall .wall-sub {
+    font-size: 0.95rem;
+    margin: 0 0 0.2rem;
+}
+
+body.wall .wall-cap {
+    font-size: 1rem;
+    margin: 0.25rem 0 0;
+}
+
+body.wall .is-blue { color: #1d4ed8; }
+body.wall .is-green { color: #166534; }
+body.wall .is-orange { color: #c2410c; }
+
+body.wall .wall-lines {
+    margin-top: 0.45rem;
+}
+
+body.wall .wall-lines p {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.12rem;
+    line-height: 1.4;
+    margin: 0.22rem 0;
+}
+
+body.wall .wall-lines .is-warn { color: #b42318; }
+
+body.wall .wall-banner {
+    margin-top: 0.4rem;
+    background: #b42318;
+    color: #fff;
+    border: 3px solid #b42318;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.28rem;
+    line-height: 1.35;
+    padding: 0.45rem 0.7rem;
+}
+
+body.wall .wall-banner mjx-container {
+    color: #fff;
+}
+
 body.lecture .handoff {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1291,7 +1399,8 @@ body.catalog .repo a:hover {
 }
 
 @media (max-width: 720px) {
-    body.lecture .canvas-pair {
+    body.lecture .canvas-pair,
+    body.lecture .canvas-trio {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1357,6 +1466,13 @@ body.catalog .repo a:hover {
             color: #333;
         }
     }
+
+    @page wall {
+        size: A3 landscape;
+        margin: 8mm 10mm 10mm;
+    }
+
+    body.wall { page: wall; }
 
     body.lecture {
         background: #fff !important;
@@ -1595,4 +1711,51 @@ body.catalog .repo a:hover {
         break-inside: avoid;
         page-break-inside: avoid;
     }
+
+    body.wall header {
+        margin-bottom: 2mm;
+        padding-bottom: 2mm;
+    }
+
+    body.wall .card { padding: 0; }
+
+    body.wall .canvas-trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    body.wall .canvas-wrap {
+        border: 1px solid #ccc !important;
+        padding: 1.5mm !important;
+        break-inside: avoid;
+    }
+
+    body.wall .wall-name { font-size: 12pt; }
+    body.wall .wall-sub { font-size: 11pt; }
+    body.wall .wall-cap { font-size: 13pt; }
+
+    body.wall .wall-lines p {
+        font-size: 13pt;
+        margin: 1mm 0;
+    }
+
+    body.wall .wall-lines .is-warn { color: #b42318 !important; }
+
+    body.wall .is-blue { color: #1d4ed8 !important; }
+    body.wall .is-green { color: #166534 !important; }
+    body.wall .is-orange { color: #c2410c !important; }
+
+    body.wall .wall-banner {
+        background: #b42318 !important;
+        color: #fff !important;
+        border-color: #b42318 !important;
+        font-size: 15pt;
+        margin-top: 1.5mm;
+        padding: 2mm 3mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body.wall .wall-banner mjx-container { color: #fff !important; }
 }

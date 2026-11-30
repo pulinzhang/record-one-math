@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../css/site.css?v=4">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
+    <title>互为反函数 · 记一数学</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture wall">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印</button>
+            <a class="home-link" href="../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">反函数</span>
+            <div class="now-text" id="nowText">\((a,b)\) 在原函数上，就是 \((b,a)\) 在反函数上。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">方法</div>
+            <h1>互为反函数</h1>
+            <p>图象关于 \(y=x\) 对称：\((a,b)\) 换成 \((b,a)\)。</p>
+            <p>左边指数和对数是一对，中间 \(x^2\) 先留下 \(x\ge 0\)，右边每条的反函数都是自己。</p>
+            <div class="badge-group">
+                <span class="badge">关于 y=x 对称</span>
+                <span class="badge">限制定义域</span>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="canvas-trio">
+                <div class="canvas-wrap">
+                    <p class="wall-sub is-blue">&nbsp;</p>
+                    <div id="g-exp" class="jxgbox" role="img" aria-label="深蓝是 2 的 x 次方，浅蓝是以 2 为底的对数。灰虚线是 y 等于 x。点 (1, 2) 和 (2, 1) 对换。"></div>
+                </div>
+                <div class="canvas-wrap">
+                    <p class="wall-sub is-green">只留 \(x\ge 0\)</p>
+                    <div id="g-pow" class="jxgbox" role="img" aria-label="深绿是 x 大于等于 0 的 x 平方，浅绿是根号 x。左边没有曲线。点 (2, 4) 和 (4, 2) 对换。"></div>
+                </div>
+                <div class="canvas-wrap">
+                    <p class="wall-sub is-orange">每条的反函数都是自己</p>
+                    <div id="g-self" class="jxgbox" role="img" aria-label="深橙是 1 除以 x。它自己关于 y 等于 x 对称。(2, 1/2) 和 (1/2, 2) 对换。"></div>
+                </div>
+            </div>
+            <div class="wall-lines">
+                <p>指数函数和对数函数互为反函数。</p>
+                <p>\(y=x^{2}\) 不限范围就没有反函数；只留 \(x\ge 0\)，才有。</p>
+                <p class="is-warn">看到指数、对数，先想 \(y=x\)；看到不单调，先想限制定义域。</p>
+            </div>
+            <p class="wall-banner">\((a,b)\) 在原函数上，就是 \((b,a)\) 在反函数上。</p>
+        </section>
+    </div>
+    <script src="../js/jsxgraphcore.js?v=1"></script>
+    <script>
+        (function () {
+            var ids = ["g-exp", "g-pow", "g-self"];
+            function failAll() {
+                ids.forEach(function (id) {
+                    var box = document.getElementById(id);
+                    if (box) box.textContent = "图像未能载入。";
+                });
+            }
+            if (!window.JXG) {
+                failAll();
+                return;
+            }
+
+            var blueD = "#1d4ed8";
+            var blueL = "#0284c7";
+            var greenD = "#166534";
+            var greenL = "#16a34a";
+            var orangeD = "#c2410c";
+            var yx = "#64748b";
+            var label = { fixed: true, highlight: false, parse: false, fontSize: 15, cssStyle: "font-weight:700;font-family:Microsoft YaHei,PingFang SC,sans-serif" };
+
+            function board(id, L, T) {
+                return JXG.JSXGraph.initBoard(id, {
+                    boundingbox: [L, T, T, L],
+                    axis: true,
+                    grid: false,
+                    keepAspectRatio: true,
+                    showCopyright: false,
+                    showNavigation: false,
+                    showInfobox: false,
+                    pan: { enabled: false },
+                    zoom: { enabled: false, wheel: false, pinch: false },
+                    defaultAxes: {
+                        x: {
+                            name: "x", withLabel: true, strokeColor: "#94a3b8",
+                            label: { position: "rt", offset: [-2, 12], fontSize: 15, strokeColor: "#64748b", cssStyle: "font-weight:700" },
+                            ticks: { strokeColor: "#94a3b8", insertTicks: false, ticksDistance: 1, minorTicks: 0, majorHeight: 6, drawZero: false, drawLabels: true, label: { fontSize: 13, strokeColor: "#64748b", offset: [0, -6] } }
+                        },
+                        y: {
+                            name: "y", withLabel: true, strokeColor: "#94a3b8",
+                            label: { position: "rt", offset: [4, 2], fontSize: 15, strokeColor: "#64748b", cssStyle: "font-weight:700" },
+                            ticks: { strokeColor: "#94a3b8", insertTicks: false, ticksDistance: 1, minorTicks: 0, majorHeight: 6, drawZero: false, drawLabels: true, label: { fontSize: 13, strokeColor: "#64748b", offset: [-8, 0], anchorX: "right" } }
+                        }
+                    }
+                });
+            }
+
+            function curve(color) {
+                return { strokeColor: color, strokeWidth: 3, highlight: false, numberPoints: 280 };
+            }
+
+            function dot(color) {
+                return { name: "", size: 3.2, face: "o", fillColor: color, strokeColor: "#fff", strokeWidth: 1.5, fixed: true, highlight: false, showInfobox: false, withLabel: false };
+            }
+
+            function say(b, x, y, text, color, size) {
+                var opts = Object.assign({ strokeColor: color }, label);
+                if (size) {
+                    opts.fontSize = size;
+                    opts.cssStyle = label.cssStyle + ";background:rgba(255,255,255,.9);padding:0 3px";
+                }
+                if (text.indexOf("<") !== -1) opts.display = "html";
+                b.create("text", [x, y, text], opts);
+            }
+
+            function inside(y, L, T) {
+                if (!isFinite(y) || y <= L + 0.04 || y >= T - 0.04) return NaN;
+                return y;
+            }
+
+            function addMirror(b, L, T) {
+                b.create("segment", [[L + 0.15, L + 0.15], [T - 0.22, T - 0.22]], { strokeColor: yx, strokeWidth: 1.7, dash: 2, highlight: false });
+            }
+
+            var boards = [];
+            try {
+                var b1 = board("g-exp", -2.2, 5.2);
+                addMirror(b1, -2.2, 5.2);
+                b1.create("functiongraph", [function (x) { return inside(Math.pow(2, x), -2.2, 5.2); }, -2.2, 2.45], curve(blueD));
+                b1.create("functiongraph", [function (x) {
+                    if (!(x > 0)) return NaN;
+                    return inside(Math.log(x) / Math.LN2, -2.2, 5.2);
+                }, 0.2, 5.2], curve(blueL));
+                b1.create("segment", [[1, 2], [2, 1]], { strokeColor: blueD, strokeWidth: 1.5, dash: 2, highlight: false });
+                b1.create("point", [1, 2], dot(blueD));
+                b1.create("point", [2, 1], dot(blueL));
+                say(b1, 1.28, 2.78, "y=2<sup>x</sup>", blueD, 18);
+                say(b1, 3.2, 1.95, "y=log₂x", blueL, 18);
+                say(b1, 3.55, 4.55, "y = x", yx);
+                say(b1, 0.15, 2.7, "(1, 2)", blueD);
+                say(b1, 2.25, 0.35, "(2, 1)", blueL);
+                boards.push(b1);
+
+                var b2 = board("g-pow", -1.15, 5.15);
+                addMirror(b2, -1.15, 5.15);
+                b2.create("functiongraph", [function (x) { return inside(x * x, -1.15, 5.15); }, 0, 2.28], curve(greenD));
+                b2.create("functiongraph", [function (x) {
+                    if (x < 0) return NaN;
+                    return inside(Math.sqrt(x), -1.15, 5.15);
+                }, 0, 5.15], curve(greenL));
+                b2.create("segment", [[2, 4], [4, 2]], { strokeColor: greenD, strokeWidth: 1.5, dash: 2, highlight: false });
+                b2.create("point", [0, 0], dot(greenD));
+                b2.create("point", [2, 4], dot(greenD));
+                b2.create("point", [4, 2], dot(greenL));
+                say(b2, -0.05, 2.2, "y=x² (x≥0)", greenD, 18);
+                say(b2, 2.45, 1.85, "y=√x", greenL, 18);
+                say(b2, 3.35, 4.45, "y = x", yx);
+                say(b2, 0.7, 3.35, "(2, 4)", greenD);
+                say(b2, 4.05, 1.28, "(4, 2)", greenL);
+                boards.push(b2);
+
+                var b3 = board("g-self", -3.3, 3.5);
+                addMirror(b3, -3.3, 3.5);
+                b3.create("functiongraph", [function (x) {
+                    if (Math.abs(x) < 0.3) return NaN;
+                    return inside(1 / x, -3.3, 3.5);
+                }, -3.3, -0.3], curve(orangeD));
+                b3.create("functiongraph", [function (x) {
+                    if (Math.abs(x) < 0.3) return NaN;
+                    return inside(1 / x, -3.3, 3.5);
+                }, 0.3, 3.5], curve(orangeD));
+                b3.create("point", [2, 0.5], dot(orangeD));
+                b3.create("point", [0.5, 2], dot(orangeD));
+                say(b3, -2.2, -0.75, "y=1/x", orangeD, 18);
+                say(b3, 2.15, 2.85, "y = x", yx);
+                say(b3, 0.72, 2.45, "(1/2, 2)", orangeD);
+                say(b3, 2.2, 0.95, "(2, 1/2)", orangeD);
+                boards.push(b3);
+            } catch (err) {
+                failAll();
+                return;
+            }
+
+            function fit(b) {
+                var el = b && b.containerObj;
+                if (!el || !b.resizeContainer) return;
+                var w = el.clientWidth;
+                if (w < 20) return;
+                el.style.height = w + "px";
+                b.resizeContainer(w, w);
+            }
+
+            function fitAll() { boards.forEach(fit); }
+            requestAnimationFrame(fitAll);
+            window.addEventListener("resize", fitAll);
+            window.addEventListener("beforeprint", fitAll);
+        })();
+    </script>
+    <script src="../js/site.js?v=5"></script>
+</body>
+</html>

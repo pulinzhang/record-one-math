@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="stylesheet" href="../../css/site.css?v=1">
+    <link rel="stylesheet" href="../../css/site.css?v=4">
     <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
     <title>函数性质解不等式与换元求最值</title>
@@ -63,7 +63,7 @@
         <header>
             <div class="section-kicker">函数性质</div>
             <h1>函数性质解不等式与换元求最值</h1>
-            <p>奇函数把 \(f(A)+f(B)&gt;0\) 转化为 \(f(A)&gt;f(-B)\)。函数严格递增时，\(f(u)&gt;f(v)\) 与 \(u&gt;v\) 等价。令 \(t=f(x)\)。由原来变量的范围确定新元的范围，二者一一对应时取值不变，计算后再代回。</p>
+            <p>奇函数把 \(f(A)+f(B)&gt;0\) 转化为 \(f(A)&gt;f(-B)\)。在同一个单调区间上严格递增时，\(f(u)&gt;f(v)\) 与 \(u&gt;v\) 等价。令 \(t=f(x)\)。由原来变量的范围确定新元的范围，二者一一对应时取值不变，计算后再代回。</p>
             <p>\(f\) 穿着马甲。先用奇函数把两件收成同一边，再按增减脱马甲。脱掉以后，才是括号里那个式子。这一页还给 \(f(x)\) 起名 \(t\)。</p>
             <div class="badge-group">
                 <span class="badge">性质脱不等式</span>
@@ -105,7 +105,7 @@
             <div class="case-grid">
                 <div class="case-card">
                     <h4>考点一：性质脱不等式</h4>
-                    <p>奇函数把相加收成同一边，严格递增再脱掉 \(f\)，回到括号里的大小。</p>
+                    <p>奇函数把相加收成同一边。两个括号在同一个单调区间内，再按增减脱掉 \(f\)，回到括号里的大小。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点二：换元求最值</h4>
@@ -166,9 +166,14 @@
                 <div class="mindset-title">如何与出题人对暗号？</div>
                 <p>看见 \(f\) 加 \(f\) 大于 \(0\)：先用奇函数变号，再用单调性脱掉 \(f\)。</p>
             </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>括号里的自变量必须都在同一个单调区间内。</p>
+                <p>这一题 \(f\) 在整个 \(\mathbb{R}\) 上递增，可以直接脱。分段函数，或 \(f(x)=x^2\) 在 \((-\infty,0]\) 递减、在 \([0,+\infty)\) 递增，要先把两边移进同一段，例如都移到 \([0,+\infty)\)，再脱。</p>
+            </div>
             <div class="mindset-box">
                 <div class="mindset-title">单调性</div>
-                <p>函数在定义域上严格递增时，\(f(u)&gt;f(v)\) 等价于 \(u&gt;v\)。</p>
+                <p>在这一段上严格递增时，\(f(u)&gt;f(v)\) 等价于 \(u&gt;v\)。</p>
                 <p>递增就顺着脱，不等号不掉头。</p>
             </div>
             <div class="solution-step">
@@ -586,6 +591,6 @@ f(1-2x)&gt;f(x^2-2)
             }
         })();
     </script>
-    <script src="../../js/site.js?v=2"></script>
+    <script src="../../js/site.js?v=5"></script>
 </body>
 </html>
