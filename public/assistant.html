@@ -6,131 +6,183 @@
     <link rel="stylesheet" href="css/site.css?v=4">
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="icons/favicon.ico" sizes="32x32">
-    <title>教学助手 · 记一数学</title>
+    <title>练习 · 记一数学</title>
     <style>
+        body.assist .assist-note {
+            margin-top: 0.35rem;
+            color: var(--muted, #5c6b7a);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        body.assist .top-nav {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin: 1.05rem 0 0.35rem;
+        }
+        body.assist .top-nav a {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.12rem;
+            min-height: 3.6rem;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #d7e0ea;
+            border-radius: 12px;
+            background: #fff;
+            text-decoration: none;
+            color: var(--ink, #1c2430);
+        }
+        body.assist .top-nav a:hover,
+        body.assist .top-nav a:focus-visible {
+            border-color: var(--primary, #1e4b78);
+        }
+        body.assist .top-nav strong {
+            font-size: 1.05rem;
+            color: var(--primary, #1e4b78);
+        }
+        body.assist .top-nav span {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--muted, #5c6b7a);
+        }
+        body.assist .assist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: 0.85rem;
+            margin-top: 0.7rem;
+        }
         body.assist .assist-row {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.65rem 0.85rem;
-            padding: 0.95rem 1.05rem;
-            margin: 0 0 0.65rem;
+            flex-direction: column;
+            gap: 0.85rem;
+            height: 100%;
+            padding: 1rem 1.05rem 1.05rem;
+            margin: 0;
             background: #fff;
             border: 1px solid #d7e0ea;
             border-radius: 12px;
         }
-        body.assist .assist-meta {
-            flex: 1 1 14rem;
-            min-width: 0;
-        }
+        body.assist .assist-meta { min-width: 0; }
         body.assist .assist-row h3 {
             margin: 0;
-            font-size: 1.05rem;
-            color: var(--ink, #1a2b3c);
+            font-size: 1.12rem;
+            line-height: 1.45;
+            color: var(--ink, #1c2430);
         }
-        body.assist .assist-row .file {
-            margin: 0.25rem 0 0;
-            font-size: 0.82rem;
-            color: #64748b;
-            word-break: break-all;
+        body.assist .tag {
+            display: inline-block;
+            margin-left: 0.35rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 999px;
+            background: #fff1f2;
+            color: var(--rose, #6b4a42);
+            font-size: 0.75rem;
+            font-weight: 700;
+            vertical-align: 0.12em;
+        }
+        body.assist .brief {
+            margin: 0.35rem 0 0;
+            color: var(--muted, #5c6b7a);
+            font-size: 0.95rem;
         }
         body.assist .assist-actions {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 0.45rem;
+            margin-top: auto;
         }
         body.assist .assist-actions a {
-            display: inline-block;
-            padding: 0.35rem 0.75rem;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            padding: 0.28rem 0.7rem;
             border: 1px solid #c5d4e4;
             border-radius: 8px;
+            background: #f7fafc;
             text-decoration: none;
             color: var(--primary, #1e4b78);
             font-size: 0.92rem;
             font-weight: 600;
-            background: #f7fafc;
+            line-height: 1.4;
         }
-        body.assist .assist-actions a:hover {
-            border-color: var(--blue, #2563eb);
-            color: var(--blue, #2563eb);
+        body.assist .assist-actions a span {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted, #5c6b7a);
         }
-        body.assist .assist-actions a.pdf {
-            border-color: #c45c3c;
-            color: #b42318;
-            background: #fff7f5;
+        body.assist .assist-actions a:hover,
+        body.assist .assist-actions a:focus-visible {
+            border-color: var(--primary, #1e4b78);
         }
-        body.assist .assist-actions a.pdf:hover {
-            border-color: #b42318;
+        body.assist .assist-rest {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem 1.25rem;
+            margin-top: 0.35rem;
         }
         body.assist .grade-empty {
-            margin: 0.35rem 0 1rem;
-            color: #64748b;
-            font-size: 0.95rem;
+            margin: 0.35rem 0 0.2rem;
         }
-        body.assist .top-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 0.75rem 0 1.25rem;
+        @media (max-width: 640px) {
+            body.assist .assist-rest { grid-template-columns: 1fr; }
         }
-        body.assist .top-nav a {
-            color: var(--primary, #1e4b78);
-            font-weight: 600;
-            text-decoration: none;
-        }
-        body.assist .top-nav a:hover { text-decoration: underline; }
     </style>
 </head>
 <body class="catalog assist">
     <div class="container">
         <header>
             <div class="brand">
-                <h1>教学助手</h1>
-                <p class="lead">练习讲义与试卷：打开 HTML，下载 PDF。按年级分开。</p>
+                <h1>记一数学（助理）</h1>
+                <p class="assist-note">我是一个数学小伙伴，可以帮助你学习数学。</p>
             </div>
         </header>
 
-        <nav class="top-nav" aria-label="页内跳转">
-            <a href="#g1">高一</a>
-            <a href="#g2">高二</a>
-            <a href="#g3">高三</a>
+        <nav class="top-nav" aria-label="选择年级">
+            <a href="#g1"><strong>高一</strong><span>两份练习</span></a>
+            <a href="#g2"><strong>高二</strong><span>还在整理</span></a>
+            <a href="#g3"><strong>高三</strong><span>还在整理</span></a>
         </nav>
 
         <section class="grade" id="g1">
             <h2 class="list-title">高一</h2>
+            <div class="assist-grid">
             <article class="assist-row">
                 <div class="assist-meta">
-                    <h3>萘思尔高一秋季数学打卡8（试题版）</h3>
-                    <p class="file">exercises/高一/萘思尔高一秋季数学打卡8（试题版）.html</p>
-                    <p class="file">exercises/高一/萘思尔高一秋季数学打卡8（试题版）.pdf</p>
+                    <h3>萘思尔高一秋季数学打卡 9<span class="tag">最新</span></h3>
+                    <p class="brief">4 道题 · 比大小、分段最低、恒成立、奇函数</p>
                 </div>
                 <div class="assist-actions">
-                    <a href="exercises/高一/萘思尔高一秋季数学打卡8（试题版）.html">打开讲义</a>
-                    <a class="pdf" href="exercises/高一/萘思尔高一秋季数学打卡8（试题版）.pdf" download>下载 PDF</a>
+                    <a class="pdf" href="exercises/高一/萘思尔高一秋季数学打卡9（试题版）.pdf">打印练习<span>空白卷</span></a>
+                    <a class="idea" href="exercises/高一/萘思尔高一秋季数学打卡9（试题版）.html">打开解答<span>答案写在题上</span></a>
                 </div>
             </article>
             <article class="assist-row">
                 <div class="assist-meta">
-                    <h3>萘思尔高一秋季数学打卡9（试题版）</h3>
-                    <p class="file">exercises/高一/萘思尔高一秋季数学打卡9（试题版）.html</p>
-                    <p class="file">exercises/高一/萘思尔高一秋季数学打卡9（试题版）.pdf</p>
+                    <h3>萘思尔高一秋季数学打卡 8</h3>
+                    <p class="brief">4 道题 · 符号、图象、增减、换元</p>
                 </div>
                 <div class="assist-actions">
-                    <a href="exercises/高一/萘思尔高一秋季数学打卡9（试题版）.html">打开讲义</a>
-                    <a class="pdf" href="exercises/高一/萘思尔高一秋季数学打卡9（试题版）.pdf" download>下载 PDF</a>
+                    <a class="pdf" href="exercises/高一/萘思尔高一秋季数学打卡8（试题版）.pdf">打印练习<span>空白卷</span></a>
+                    <a class="idea" href="exercises/高一/萘思尔高一秋季数学打卡8（试题版）.html">打开解答<span>答案写在题上</span></a>
                 </div>
             </article>
+            </div>
         </section>
 
+        <div class="assist-rest">
         <section class="grade" id="g2">
             <h2 class="list-title">高二</h2>
-            <p class="grade-empty">暂无。新练习放进 <code>exercises/高二</code> 后，在这里挂上即可。</p>
+            <p class="grade-empty">还在整理。</p>
         </section>
 
         <section class="grade" id="g3">
             <h2 class="list-title">高三</h2>
-            <p class="grade-empty">暂无。新练习放进 <code>exercises/高三</code> 后，在这里挂上即可。</p>
+            <p class="grade-empty">还在整理。</p>
         </section>
+        </div>
     </div>
 </body>
 </html>
