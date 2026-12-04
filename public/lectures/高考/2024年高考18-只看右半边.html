@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=7">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>只看右半边 · 一次换元走完三问</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">已知 \(f(x)=\ln\dfrac{x}{2-x}+ax+b(x-1)^3\)。<strong>（1）</strong> \(b=0\) 且 \(f'(x)\geqslant 0\)，求 \(a\) 的最小值。<strong>（2）</strong> 证明曲线是中心对称图形。<strong>（3）</strong> \(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)，求 \(b\) 的取值范围。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">高考</div>
+            <h1>一次换元走完三问</h1>
+            <p>真数大于 \(0\)，并且分母中 \(x\neq 2\)，定义域是 \((0,2)\)。\(f'(x)\geqslant 0\) 就是 \(f\) 在这段上单调递增。中心对称就是存在一个点 \(P(m,n)\)。令 \(t=x-1\)，由原来变量的范围确定新元的范围，二者一一对应时取值不变，计算后再代回。</p>
+            <p>三问都先写成新元的函数。第（1）问看它增不增。第（2）问用 \(1+x\) 与 \(1-x\)，把原函数收成奇函数 \(G\)。第（3）问只留 \(G\) 的右半边。</p>
+            <div class="badge-group">
+                <span class="badge">导数即递增</span>
+                <span class="badge">存在中心</span>
+                <span class="badge">一次换元</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：2024年高考 18题</span></div>
+            <div class="problem-content">
+                <p>已知函数</p>
+                <div class="formula-block">$$f(x)=\ln\frac{x}{2-x}+ax+b(x-1)^{3}.$$</div>
+                <p><strong>（1）</strong> 若 \(b=0\)，且 \(f'(x)\geqslant 0\)，求 \(a\) 的最小值；</p>
+                <p><strong>（2）</strong> 证明：曲线 \(y=f(x)\) 是中心对称图形；</p>
+                <p><strong>（3）</strong> 若 \(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)，求 \(b\) 的取值范围。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>令 \(t=x-1\)，三问用同一个函数</h2>
+            </div>
+            <p>第一眼只看两处。对数要真数大于 \(0\)，分母还要 \(x\neq 2\)。\(\dfrac{x}{2-x}&gt;0\) 且 \(x\neq 2\)，就是 \(x\in(0,2)\)。</p>
+            <p>式子里已经有 \((x-1)\)。令 \(t=x-1\)，则 \(t\in(-1,1)\)，\(x=1+t\)。记</p>
+            <div class="formula-block">$$F(t)=f(1+t)=\ln\frac{1+t}{1-t}+a(1+t)+bt^{3}.$$</div>
+            <p>\(F'(t)=f'(1+t)\)。第（1）问看这个导数。第（2）问再用 \(1+x\)、\(1-x\) 收成 \(G\)。</p>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>第（1）问用导数非负换成递增，第（2）问要你找出一个点 \(P(m,n)\)，第（3）问把同一条曲线的右半边卡在 \(-2\) 上面。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>漏掉分母 \(x\neq 2\)，或把 \(f'(x)\geqslant 0\) 读成某一个 \(x\) 上成立：定义域会写错，递增也没有最小值。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是真数、\(f'(x)\geqslant 0\)、\((x-1)^3\) 和「中心对称」：前两个定定义域和递增，后两个让 \(t=x-1\)，并去找点 \(P(m,n)\)。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：导数即递增</h4>
+                    <p>\(f'(x)\geqslant 0\) 就是单调递增。看 \(F'(t)=\dfrac{2}{1-t^{2}}+a\) 的最低点。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：存在中心</h4>
+                    <p>中心对称就是存在一个点 \(P(m,n)\)。找出 \(m\) 和 \(n\)，曲线就关于它对称。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：一次换元</h4>
+                    <p>第（1）问看 \(F'\)。第（2）问用 \(1+x\)、\(1-x\)，把原函数收成奇函数 \(G\)。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。这张表就是主推手。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">真数大于 \(0\)，且分母 \(x\neq 2\)</td>
+                                <td data-label="白话">对数要有意义，先把 \(x\) 收进一段开区间</td>
+                                <td data-label="执行">定义域 \((0,2)\)。令 \(t=x-1\)，记 \(F(t)=f(1+t)\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(b=0\)，且 \(f'(x)\geqslant 0\)，求 \(a\) 的最小值</td>
+                                <td data-label="白话">整段上导数都非负，最低的那一处把 \(a\) 卡住</td>
+                                <td data-label="执行">算 \(F'(t)=\dfrac{2}{1-t^{2}}+a\)，看最低点</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">曲线 \(y=f(x)\) 是中心对称图形</td>
+                                <td data-label="白话">存在一个点 \(P(m,n)\)，左右绕着它转</td>
+                                <td data-label="执行">取 \(1+x\) 与 \(1-x\)，记 \(G(x)=f(1+x)-a\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)</td>
+                                <td data-label="白话">比 \(-2\) 高的 \(t\)，正好是 \(0\) 的右侧</td>
+                                <td data-label="执行">先钉住 \(f(1)\)。右半边看 \(G'\) 的符号</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>第（1）问：导数看递增</h2>
+            </div>
+            <div class="ask">若 \(b=0\)，且 \(f'(x)\geqslant 0\)，求 \(a\) 的最小值。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>\(b=0\)，\(f'(x)\geqslant 0\) 就是要求 \(F\) 在 \((-1,1)\) 上单调递增。\(a\) 最小能到哪里？</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>只在某一个 \(t\) 上看导数：必须整段都非负，\(a\) 才够得着最小值。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是「\(f'(x)\geqslant 0\)」。它招呼的是：整段上导数非负。</p>
+            </div>
+            <div class="solution-step">
+                <p>\(b=0\) 时，\(F(t)=\ln\dfrac{1+t}{1-t}+a(1+t)\)。\(f'(x)\geqslant 0\) 就是 \(F'(t)\geqslant 0\) 对每个 \(t\in(-1,1)\) 成立。</p>
+                <div class="formula-block">$$F'(t)=\frac{2}{1-t^{2}}+a.$$</div>
+                <p>\(t\in(-1,1)\) 时，\(0&lt;1-t^{2}\leqslant 1\)，故 \(\dfrac{2}{1-t^{2}}\geqslant 2\)，等号只在 \(t=0\)。</p>
+                <p>因此 \(F'(t)\geqslant 2+a\)，并且 \(F'(0)=2+a\)。</p>
+                <p>\(a\geqslant -2\) 时，\(F'(t)\geqslant 2+a\geqslant 0\)。\(a=-2\) 时，\(F'(t)=\dfrac{2t^{2}}{1-t^{2}}\geqslant 0\)，只在 \(t=0\) 为零，\(F\) 仍然递增。</p>
+                <p>\(a&lt;-2\) 时，\(F'(0)=2+a&lt;0\)，不是整段非负。</p>
+                <p>故 \(F'(t)\geqslant 0\) 当且仅当 \(a\geqslant -2\)。\(a\) 的最小值是 \(-2\)。</p>
+            </div>
+            <div class="canvas-wrap">
+                <div id="deriv-board" class="jxgbox" role="img" aria-label="函数 2 除以 1-t 的平方。它在 t=0 取到最低，向两侧升高。"></div>
+                <p class="cap">蓝线是 \(\dfrac{2}{1-t^{2}}\)。最低在 \(t=0\)。</p>
+            </div>
+            <div class="result-box">\(a\) 的最小值为 \(-2\)。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>第（2）问：用 \(1-x\) 收成 \(G\)</h2>
+            </div>
+            <div class="ask">证明：曲线 \(y=f(x)\) 是中心对称图形。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>中心对称就是存在一个点 \(P(m,n)\)。\(m\) 取在换元的原点上，\(n\) 跟谁走？</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把 \(n\) 先写成 \(-2\)：这一问没有 \(-2\)，\(a\) 和 \(b\) 都还在，高度跟 \(a\) 走。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是「中心对称图形」。它招呼的是：存在点 \(P(m,n)\)。</p>
+            </div>
+            <div class="solution-step">
+                <p>曲线关于 \(P(m,n)\) 中心对称，是说：自变量在定义域中时，关于 \(m\) 的对称点也在，且两个函数值之和为 \(2n\)。</p>
+                <p>取 \(m=1\)。设 \(x\in(-1,1)\)，则 \(1+x\) 与 \(1-x\) 都在 \((0,2)\) 里。</p>
+                <div class="formula-block">$$f(1+x)+f(1-x)=2a.$$</div>
+                <p>对数互为相反数，\(bx^{3}\) 与 \(b(-x)^{3}\) 也互为相反数。一次项 \(a(1+x)+a(1-x)=2a\)。故 \(n=a\)。</p>
+                <p>点 \(P(1,a)\) 就是对称中心。减去这个高度，原函数收成</p>
+                <div class="formula-block">$$G(x)=f(1+x)-a=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
+                <p>\(G(-x)=f(1-x)-a=-G(x)\)。\(G\) 是奇函数，后面只留它。</p>
+            </div>
+            <div class="canvas-wrap">
+                <div id="sym-board" class="jxgbox" role="img" aria-label="曲线关于点 P(1, a) 中心对称。虚线段连接一对对称点，中点落在橙点上。图中的 a、b 只是用来画出形状。"></div>
+                <p class="cap">橙点是 \(P(1,a)\)。虚线连接一对对称点，中点落在橙点上。图里的 \(a\)、\(b\) 只为看见形状，\(n\) 随 \(a\) 走。</p>
+            </div>
+            <div class="result-box">关于 \(P(1,a)\) 对称。原函数收成 \(G(x)=\ln\dfrac{1+x}{1-x}+ax+bx^{3}\)。</div>
+        </section>
+
+        <section class="card" data-q="第（3）问">
+            <div class="section-header">
+                <span class="step-num">3</span>
+                <h2>第（3）问：看 \(G'\) 的符号</h2>
+            </div>
+            <div class="ask">若 \(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)，求 \(b\) 的取值范围。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>比 \(-2\) 高的横坐标，必须不多不少正好是 \((1,2)\)。右半边要整段停在上面。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>看见分界点处导数为零就把临界值丢掉：开区间上导数仍可以恒正，等号要留在范围内。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是「当且仅当 \(1&lt;x&lt;2\)」。它招呼的是：分界点先定死，再看 \(G'\) 的符号。</p>
+            </div>
+            <div class="solution-step">
+                <h3>分界点把 \(a\) 钉住</h3>
+                <p>条件是：\(f(x)&gt;-2\) 的解集正好是 \((1,2)\)。\(f(1)=a\)。</p>
+                <p>若 \(a&gt;-2\)，则 \(f(1)&gt;-2\)。\(x=1\) 不在 \((1,2)\) 里，解集多了一个点。</p>
+                <p>若 \(a&lt;-2\)，取 \(\varepsilon=-2-a&gt;0\)。由连续，存在 \(\delta\in(0,1)\)，当 \(1&lt;x&lt;1+\delta\) 时，\(|f(x)-a|&lt;\varepsilon\)，从而 \(f(x)&lt;a+\varepsilon=-2\)。这些 \(x\) 落在 \((1,2)\) 里，却不高于 \(-2\)。</p>
+                <p>故 \(a=-2\)。中心是 \(P(1,-2)\)。</p>
+                <h3>奇函数把左边交出去</h3>
+                <p>第（2）问已经得到奇函数</p>
+                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
+                <p>把 \(a=-2\) 代进去：</p>
+                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}-2x+bx^{3},\qquad x\in(-1,1).$$</div>
+                <p>\(f(1+x)=G(x)-2\)，所以 \(f(1+x)&gt;-2\) 就是 \(G(x)&gt;0\)。\(1&lt;1+x&lt;2\) 就是 \(0&lt;x&lt;1\)。</p>
+                <p>若对任意 \(x\in(0,1)\) 都有 \(G(x)&gt;0\)，则 \(x\in(-1,0)\) 时 \(G(x)=-G(-x)&lt;0\)，再加上 \(G(0)=0\)，解集正好是 \((0,1)\)。所以只需证右半边：</p>
+                <div class="formula-block">$$G(x)&gt;0\quad(0&lt;x&lt;1).$$</div>
+                <h3>看 \(G'\) 的符号</h3>
+                <div class="formula-block">$$G'(x)=\frac{2}{1-x^{2}}-2+3bx^{2}=x^{2}\left(\frac{2}{1-x^{2}}+3b\right).$$</div>
+                <p>\(x\in(0,1)\) 时 \(x^{2}&gt;0\)，且 \(0&lt;1-x^{2}&lt;1\)，故 \(\dfrac{2}{1-x^{2}}&gt;2\)。</p>
+                <p><strong>\(b\geqslant -\dfrac{2}{3}\) 时</strong>，</p>
+                <div class="formula-block">$$\frac{2}{1-x^{2}}+3b&gt;2+3b\geqslant 0,$$</div>
+                <p>故 \(G'(x)&gt;0\)。\(b=-\dfrac{2}{3}\) 时，\(2+3b=0\)，左边仍严格大于 \(0\)，等号留在范围内。\(G\) 在 \([0,1)\) 上严格递增，\(G(x)&gt;G(0)=0\)。右半边成立，左边和 \(x=0\) 已由奇函数交出去。</p>
+                <p><strong>\(b&lt;-\dfrac{2}{3}\) 时</strong>，\(b&lt;0\)，故 \(\dfrac{2}{3b}&lt;0\)，从而 \(1+\dfrac{2}{3b}&lt;1\)。又 \(-3b&gt;2\)，取倒数并乘 \(2\)，得 \(-\dfrac{2}{3b}&lt;1\)，即 \(\dfrac{2}{3b}&gt;-1\)。故 \(0&lt;1+\dfrac{2}{3b}&lt;1\)。令</p>
+                <div class="formula-block">$$x_{1}=\sqrt{1+\frac{2}{3b}},$$</div>
+                <p>则 \(x_{1}\in(0,1)\)，且 \(1-x_{1}^{2}=-\dfrac{2}{3b}\)。当 \(0&lt;x&lt;x_{1}\) 时，\(1-x^{2}&gt;-\dfrac{2}{3b}\)，取倒数再乘 \(2\)，得 \(\dfrac{2}{1-x^{2}}&lt;-3b\)，故 \(G'(x)&lt;0\)。于是 \(G(x_{1})&lt;G(0)=0\)。右半边破了。</p>
+            </div>
+            <div class="result-box">\(b\geqslant -\dfrac{2}{3}\)。</div>
+            <div class="interactive-panel">
+                <div class="interactive-title">拖动 \(b\)：右半边要整段停在横轴上方</div>
+                <div class="slider-control">
+                    <label for="paramB"><strong>\(b\)</strong></label>
+                    <input type="range" id="paramB" min="-2" max="0.5" step="any" value="0" aria-valuemin="-2" aria-valuemax="0.5">
+                    <span id="bShow">0</span>
+                </div>
+                <div class="slider-actions">
+                    <button type="button" id="jumpB0">\(b=0\)</button>
+                    <button type="button" id="jumpBcrit">\(b=-\dfrac{2}{3}\)</button>
+                    <button type="button" id="jumpBlow">\(b=-2\)</button>
+                </div>
+                <div class="status-readout" id="bStatus"></div>
+                <div class="canvas-wrap">
+                    <div id="half-board" class="jxgbox" role="img" aria-label="奇函数 G(x) 的图像。右半边是蓝色。横轴上方才算高于 -2。b 小于临界时，红点标出右半边掉到横轴下方的位置。"></div>
+                    <p class="cap">灰线是左半边，蓝线是右半边。横轴是 \(G=0\)，也就是 \(f=-2\)。红点出现时，右半边已经掉下去。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>先看导数，再用 \(1-x\) 收成 \(G\)</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">（1）\(b=0\)</div>
+                    <strong>看 \(F'(t)\)</strong>
+                    <div class="give">\(\dfrac{2}{1-t^{2}}\) 最低是 \(2\)，得到 \(a\geqslant -2\)</div>
+                </article>
+                <div class="arrow">点留下</div>
+                <article>
+                    <div class="tag">（2）存在 \(P(m,n)\)</div>
+                    <strong>\(1+x\) 与 \(1-x\)</strong>
+                    <div class="give">\(G(x)=\ln\dfrac{1+x}{1-x}+ax+bx^{3}\)</div>
+                </article>
+                <div class="arrow">只留右边</div>
+                <article>
+                    <div class="tag">（3）当且仅当</div>
+                    <strong>看 \(G'\) 的符号</strong>
+                    <div class="give">\(b\geqslant -\dfrac{2}{3}\)</div>
+                </article>
+            </div>
+            <p>第（3）问把 \(a\) 代成 \(-2\)，\(G\) 只剩 \(\ln\dfrac{1+x}{1-x}-2x+bx^{3}\)。两问共用导数里的那个 \(2\)：第（1）问是 \(\dfrac{2}{1-t^{2}}\) 的最低，第（3）问拿它去和 \(-3b\) 比。</p>
+            <div class="motto">中心是 \((1,a)\)。用 \(1+x\) 与 \(1-x\)，原函数收成 \(G\)。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p>\(\ln\dfrac{x}{2-x}\) 要求 \(x\neq 2\)，且 \(\dfrac{x}{2-x}&gt;0\)。后者即 \(x(2-x)&gt;0\)。\(x&lt;0\) 且 \(x&gt;2\) 无解，故定义域为 \((0,2)\)。</p>
+                <p>令 \(t=x-1\)，则 \(t\in(-1,1)\)，且 \(x=1+t\) 与 \(t\) 一一对应。记</p>
+                <div class="formula-block">$$F(t)=f(1+t)=\ln\frac{1+t}{1-t}+a(1+t)+bt^{3}.$$</div>
+                <p>于是 \(F'(t)=f'(1+t)\)。</p>
+
+                <p><strong>（1）</strong> \(b=0\) 时，\(F(t)=\ln\dfrac{1+t}{1-t}+a(1+t)\)。\(f'(x)\geqslant 0\) 对任意 \(x\in(0,2)\) 成立，即 \(F'(t)\geqslant 0\) 对任意 \(t\in(-1,1)\) 成立。</p>
+                <div class="formula-block">$$F'(t)=\frac{2}{1-t^{2}}+a.$$</div>
+                <p>当 \(t\in(-1,1)\) 时，\(0&lt;1-t^{2}\leqslant 1\)，故 \(\dfrac{2}{1-t^{2}}\geqslant 2\)，等号仅在 \(t=0\) 时成立。因此 \(F'(t)\geqslant 2+a\)，且 \(F'(0)=2+a\)。</p>
+                <p>若 \(a\geqslant -2\)，则 \(F'(t)\geqslant 2+a\geqslant 0\)。特别地，\(a=-2\) 时 \(F'(t)=\dfrac{2t^{2}}{1-t^{2}}\geqslant 0\)，仅在 \(t=0\) 处为零，故 \(F\) 仍单调递增。</p>
+                <p>若 \(a&lt;-2\)，则 \(F'(0)=2+a&lt;0\)，不满足 \(F'(t)\geqslant 0\)。</p>
+                <p>因此 \(F'(t)\geqslant 0\) 对任意 \(t\in(-1,1)\) 成立当且仅当 \(a\geqslant -2\)。所以 \(a\) 的最小值为 \(-2\)。</p>
+
+                <p><strong>（2）</strong> 曲线关于点 \(P(m,n)\) 中心对称，是说：自变量在定义域中时，关于 \(m\) 的对称点也在定义域中，且两个函数值之和为 \(2n\)。</p>
+                <p>取 \(m=1\)。设 \(x\in(-1,1)\)，则 \(1+x\) 与 \(1-x\) 都在 \((0,2)\) 中。对数项互为相反数，\(bx^{3}\) 与 \(b(-x)^{3}\) 互为相反数，故</p>
+                <div class="formula-block">$$f(1+x)+f(1-x)=a(1+x)+a(1-x)=2a.$$</div>
+                <p>取 \(n=a\)，则曲线关于点 \(P(1,a)\) 中心对称。记</p>
+                <div class="formula-block">$$G(x)=f(1+x)-a=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
+                <p>于是 \(G(-x)=f(1-x)-a=-G(x)\)。</p>
+
+                <p><strong>（3）</strong> \(f(1)=a\)。条件即 \(\{x\in(0,2):f(x)&gt;-2\}=(1,2)\)。</p>
+                <p>若 \(a&gt;-2\)，则 \(f(1)&gt;-2\)，而 \(1\notin(1,2)\)，矛盾。</p>
+                <p>若 \(a&lt;-2\)，取 \(\varepsilon=-2-a&gt;0\)。\(f\) 在 \(x=1\) 处连续，故存在 \(\delta\in(0,1)\)，当 \(1&lt;x&lt;1+\delta\) 时 \(|f(x)-a|&lt;\varepsilon\)，从而 \(f(x)&lt;-2\)，与 \(1&lt;x&lt;2\) 时 \(f(x)&gt;-2\) 矛盾。</p>
+                <p>故 \(a=-2\)。由（2），</p>
+                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
+                <p>代入 \(a=-2\)，得</p>
+                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}-2x+bx^{3}.$$</div>
+                <p>\(G(-x)=-G(x)\)，\(G(0)=0\)。又 \(f(1+x)=G(x)-2\)，故 \(f(1+x)&gt;-2\iff G(x)&gt;0\)。\(1&lt;1+x&lt;2\iff 0&lt;x&lt;1\)。</p>
+                <p>若对任意 \(x\in(0,1)\) 有 \(G(x)&gt;0\)，则 \(x\in(-1,0)\) 时 \(G(x)&lt;0\)。结合 \(G(0)=0\)，得 \(G(x)&gt;0\iff 0&lt;x&lt;1\)。故只需 \(G(x)&gt;0\) 对任意 \(x\in(0,1)\) 成立。</p>
+                <div class="formula-block">$$G'(x)=\frac{2}{1-x^{2}}-2+3bx^{2}=x^{2}\left(\frac{2}{1-x^{2}}+3b\right).$$</div>
+                <p>当 \(x\in(0,1)\) 时，\(x^{2}&gt;0\)，且 \(0&lt;1-x^{2}&lt;1\)，故 \(\dfrac{2}{1-x^{2}}&gt;2\)。</p>
+                <p>若 \(b\geqslant -\dfrac{2}{3}\)，则对任意 \(x\in(0,1)\)，</p>
+                <div class="formula-block">$$\frac{2}{1-x^{2}}+3b&gt;2+3b\geqslant 0,$$</div>
+                <p>故 \(G'(x)&gt;0\)。因此 \(G\) 在 \([0,1)\) 上严格递增，\(G(x)&gt;G(0)=0\)。条件成立。</p>
+                <p>若 \(b&lt;-\dfrac{2}{3}\)，则 \(b&lt;0\)，\(\dfrac{2}{3b}&lt;0\)，故 \(1+\dfrac{2}{3b}&lt;1\)。又 \(3b&lt;-2\)，得 \(-3b&gt;2\)。两边为正，取倒数得 \(\dfrac{1}{-3b}&lt;\dfrac{1}{2}\)，从而 \(\dfrac{2}{3b}&gt;-1\)，即 \(1+\dfrac{2}{3b}&gt;0\)。</p>
+                <p>所以 \(0&lt;1+\dfrac{2}{3b}&lt;1\)。令 \(x_{1}=\sqrt{1+\dfrac{2}{3b}}\)，则 \(x_{1}\in(0,1)\)，且 \(1-x_{1}^{2}=-\dfrac{2}{3b}\)。</p>
+                <p>当 \(0&lt;x&lt;x_{1}\) 时，\(1-x^{2}&gt;-\dfrac{2}{3b}&gt;0\)，取倒数并乘 \(2\) 得 \(\dfrac{2}{1-x^{2}}&lt;-3b\)，故 \(G'(x)&lt;0\)。</p>
+                <p>因此 \(G\) 在 \([0,x_{1}]\) 上严格递减，\(G(x_{1})&lt;G(0)=0\)。这与 \(x\in(0,1)\) 时 \(G(x)&gt;0\) 矛盾。</p>
+                <p>综上所述，\(b\geqslant -\dfrac{2}{3}\)。</p>
+            </div>
+        </section>
+    </div>
+    <script src="../../js/jsxgraphcore.js?v=1"></script>
+    <script>
+(function () {
+    var ids = ["deriv-board", "sym-board", "half-board"];
+    if (!window.JXG) {
+        ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = "图像未能载入。";
+        });
+        return;
+    }
+    var NAVY = "#1e3a8a";
+    var BLUE = "#2563eb";
+    var ORANGE = "#ea580c";
+    var GRAY = "#94a3b8";
+    var INK = "#334155";
+    var RED = "#b42318";
+    var label = {
+        fixed: true, highlight: false, parse: false, fontSize: 14,
+        cssStyle: "font-weight:700", anchorX: "middle", anchorY: "middle"
+    };
+    function board(id, box) {
+        var el = document.getElementById(id);
+        if (!el) return null;
+        el.textContent = "";
+        return JXG.JSXGraph.initBoard(id, {
+            boundingbox: box,
+            axis: false,
+            grid: false,
+            keepAspectRatio: false,
+            showCopyright: false,
+            showNavigation: false,
+            showInfobox: false,
+            pan: { enabled: false },
+            zoom: { enabled: false, wheel: false, pinch: false }
+        });
+    }
+    function txt(b, x, y, str, color) {
+        b.create("text", [x, y, str], Object.assign({ strokeColor: color || "#64748b" }, label));
+    }
+    function seg(b, a, c, color, width, dashed) {
+        return b.create("segment", [a, c], {
+            strokeColor: color, strokeWidth: width || 1.6,
+            dash: dashed ? 2 : 0,
+            highlight: false, fixed: true
+        });
+    }
+
+    var deriv = board("deriv-board", [-1.05, 5.4, 1.05, -0.55]);
+    if (deriv) {
+        seg(deriv, [-0.98, 0], [0.98, 0], GRAY, 1.5, false);
+        seg(deriv, [0, -0.4], [0, 5.05], GRAY, 1.5, false);
+        seg(deriv, [-0.85, 2], [0.85, 2], ORANGE, 1.6, true);
+        deriv.create("functiongraph", [function (t) {
+            return 2 / (1 - t * t);
+        }, -0.78, 0.78], {
+            strokeColor: BLUE, strokeWidth: 2.6, highlight: false, numberPoints: 180
+        });
+        deriv.create("point", [0, 2], {
+            name: "", size: 3.2, face: "o", fillColor: "#fff", strokeColor: ORANGE, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false
+        });
+        txt(deriv, 0.9, -0.28, "t", INK);
+        txt(deriv, 0.55, 2.45, "2", ORANGE);
+    }
+
+    var aVis = 1;
+    var bVis = -6;
+    function fVis(x) {
+        return Math.log(x / (2 - x)) + aVis * x + bVis * Math.pow(x - 1, 3);
+    }
+    var sym = board("sym-board", [-0.18, 2.28, 2.18, -0.38]);
+    if (sym) {
+        seg(sym, [-0.05, 0], [2.08, 0], GRAY, 1.4, false);
+        seg(sym, [0, -0.22], [0, 2.12], GRAY, 1.2, false);
+        sym.create("functiongraph", [fVis, 0.25, 1.75], {
+            strokeColor: BLUE, strokeWidth: 2.6, highlight: false, numberPoints: 200
+        });
+        var xL = 0.45;
+        var xR = 1.55;
+        seg(sym, [xL, fVis(xL)], [xR, fVis(xR)], ORANGE, 1.5, true);
+        sym.create("point", [1, aVis], {
+            name: "", size: 3.4, face: "o", fillColor: "#fff", strokeColor: ORANGE, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false
+        });
+        sym.create("point", [xL, fVis(xL)], {
+            name: "", size: 2.6, face: "o", fillColor: BLUE, strokeColor: BLUE, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false
+        });
+        sym.create("point", [xR, fVis(xR)], {
+            name: "", size: 2.6, face: "o", fillColor: BLUE, strokeColor: BLUE, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false
+        });
+        txt(sym, 0, -0.32, "0", INK);
+        txt(sym, 1, -0.32, "1", NAVY);
+        txt(sym, 2, -0.32, "2", INK);
+        txt(sym, 1.28, 0.62, "P(1, a)", ORANGE);
+    }
+
+    var half = board("half-board", [-1.08, 1.28, 1.08, -1.18]);
+    var slider = document.getElementById("paramB");
+    var bShow = document.getElementById("bShow");
+    var bStatus = document.getElementById("bStatus");
+    if (half && slider && bShow && bStatus) {
+        var bNow = 0;
+        function G(t) {
+            return Math.log((1 + t) / (1 - t)) - 2 * t + bNow * t * t * t;
+        }
+        seg(half, [-1.02, 0], [1.02, 0], INK, 1.6, false);
+        seg(half, [0, -1.08], [0, 1.18], GRAY, 1.3, false);
+        half.create("functiongraph", [G, -0.86, -0.02], {
+            strokeColor: GRAY, strokeWidth: 2.2, highlight: false, numberPoints: 120
+        });
+        half.create("functiongraph", [G, 0.02, 0.86], {
+            strokeColor: BLUE, strokeWidth: 2.7, highlight: false, numberPoints: 140
+        });
+        half.create("point", [0, 0], {
+            name: "", size: 2.6, face: "o", fillColor: "#fff", strokeColor: INK, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false
+        });
+        var dip = half.create("point", [0.5, 0], {
+            name: "", size: 3.2, face: "o", fillColor: RED, strokeColor: RED, strokeWidth: 2,
+            fixed: true, highlight: false, showInfobox: false, withLabel: false, visible: false
+        });
+        txt(half, 0.96, -0.14, "x", INK);
+        txt(half, 0.1, 1.1, "G", BLUE);
+        function fmtB(b) {
+            if (Math.abs(b) < 5e-4) return "0";
+            if (Math.abs(b + 2 / 3) < 5e-4) return "−2/3";
+            var s = (Math.round(b * 100) / 100).toFixed(2).replace(/\.?0+$/, "");
+            return s.replace("-", "−");
+        }
+        function fmtG(x) {
+            var s = (Math.round(x * 1000) / 1000).toFixed(3);
+            return s.replace("-", "−");
+        }
+        function setB(b) {
+            slider.value = String(b);
+            slider.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        function update() {
+            bNow = parseFloat(slider.value);
+            if (!isFinite(bNow)) bNow = 0;
+            bShow.textContent = "b = " + fmtB(bNow);
+            var g5 = G(0.5);
+            var crit = -2 / 3;
+            if (bNow < crit - 5e-4) {
+                var t1 = Math.sqrt(1 + 2 / (3 * bNow));
+                dip.setAttribute({ visible: true });
+                dip.setPosition(JXG.COORDS_BY_USER, [t1, G(t1)]);
+                bStatus.innerHTML = "右半边掉到横轴下面。红点处 \\(G&lt;0\\)，即那里 \\(f&lt;-2\\)。\\(G(0.5)=" + fmtG(g5) + "\\)。";
+            } else if (bNow <= crit + 5e-4) {
+                dip.setAttribute({ visible: false });
+                bStatus.innerHTML = "临界这一档，右半边仍整段在横轴上方。\\(G(0.5)=" + fmtG(g5) + "&gt;0\\)。";
+            } else {
+                dip.setAttribute({ visible: false });
+                bStatus.innerHTML = "右半边整段在横轴上方。\\(G(0.5)=" + fmtG(g5) + "&gt;0\\)。";
+            }
+            half.update();
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([bStatus]).catch(function () {});
+            }
+        }
+        slider.addEventListener("input", update);
+        var jump0 = document.getElementById("jumpB0");
+        var jumpC = document.getElementById("jumpBcrit");
+        var jumpL = document.getElementById("jumpBlow");
+        if (jump0) jump0.addEventListener("click", function () { setB(0); });
+        if (jumpC) jumpC.addEventListener("click", function () { setB(-2 / 3); });
+        if (jumpL) jumpL.addEventListener("click", function () { setB(-2); });
+        update();
+    }
+})();
+    </script>
+    <script>
+        (function () {
+            var bar = document.getElementById("nowAsking");
+            var label = document.getElementById("nowLabel");
+            var slot = document.getElementById("nowText");
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll("section[data-q]"));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector(".ask");
+                return { label: section.getAttribute("data-q"), html: ask ? ask.innerHTML : "" };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([slot]) : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty("--ask-space", bar.offsetHeight + "px");
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener("scroll", render, { passive: true });
+            window.addEventListener("resize", function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise ? MathJax.startup.promise : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=7">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>两列波的最高处 · 五倍角下的最小上界</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">两列电磁波叠在一起，快的是五次谐波。先看总电场有多高，再把初相位拖开，看最高处还会不会降。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">高考</div>
+            <h1>五倍角下的最小上界</h1>
+            <p>相位先定死，合成函数在全体实数上有一个最高处；再在相位里把这个最高处压到最低。</p>
+            <p>两列电磁波叠在一起，快的是慢的五次谐波。先看总电场有多高，再问换一个初相位，最高处还能不能再低。</p>
+            <div class="badge-group">
+                <span class="badge">五倍角</span>
+                <span class="badge">区间必经</span>
+                <span class="badge">相位里取最小</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：2025年高考 19题</span></div>
+            <div class="problem-content">
+                <p><strong>（1）</strong> 求函数 \(f(x)=5\cos x-\cos 5x\) 在区间 \(\left[0,\dfrac{\pi}{4}\right]\) 上的最大值；</p>
+                <p><strong>（2）</strong> 给定 \(\theta\in(0,\pi)\) 和 \(a\in\mathbb{R}\)，证明：存在 \(y\in[a-\theta,a+\theta]\)，使得 \(\cos y\leqslant\cos\theta\)；</p>
+                <p><strong>（3）</strong> 设 \(b\in\mathbb{R}\)。若存在 \(\varphi\in\mathbb{R}\)，使得</p>
+                <div class="formula-block">$$5\cos x-\cos(5x+\varphi)\leqslant b$$</div>
+                <p>对任意 \(x\in\mathbb{R}\) 恒成立，求 \(b\) 的最小值。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先看叠加，再看两个角锁在一起</h2>
+            </div>
+            <p>式子里有 \(\cos x\) 和 \(\cos 5x\)。5 让第二个角跑得是第一个的五倍。</p>
+            <p>第（3）问把第二个角的起步改成 \(\varphi\)。\(\varphi\) 也写成 \(\phi\)，是希腊字母 Phi 的小写，读作「fai」，表示快波的起始位置。\(5x+\varphi=5\left(x+\dfrac{\varphi}{5}\right)\)。相对 \(\cos 5x\)，\(\varphi&gt;0\) 时图像向左平移 \(\dfrac{\varphi}{5}\)，\(\varphi&lt;0\) 时向右平移 \(\dfrac{|\varphi|}{5}\)。</p>
+            <p>第（2）问的 \(\theta\) 读作「西塔」。窗口是 \([a-\theta,a+\theta]\)，所以 \(\theta\) 是窗口的半宽。</p>
+            <p>试卷上没有电磁学的字。把它看成同一处的两列电磁波，或电路里的两个正弦电压，高中的算法一样：叠在一起，就是各自的电场（或电压）相加。慢的那列振幅是 5。快的那列振幅是 1，频率是慢的五倍，叫五次谐波，还带初相位 \(\varphi\)。减号表示快的这列先翻到反方向再相加。翻向就是相位加上 \(\pi\)：\(-\cos\alpha=\cos(\alpha+\pi)\)。\(x\) 是时刻。初相位只定一次，定了以后快波跟着走，不能每个时刻再单独拧。</p>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>三问是一道题，不能拆开单独做。第（1）问告诉该找什么，第（2）问告诉为什么一定找得到，第（3）问把两者接上。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把某一个时刻的高度当成最大值，或者把第二列波的余弦当成可以单独拧到最合适的旋钮；相位一定，\(5x+\varphi\) 就跟着 \(x\) 走。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是 \(\cos 5x\) 和「存在 \(\varphi\)，对所有 \(x\)」：5 倍把两个角锁在一起，存在相位是先挑一个起步，对所有 \(x\) 是挑定以后不许再改。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：五倍角</h4>
+                    <p>第（1）问告诉该找什么：慢角与快角加起来正好是 \(\pi\) 的那个角。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：区间必经</h4>
+                    <p>初相位一变，就不能每次都停在同一个点。负号吸进相位以后，窗口放在哪里，里面都必有一次余弦足够大。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：相位里取最小</h4>
+                    <p>先找一个所有初相位都躲不开的高度。再看有没有一个相位，刚好把最高处盖在这个高度上。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。这张表就是主推手。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">\(f(x)=5\cos x-\cos 5x\)，\(x\in\left[0,\dfrac{\pi}{4}\right]\)</td>
+                                <td data-label="白话">找出慢角与快角加起来是 \(\pi\) 的那个角，算出这一段的最高</td>
+                                <td data-label="执行">先看图，再令 \(f'(x)=0\)。这个最高留给第（3）问</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)</td>
+                                <td data-label="白话">负号吸进相位：窗口放在哪里，里面都有一次余弦足够大</td>
+                                <td data-label="执行">令 \(t=y+\pi\)，改证 \(\cos t\geqslant-\cos\theta\)。闭窗口塞不进「余弦太小」的开弧</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">存在 \(\varphi\)，使对所有 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant b\)</td>
+                                <td data-label="白话">先找谁也躲不开的高度，再看有没有相位刚好盖住</td>
+                                <td data-label="执行">写成 \(5\cos x+\cos(5x+\varphi+\pi)\)。下界取 \(F(a)\) 的最高，再验证 \(\varphi=2k\pi\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p>高一先把画面和第（2）问的窗口看懂。第（1）问先看图，再对 \(f\) 求导；还没学导数的，这一步可以后补。复数在第（3）问末尾，可以不看。</p>
+            <p>先到下一节的画面里拖。</p>
+        </section>
+
+        <section class="card" data-nav="看">
+            <div class="section-header">
+                <span class="step-num">看</span>
+                <h2>先拖几分钟，再往下读证明</h2>
+            </div>
+            <div class="ask">播放。绿线的最高点在哪里？把相位拖开，红色虚线会不会降下去？</div>
+            <p>横轴的 \(x\) 既是时刻，也是慢角。蓝线是慢波的电场 \(5\cos x\)，橙线是五次谐波先取反的 \(-\cos(5x+\varphi)\)，绿线是叠在一起的总电场。竖线是你正在看的那一个时刻。红点是总电场的最高点，红虚线是这个最高点的高度。</p>
+            <div class="interactive-panel">
+                <div class="interactive-title">\(\varphi&gt;0\) 时橙线向左移 \(\dfrac{\varphi}{5}\)，\(\varphi&lt;0\) 时向右移。时刻只改竖线停在哪里</div>
+                <div class="slider-control">
+                    <label for="phiRange"><strong>初相位 \(\varphi\)（读 fai）</strong></label>
+                    <input type="range" id="phiRange" min="-180" max="180" step="any" value="0" aria-valuemin="-180" aria-valuemax="180">
+                    <span id="phiShow">0°</span>
+                </div>
+                <div class="slider-control">
+                    <label for="xRange"><strong>时刻 x</strong></label>
+                    <input type="range" id="xRange" min="0" max="360" step="any" value="0" aria-valuemin="0" aria-valuemax="360">
+                    <span id="xShow">0°</span>
+                </div>
+                <div class="slider-actions">
+                    <button type="button" id="playBtn" aria-pressed="false">播放</button>
+                    <button type="button" id="resetBtn">恢复初始</button>
+                    <button type="button" id="jumpX0">时刻 0°</button>
+                    <button type="button" id="jumpX30">时刻 30°</button>
+                    <button type="button" id="jumpPhi180">相位 180°</button>
+                </div>
+                <div class="lab-grid">
+                    <div class="canvas-wrap is-wave">
+                        <div id="waveBox" class="jxgbox" role="img" aria-label="三条曲线。蓝线是慢波电场 5cos x，橙线是五次谐波，绿线是总电场。竖线是当前时刻，红点是总电场的最高点，红虚线是最高处的高度。浅色竖带是 0 到 π/4。"></div>
+                        <p class="cap">浅色竖带是第（1）问的区间 \(\left[0,\dfrac{\pi}{4}\right]\)。拖动时刻，三条线上的点一起走。</p>
+                    </div>
+                    <div class="canvas-wrap">
+                        <div id="planeBox" class="jxgbox" role="img" aria-label="同一平面上的慢角和快角。蓝箭头长 5，橙箭头长 1 且已经取反。横轴上橙段接在蓝段后面，绿点是两个实部之和。"></div>
+                        <p class="cap">同一平面。蓝箭头长 5，横轴是 \(5\cos x\)。橙箭头长 1，已经翻到反方向，横轴是 \(-\cos(5x+\varphi)\)。橙段接在蓝段后面，绿点是两个实部之和。</p>
+                    </div>
+                </div>
+                <div class="lab-meters">
+                    <p>
+                        <span class="lab-k">慢波电场</span>
+                        \(5\cos x\)
+                        <strong id="v1" class="is-slow">5.000</strong>
+                    </p>
+                    <p>
+                        <span class="lab-k">五次谐波</span>
+                        \(-\cos(5x+\varphi)\)
+                        <strong id="v2" class="is-fast">−1.000</strong>
+                    </p>
+                    <p>
+                        <span class="lab-k">这一时刻的总电场</span>
+                        两者相加
+                        <strong id="v3" class="is-sum">4.000</strong>
+                    </p>
+                </div>
+                <p class="cap">上面三个数只属于时刻 \(x\)，不是整个函数的最大值。</p>
+                <div class="status-readout" id="turnsRead"></div>
+                <div class="status-readout is-max" id="maxRead"></div>
+                <div class="lab-lines">
+                    <p><strong>先写下来。</strong>建议自己拖几分钟，再展开最后一行。</p>
+                    <p>慢角转满 1 圈时，快角转 <input id="blankTurns" class="lab-blank" type="text" inputmode="decimal" maxlength="12" autocomplete="off" aria-label="快角转几圈"> 圈。</p>
+                    <p>φ = 0° 时，所有时刻里的最高处约 <input id="blankMax" class="lab-blank" type="text" maxlength="16" autocomplete="off" aria-label="相位为 0 时的最高处">。</p>
+                    <p>换一个初相位，这个最高处 <input id="blankJudge" class="lab-blank" type="text" maxlength="24" autocomplete="off" aria-label="换相位以后最高处怎样">。</p>
+                </div>
+                <div class="slider-actions">
+                    <button type="button" id="lookBtn">对照画面</button>
+                </div>
+                <p id="lookHint"></p>
+                <details class="hold-solution">
+                    <summary>拖完再展开</summary>
+                    <p>相位从 \(0^\circ\) 拖开，红色虚线没有降下去。第（3）问证明：任何相位的最高处都至少是 \(3\sqrt{3}\)，而 \(\varphi=2k\pi\) 时最高处正好是 \(3\sqrt{3}\)。所以 \(b\) 的最小值是 \(3\sqrt{3}\)。</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>相位为 0，只在第一段里求最高</h2>
+            </div>
+            <div class="ask">求 \(5\cos x-\cos 5x\) 在 \(\left[0,\dfrac{\pi}{4}\right]\) 上的最大值。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>这一段的最高，后面要当成谁也躲不开的下界。先把它算出来。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把区间端点 \(x=0\) 或 \(x=\dfrac{\pi}{4}\) 的函数值当成最大值。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>图像提示最高点可能在区间内部。画出 \(f\)，求导后再判断它在哪里。</p>
+            </div>
+            <div class="solution-step">
+                <h3>先看这一段</h3>
+                <div class="canvas-wrap">
+                    <div id="q1Box" class="jxgbox" role="img" aria-label="函数 5cos x 减 cos 5x 在 0 到 45 度上的图像。两端较低，中间拱起，最高点靠近 30 度。"></div>
+                    <p class="cap">只画 \(f\) 在 \(\left[0,\dfrac{\pi}{4}\right]\) 上。两端较低，拱起的地方在区间内部，看上去靠近 \(30^\circ\)。</p>
+                </div>
+                <h3>求导，把位置定下来</h3>
+                <div class="formula-block">$$f'(x)=-5\sin x+5\sin 5x=5(\sin 5x-\sin x).$$</div>
+                <div class="formula-block">$$\sin 5x-\sin x=2\cos 3x\sin 2x,\qquad f'(x)=10\cos 3x\sin 2x.$$</div>
+                <p>在 \(\left(0,\dfrac{\pi}{4}\right)\) 上，\(2x\in\left(0,\dfrac{\pi}{2}\right)\)，\(\sin 2x&gt;0\)。所以 \(f'\) 的符号只看 \(\cos 3x\)。</p>
+                <p>\(3x=\dfrac{\pi}{2}\) 时 \(\cos 3x=0\)，即 \(x=\dfrac{\pi}{6}\)。把这个角代回去看：慢角 \(x\) 与快角 \(5x\) 加起来正好是 \(\pi\)。</p>
+                <div class="formula-block">$$x+5x=6x=\pi,\qquad x=\dfrac{\pi}{6}.$$</div>
+                <p>\(0&lt;x&lt;\dfrac{\pi}{6}\) 时，\(3x\in\left(0,\dfrac{\pi}{2}\right)\)，\(\cos 3x&gt;0\)，\(f'&gt;0\)，\(f\) 上升。</p>
+                <p>\(\dfrac{\pi}{6}&lt;x&lt;\dfrac{\pi}{4}\) 时，\(3x\in\left(\dfrac{\pi}{2},\dfrac{3\pi}{4}\right)\)，\(\cos 3x&lt;0\)，\(f'&lt;0\)，\(f\) 下降。</p>
+                <p>最高在 \(x=\dfrac{\pi}{6}\)，和图像上看到的位置一致。这时 \(\cos 5x=-\cos x\)，减号前面的两项同向：</p>
+                <div class="formula-block">$$f\left(\dfrac{\pi}{6}\right)=5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=6\cdot\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>系数 \(5\) 和 \(1\) 加起来是 \(6\)，余弦只有 \(\dfrac{\sqrt{3}}{2}\)，所以是 \(3\sqrt{3}\)，不是振幅相加的 \(6\)。</p>
+                <p>两端更低：\(f(0)=4\)，\(f\left(\dfrac{\pi}{4}\right)=5\cdot\dfrac{\sqrt{2}}{2}-\left(-\dfrac{\sqrt{2}}{2}\right)=3\sqrt{2}\)。</p>
+            </div>
+            <div class="result-box">
+                <p>最大值是 \(3\sqrt{3}\)，在 \(x=\dfrac{\pi}{6}\) 处取到。按「时刻 \(30^\circ\)」，总电场约 \(5.196\)，就是这个数。</p>
+            </div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>定长窗口里，余弦必有一次足够大</h2>
+            </div>
+            <div class="ask">给定 \(\theta\in(0,\pi)\) 和 \(a\in\mathbb{R}\)，证明：存在 \(y\in[a-\theta,a+\theta]\)，使得 \(\cos y\leqslant\cos\theta\)。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>第（3）问的初相位一变，就不能每次都停在 \(x=\dfrac{\pi}{6}\)。这一问保证：窗口放在哪里，里面都有一个躲不开的点。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>只在 \([0,\pi]\) 上用递减，忘了余弦每 \(2\pi\) 重复，窗口可以跨到别的周期。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是 \(-\cos\alpha=\cos(\alpha+\pi)\)，再加窗口长度：负号吸进相位以后，「余弦太小」的开弧和窗口一样长，闭的塞不进开的。</p>
+            </div>
+            <div class="solution-step">
+                <p>原题要在 \([a-\theta,a+\theta]\) 里找出一个 \(y\)，使 \(\cos y\leqslant\cos\theta\)。</p>
+                <p>用 \(-\cos y=\cos(y+\pi)\)。两边乘 \(-1\)，不等号反过来：</p>
+                <div class="formula-block">$$\cos(y+\pi)\geqslant-\cos\theta.$$</div>
+                <p>令 \(t=y+\pi\)。\(y\) 在原窗口里，\(t\) 就在 \([a+\pi-\theta,a+\pi+\theta]\) 里。下面改证：这个新窗口里有一个 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。</p>
+                <p>余弦每 \(2\pi\) 重复一次。\(\theta\) 在 \(0\) 和 \(\pi\) 之间，窗口长度 \(2\theta\) 比 \(0\) 长，又不到一整圈。</p>
+                <p>用反证。假设新窗口里每一个 \(t\) 都有 \(\cos t&lt;-\cos\theta\)。</p>
+                <p>把 \(t\) 写成 \(t=(2k+1)\pi+\alpha\)，\(\alpha\in(-\pi,\pi]\)。\(\alpha\) 是 \(t\) 比这个奇数倍 \(\pi\) 多出来的角。奇数倍 \(\pi\) 再加 \(\alpha\)，余弦等于 \(-\cos\alpha\)。\(\alpha\) 换成正的，余弦不变，所以 \(\cos t=-\cos|\alpha|\)。</p>
+                <p>\(\cos t&lt;-\cos\theta\) 就是 \(\cos|\alpha|&gt;\cos\theta\)。余弦在 \([0,\pi]\) 上，角越大余弦越小，所以 \(|\alpha|&lt;\theta\)。</p>
+                <p>因此 \(t\) 只能落在奇数倍 \(\pi\) 左右的开区间里，两端不算，每一段长度是 \(2\theta\)：</p>
+                <div class="formula-block">$$t\in\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big).$$</div>
+                <p>相邻两段接不上，中间有空隙：\((2k+1)\pi+\theta&lt;(2k+3)\pi-\theta\)，因为 \(2\theta&lt;2\pi\)。</p>
+                <p>窗口连在一起，跨不过空隙，就只能整段掉进其中一段。可是窗口两端相差 \(2\theta\)，开区间里任意两点相差不到 \(2\theta\)，两端进不去。矛盾。</p>
+                <p>所以新窗口里必有一个 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。代回 \(y=t-\pi\)，就是原题。</p>
+            </div>
+        </section>
+
+        <section class="card" data-q="第（3）问">
+            <div class="section-header">
+                <span class="step-num">3</span>
+                <h2>相位放开以后，最小的上界</h2>
+            </div>
+            <div class="ask">设 \(b\in\mathbb{R}\)。若存在 \(\varphi\in\mathbb{R}\)，使得 \(5\cos x-\cos(5x+\varphi)\leqslant b\) 对任意 \(x\in\mathbb{R}\) 恒成立，求 \(b\) 的最小值。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>允许先挑一个相位，挑定后每一个实数 \(x\) 都要不超过 \(b\)，求 \(b\) 的最小值。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>用 \(5+1=6\) 当作最小上界，默认第二列波能在需要的时刻单独取到 \(-1\)。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是同一个恒等式：减号吸进相位，两项都写成正向的余弦。再让这个下界尽量大。</p>
+            </div>
+            <div class="solution-step">
+                <h3>先不盯着 \(b\)</h3>
+                <p>记 \(g_{\varphi}(x)=5\cos x-\cos(5x+\varphi)\)。它连续，又以 \(2\pi\) 为周期，所以每个相位都有一个最高处。</p>
+                <p>用同一个恒等式，把减号吸进相位：</p>
+                <div class="formula-block">$$g_{\varphi}(x)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
+                <p>两项都是正向的余弦。两列振幅是 5 和 1。若同一时刻慢波取到 5、快波取到 1，合成可以到 6；相位一对上，就做不到。允许调 \(\varphi\)，是想把最高处压低。先找一个高度，任何相位都压不到它下面。</p>
+                <h3>先只看 \(0\) 附近</h3>
+                <p>\(x\) 是时刻。相位 \(\varphi\) 只挪快波，挪不动 \(5\cos x\)。这一项在 \(x=0\) 最大，所以先不看所有时刻，只留下 \(0\) 左右的一小段。</p>
+                <p>\(a\) 是这段的半宽，先选定的一个正常数，不是第（2）问里的窗口中心。时刻只取 \(-a\leqslant x\leqslant a\)。</p>
+                <p>半宽要满足 \(0&lt;5a&lt;\pi\)。于是 \(a&lt;\dfrac{\pi}{5}&lt;\dfrac{\pi}{2}\)，\(a\) 不到直角。\(x\) 离开 \(0\) 不超过 \(a\)，所以</p>
+                <div class="formula-block">$$\cos x\geqslant\cos a,\qquad 5\cos x\geqslant 5\cos a.$$</div>
+                <p>这是慢波在整段里的下界。\(5a&lt;\pi\) 留给下一步：快波把这段拉长 \(5\) 倍以后，还要用第（2）问。</p>
+                <h3>这里用第（2）问的结论</h3>
+                <p>令 \(t=5x+\varphi+\pi\)。\(x\) 从 \(-a\) 走到 \(a\) 时，\(t\) 从 \(\varphi+\pi-5a\) 走到 \(\varphi+\pi+5a\)。窗口中心是 \(\varphi+\pi\)，半宽是 \(\theta=5a\)，而 \(\theta\) 在 \(0\) 和 \(\pi\) 之间。</p>
+                <p>第（2）问说：这样的窗口里，一定有一个点，余弦不低于 \(-\cos\theta\)。所以存在一个 \(t\)，使 \(\cos t\geqslant-\cos 5a\)。它对应的时刻 \(x=\dfrac{t-\varphi-\pi}{5}\) 仍在 \(-a\) 和 \(a\) 之间，慢波仍不小于 \(5\cos a\)。</p>
+                <p>两项的下界相加，右边不再含 \(\varphi\)：</p>
+                <div class="formula-block">$$5\cos x+\cos t\geqslant 5\cos a-\cos 5a.$$</div>
+                <p>记 \(F(a)=5\cos a-\cos 5a\)。把半宽 \(a\) 代进第（1）问的函数，就是它。不管相位是多少，总有一个时刻，合成值至少是 \(F(a)\)。</p>
+                <h3>把这个下界抬到最高</h3>
+                <p>能用第（2）问的半宽必须 \(a&lt;\dfrac{\pi}{5}\)。第（1）问里，\(F\) 在 \(\left[0,\dfrac{\pi}{6}\right]\) 上升，在 \(\left[\dfrac{\pi}{6},\dfrac{\pi}{4}\right]\) 下降。</p>
+                <p>\(\dfrac{1}{6}&lt;\dfrac{1}{5}\)，所以 \(\dfrac{\pi}{6}&lt;\dfrac{\pi}{5}\)。最高点还在允许的半宽里，而且就是这里的最高。</p>
+                <p>取 \(a=\dfrac{\pi}{6}\)。快角的窗口是 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。上面的下界变成</p>
+                <div class="formula-block">$$F\left(\dfrac{\pi}{6}\right)=5\cdot\dfrac{\sqrt{3}}{2}-\cos\dfrac{5\pi}{6}=5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>所以每个相位都有一处不小于 \(3\sqrt{3}\)。能对所有 \(x\) 成立的 \(b\)，必须满足 \(b\geqslant 3\sqrt{3}\)。</p>
+                <div class="formula-block">$$\forall\varphi,\ \exists x,\quad g_{\varphi}(x)\geqslant 3\sqrt{3}.$$</div>
+                <h3>\(\varphi=2k\pi\) 时处处不超过 \(3\sqrt{3}\)</h3>
+                <p>取 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)。此时 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是第（1）问的 \(f(x)\)。\(\varphi=0\) 是 \(k=0\) 的情形。</p>
+                <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)。全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。</p>
+                <p>由（1），\(f'(x)=10\cos 3x\sin 2x\)。在 \(\left[0,\pi\right]\) 上，\(f'=0\) 当 \(\sin 2x=0\) 或 \(\cos 3x=0\)，即</p>
+                <div class="formula-block">$$x=0,\ \dfrac{\pi}{6},\ \dfrac{\pi}{2},\ \dfrac{5\pi}{6},\ \pi.$$</div>
+                <div class="formula-block">$$f(0)=4,\quad f\left(\dfrac{\pi}{6}\right)=3\sqrt{3},\quad f\left(\dfrac{\pi}{2}\right)=0,\quad f(\pi)=-4.$$</div>
+                <div class="formula-block">$$f\left(\dfrac{5\pi}{6}\right)=5\cdot\left(-\dfrac{\sqrt{3}}{2}\right)-\cos\dfrac{25\pi}{6}=-\dfrac{5\sqrt{3}}{2}-\dfrac{\sqrt{3}}{2}=-3\sqrt{3}.$$</div>
+                <p>这里 \(\dfrac{25\pi}{6}=4\pi+\dfrac{\pi}{6}\)。五点里最大的是 \(3\sqrt{3}\)。</p>
+                <p>所以 \(\varphi=2k\pi\) 时，对任意实数 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant 3\sqrt{3}\)。等号在 \(x=\pm\dfrac{\pi}{6}+2m\pi\) 取到。</p>
+                <div class="formula-block">$$\exists\varphi,\ \forall x,\quad g_{\varphi}(x)\leqslant 3\sqrt{3}.$$</div>
+                <p>因此 \(b=3\sqrt{3}\) 做得到。比它小的数，对每一个相位都盖不住。</p>
+            </div>
+            <div class="result-box">
+                <p>\(b\) 的最小值是 \(3\sqrt{3}\)，在 \(\varphi=2k\pi\)（\(k\in\mathbb{Z}\)）时取到。</p>
+            </div>
+            <div class="link-note" id="complex">
+                <p><strong>有兴趣就看看。</strong>高二可以把复数乘法看成旋转。这一段不参加上面的证明，高一可以不看。</p>
+            </div>
+            <div class="solution-step">
+                <p>上面画面里的箭头，就是这些复数。慢的一支是 \(5(\cos x+i\sin x)\)，长度是 5，蓝色。快的一支取反之前长度是 1，角度是 \(5x+\varphi\)。减号再乘 \(-1\)，翻到反方向，就是橙色。横轴上接起来的两段是它们的实部，绿点是实部之和。</p>
+                <p>模是 1 时，乘法把角度相加。连乘五次，角度变成五倍。</p>
+                <div class="formula-block">$$e^{ix}=\cos x+i\sin x.$$</div>
+                <p>欧拉公式只是这个点的记号。上面的证明不用它。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>第（1）问告诉该找什么，第（2）问告诉为什么找得到</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">（1）该找什么</div>
+                    <strong>慢角与快角之和为 \(\pi\)</strong>
+                    <div class="give">半宽取 \(\dfrac{\pi}{6}\)，高度是 \(3\sqrt{3}\)</div>
+                </article>
+                <div class="arrow">接着用</div>
+                <article>
+                    <div class="tag">（2）为什么找得到</div>
+                    <strong>相位一变，窗口就挪开</strong>
+                    <div class="give">负号吸进相位，窗口里仍有余弦足够大的点</div>
+                </article>
+                <div class="arrow">接着用</div>
+                <article>
+                    <div class="tag">（3）接起来</div>
+                    <strong>两个正向的余弦一起把高度抬上去</strong>
+                    <div class="give">\(b\) 的最小值是 \(3\sqrt{3}\)</div>
+                </article>
+            </div>
+            <div class="motto">做综合题，先看出题人为什么把这三问放在一起。它们是在一步步教怎么做第（3）问。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">下面按试卷来写。步骤留全，不写想法。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> \(f(x)=5\cos x-\cos 5x\)。</p>
+                <div class="formula-block">$$f'(x)=-5\sin x+5\sin 5x=5(\sin 5x-\sin x)=10\cos 3x\sin 2x.$$</div>
+                <p>当 \(x\in\left(0,\dfrac{\pi}{4}\right)\) 时 \(\sin 2x&gt;0\)，\(f'\) 的符号与 \(\cos 3x\) 相同。故 \(x\in\left(0,\dfrac{\pi}{6}\right)\) 时 \(f'&gt;0\)，\(f\) 上升；\(x\in\left(\dfrac{\pi}{6},\dfrac{\pi}{4}\right)\) 时 \(f'&lt;0\)，\(f\) 下降。最大值在 \(x=\dfrac{\pi}{6}\) 处取得。</p>
+                <div class="formula-block">$$f\left(\dfrac{\pi}{6}\right)=5\cdot\dfrac{\sqrt{3}}{2}-\left(-\dfrac{\sqrt{3}}{2}\right)=3\sqrt{3},$$</div>
+                <div class="formula-block">$$f(0)=4,\qquad f\left(\dfrac{\pi}{4}\right)=\dfrac{5\sqrt{2}}{2}-\left(-\dfrac{\sqrt{2}}{2}\right)=3\sqrt{2}.$$</div>
+                <p>所以最大值为 \(3\sqrt{3}\)。</p>
+
+                <p><strong>（2）</strong> 设 \(\theta\in(0,\pi)\)，\(a\in\mathbb{R}\)。由 \(-\cos y=\cos(y+\pi)\)，</p>
+                <div class="formula-block">$$\cos y\leqslant\cos\theta\iff\cos(y+\pi)\geqslant-\cos\theta.$$</div>
+                <p>令 \(t=y+\pi\)，则 \(y\in[a-\theta,a+\theta]\) 等价于 \(t\in[a+\pi-\theta,a+\pi+\theta]\)。故原命题等价于：存在这样的 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。</p>
+                <p>该窗口长度为 \(2\theta\in(0,2\pi)\)。写 \(t=(2k+1)\pi+\alpha\)，其中 \(k\in\mathbb{Z}\)，\(\alpha\in(-\pi,\pi]\)。则 \(\cos t=-\cos\alpha\)。余弦在 \([0,\pi]\) 上严格递减，且 \(\cos(-\alpha)=\cos\alpha\)，故</p>
+                <div class="formula-block">$$\cos t&lt;-\cos\theta\iff\cos\alpha&gt;\cos\theta\iff|\alpha|&lt;\theta,$$</div>
+                <div class="formula-block">$$\cos t&lt;-\cos\theta\iff t\in\bigcup_{k\in\mathbb{Z}}\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big).$$</div>
+                <p>由于 \(2\theta&lt;2\pi\)，这些开区间两两不相交。</p>
+                <p>若窗口中每个点都满足 \(\cos t&lt;-\cos\theta\)，则窗口含于上述开区间的并。窗口连通，又不能跨过空隙（空隙里 \(\cos t\geqslant-\cos\theta\)），故它含于某一个 \(\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big)\)。</p>
+                <p>可是窗口两端之差为 \(2\theta\)，而该开区间中任意两点之差小于 \(2\theta\)。矛盾。</p>
+                <p>因此存在 \(t\in[a+\pi-\theta,a+\pi+\theta]\)，使 \(\cos t\geqslant-\cos\theta\)。代回 \(y=t-\pi\)，即存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)。</p>
+
+                <p><strong>（3）</strong> 先证 \(b\geqslant 3\sqrt{3}\)。设 \(\varphi\in\mathbb{R}\)。由 \(-\cos(5x+\varphi)=\cos(5x+\varphi+\pi)\)，</p>
+                <div class="formula-block">$$5\cos x-\cos(5x+\varphi)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
+                <p>当 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\) 时，\(\cos x\geqslant\dfrac{\sqrt{3}}{2}\)，且 \(t=5x+\varphi+\pi\) 走遍 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。该区间中心为 \(\varphi+\pi\)，半宽 \(\theta=\dfrac{5\pi}{6}\in(0,\pi)\)。</p>
+                <p>由（2）的等价形式，存在 \(t\) 属于这个闭区间，使 \(\cos t\geqslant-\cos\dfrac{5\pi}{6}=\dfrac{\sqrt{3}}{2}\)。令 \(x=\dfrac{t-\varphi-\pi}{5}\)，则 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)，且</p>
+                <div class="formula-block">$$5\cos x+\cos t\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>所以对任意 \(\varphi\)，表达式在某处不小于 \(3\sqrt{3}\)。从而 \(b\geqslant 3\sqrt{3}\)。</p>
+                <p>再证 \(b=3\sqrt{3}\) 可以取到。令 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)，则 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是（1）中的 \(f(x)\)。</p>
+                <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)，故全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。由（1），\(f'(x)=10\cos 3x\sin 2x\)。在 \(\left[0,\pi\right]\) 上 \(f'=0\) 的点为</p>
+                <div class="formula-block">$$x=0,\ \dfrac{\pi}{6},\ \dfrac{\pi}{2},\ \dfrac{5\pi}{6},\ \pi.$$</div>
+                <div class="formula-block">$$f(0)=4,\quad f\left(\dfrac{\pi}{6}\right)=3\sqrt{3},\quad f\left(\dfrac{\pi}{2}\right)=0,\quad f(\pi)=-4,$$</div>
+                <div class="formula-block">$$f\left(\dfrac{5\pi}{6}\right)=-\dfrac{5\sqrt{3}}{2}-\cos\dfrac{25\pi}{6}=-\dfrac{5\sqrt{3}}{2}-\dfrac{\sqrt{3}}{2}=-3\sqrt{3}.$$</div>
+                <p>其中 \(\dfrac{25\pi}{6}=4\pi+\dfrac{\pi}{6}\)。因此 \(\varphi=2k\pi\) 时，对任意 \(x\in\mathbb{R}\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant 3\sqrt{3}\)，且在 \(x=\dfrac{\pi}{6}\) 处等号成立。</p>
+                <p>所以 \(b\) 的最小值是 \(3\sqrt{3}\)。</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="../../js/jsxgraphcore.js?v=1"></script>
+    <script>
+        (function () {
+            var phiInput = document.getElementById("phiRange");
+            var xInput = document.getElementById("xRange");
+            var phiShow = document.getElementById("phiShow");
+            var xShow = document.getElementById("xShow");
+            var playBtn = document.getElementById("playBtn");
+            var v1 = document.getElementById("v1");
+            var v2 = document.getElementById("v2");
+            var v3 = document.getElementById("v3");
+            var turnsRead = document.getElementById("turnsRead");
+            var maxRead = document.getElementById("maxRead");
+            if (!phiInput || !xInput || !v1) return;
+
+            var phi = 0;
+            var xRad = 0;
+            var view = { max: 0, maxAt: Math.PI / 6 };
+            var baseline = 0;
+            var scannedPhi = null;
+            var fromAnim = false;
+            var playing = false;
+            var dir = 1;
+            var frame = 0;
+            var last = 0;
+            var speed = 360 / 6000;
+
+            function fmt(n) {
+                return (Math.round(n * 1000) / 1000).toFixed(3).replace("-", "−");
+            }
+
+            function fmtDeg(d) {
+                var r = Math.round(d * 10) / 10;
+                if (Math.abs(r - Math.round(r)) < 0.05) return String(Math.round(r));
+                return r.toFixed(1);
+            }
+
+            function mod360(d) {
+                return ((d % 360) + 360) % 360;
+            }
+
+            function valueAt(x, phase) {
+                return 5 * Math.cos(x) - Math.cos(5 * x + phase);
+            }
+
+            function critMax(phase) {
+                var best = -Infinity;
+                var at = 0;
+                var n, x, y;
+                function consider(x0) {
+                    x = x0 % (Math.PI * 2);
+                    if (x < 0) x += Math.PI * 2;
+                    y = valueAt(x, phase);
+                    if (y > best) {
+                        best = y;
+                        at = x;
+                    }
+                }
+                for (n = -8; n <= 16; n++) {
+                    consider(n * Math.PI / 2 - phase / 4);
+                    consider((Math.PI / 2 + n * Math.PI - phase / 2) / 3);
+                }
+                return { max: best, at: at };
+            }
+
+            baseline = 3 * Math.sqrt(3);
+
+            var boardsOk = !!window.JXG;
+            var waveBoard, planeBoard;
+            var slowGraph, fastGraph, sumGraph;
+            var vLineA, vLineB, maxA, maxB, maxPt;
+            var pSlow, pFast, pSum;
+            var slowTip, slowFoot, fastTip, fastFoot, sumPt;
+
+            function dot(board, fill, size) {
+                return board.create("point", [0, 0], {
+                    size: size,
+                    face: "o",
+                    fillColor: fill,
+                    strokeColor: fill,
+                    fixed: true,
+                    withLabel: false,
+                    highlight: false,
+                    showInfobox: false
+                });
+            }
+
+            function bootBoards() {
+                if (!boardsOk) {
+                    [].forEach.call(document.querySelectorAll(".jxgbox"), function (box) {
+                        box.textContent = "图像未能载入。";
+                    });
+                    return;
+                }
+                var lock = {
+                    showCopyright: false,
+                    showNavigation: false,
+                    showInfobox: false,
+                    pan: { enabled: false },
+                    zoom: { enabled: false, wheel: false, pinch: false }
+                };
+                waveBoard = JXG.JSXGraph.initBoard("waveBox", Object.assign({
+                    boundingbox: [-0.42, 7.15, Math.PI * 2 + 0.5, -6.85],
+                    axis: true,
+                    grid: false,
+                    keepAspectRatio: false,
+                    defaultAxes: {
+                        x: {
+                            name: "x",
+                            withLabel: true,
+                            strokeColor: "#94a3b8",
+                            label: { position: "rt", offset: [-2, 12], fontSize: 13, strokeColor: "#64748b" },
+                            ticks: {
+                                strokeColor: "#94a3b8",
+                                insertTicks: false,
+                                ticksDistance: Math.PI / 2,
+                                minorTicks: 0,
+                                majorHeight: 6,
+                                drawZero: true,
+                                label: { fontSize: 12, strokeColor: "#64748b", offset: [0, -8] },
+                                generateLabelText: function (tick) {
+                                    var x = tick && tick.usrCoords ? tick.usrCoords[1] : 0;
+                                    return Math.round(x * 180 / Math.PI) + "°";
+                                }
+                            }
+                        },
+                        y: {
+                            name: "y",
+                            withLabel: true,
+                            strokeColor: "#94a3b8",
+                            label: { position: "rt", offset: [4, 2], fontSize: 13, strokeColor: "#64748b" },
+                            ticks: {
+                                strokeColor: "#94a3b8",
+                                insertTicks: false,
+                                ticksDistance: 2,
+                                minorTicks: 0,
+                                majorHeight: 6,
+                                drawZero: false,
+                                label: { fontSize: 12, strokeColor: "#64748b", offset: [-4, 0], anchorX: "right" }
+                            }
+                        }
+                    }
+                }, lock));
+
+                var shade = waveBoard.create("polygon", [
+                    [0, -6.5], [Math.PI / 4, -6.5], [Math.PI / 4, 6.55], [0, 6.55]
+                ], {
+                    fillColor: "#d5e3f2",
+                    fillOpacity: 0.55,
+                    highlight: false,
+                    fixed: true,
+                    hasInnerPoints: false,
+                    vertices: { visible: false, fixed: true, withLabel: false },
+                    borders: { strokeWidth: 0, highlight: false, fixed: true }
+                });
+                if (shade && shade.vertices) {
+                    shade.vertices.forEach(function (v) {
+                        v.setAttribute({ visible: false, fixed: true, withLabel: false, size: 0 });
+                    });
+                }
+                if (shade && shade.borders) {
+                    shade.borders.forEach(function (b) {
+                        b.setAttribute({ visible: false, strokeWidth: 0 });
+                    });
+                }
+
+                slowGraph = waveBoard.create("functiongraph", [function (t) {
+                    return 5 * Math.cos(t);
+                }, 0, Math.PI * 2], { strokeColor: "#1d4ed8", strokeWidth: 2.2, highlight: false, numberPoints: 480 });
+                fastGraph = waveBoard.create("functiongraph", [function (t) {
+                    return -Math.cos(5 * t + phi);
+                }, 0, Math.PI * 2], { strokeColor: "#c2410c", strokeWidth: 2.2, highlight: false, numberPoints: 960 });
+                sumGraph = waveBoard.create("functiongraph", [function (t) {
+                    return valueAt(t, phi);
+                }, 0, Math.PI * 2], { strokeColor: "#166534", strokeWidth: 2.8, highlight: false, numberPoints: 960 });
+
+                vLineA = waveBoard.create("point", [0, -6.45], { visible: false, fixed: true, withLabel: false });
+                vLineB = waveBoard.create("point", [0, 6.55], { visible: false, fixed: true, withLabel: false });
+                waveBoard.create("segment", [vLineA, vLineB], { strokeColor: "#334155", strokeWidth: 1.4, dash: 2, highlight: false });
+                maxA = waveBoard.create("point", [0, 5.2], { visible: false, fixed: true, withLabel: false });
+                maxB = waveBoard.create("point", [Math.PI * 2, 5.2], { visible: false, fixed: true, withLabel: false });
+                waveBoard.create("segment", [maxA, maxB], { strokeColor: "#b42318", strokeWidth: 1.6, dash: 2, highlight: false });
+                pSlow = dot(waveBoard, "#1d4ed8", 1.6);
+                pFast = dot(waveBoard, "#c2410c", 1.6);
+                pSum = dot(waveBoard, "#166534", 2);
+                maxPt = dot(waveBoard, "#b42318", 2.3);
+
+                if (document.getElementById("planeBox")) {
+                    planeBoard = JXG.JSXGraph.initBoard("planeBox", Object.assign({
+                        boundingbox: [-6.8, 6.9, 6.9, -7.15],
+                        axis: true,
+                        grid: false,
+                        keepAspectRatio: true,
+                        defaultAxes: {
+                            x: {
+                                name: "实部",
+                                withLabel: true,
+                                strokeColor: "#94a3b8",
+                                label: { position: "rt", offset: [-8, 12], fontSize: 13, strokeColor: "#64748b" },
+                                ticks: {
+                                    strokeColor: "#cbd5e1",
+                                    insertTicks: false,
+                                    ticksDistance: 1,
+                                    minorTicks: 0,
+                                    majorHeight: 5,
+                                    drawZero: true,
+                                    label: { fontSize: 11, strokeColor: "#64748b", offset: [0, -8] }
+                                }
+                            },
+                            y: {
+                                name: "虚部",
+                                withLabel: true,
+                                strokeColor: "#94a3b8",
+                                label: { position: "rt", offset: [6, 2], fontSize: 13, strokeColor: "#64748b" },
+                                ticks: {
+                                    strokeColor: "#cbd5e1",
+                                    insertTicks: false,
+                                    ticksDistance: 1,
+                                    minorTicks: 0,
+                                    majorHeight: 5,
+                                    drawZero: false,
+                                    label: { fontSize: 11, strokeColor: "#64748b", offset: [-4, 0], anchorX: "right" }
+                                }
+                            }
+                        }
+                    }, lock));
+                    planeBoard.create("circle", [[0, 0], 5], {
+                        strokeColor: "#dbe4ef",
+                        strokeWidth: 1.2,
+                        fixed: true,
+                        highlight: false
+                    });
+                    planeBoard.create("circle", [[0, 0], 1], {
+                        strokeColor: "#94a3b8",
+                        strokeWidth: 1.3,
+                        fixed: true,
+                        highlight: false
+                    });
+                    var origin = planeBoard.create("point", [0, 0], {
+                        size: 1.2,
+                        fixed: true,
+                        withLabel: false,
+                        fillColor: "#64748b",
+                        strokeColor: "#64748b",
+                        highlight: false,
+                        showInfobox: false
+                    });
+                    slowTip = dot(planeBoard, "#1d4ed8", 2.2);
+                    slowFoot = dot(planeBoard, "#1d4ed8", 1.6);
+                    fastTip = dot(planeBoard, "#c2410c", 2.2);
+                    fastFoot = dot(planeBoard, "#c2410c", 1.6);
+                    sumPt = dot(planeBoard, "#166534", 2.8);
+                    planeBoard.create("segment", [origin, slowTip], { strokeColor: "#1d4ed8", strokeWidth: 2.4, highlight: false });
+                    planeBoard.create("segment", [slowTip, slowFoot], { strokeColor: "#1d4ed8", strokeWidth: 1.4, dash: 2, highlight: false });
+                    planeBoard.create("segment", [origin, slowFoot], { strokeColor: "#1d4ed8", strokeWidth: 3.2, highlight: false });
+                    planeBoard.create("segment", [origin, fastTip], { strokeColor: "#c2410c", strokeWidth: 2.4, highlight: false });
+                    planeBoard.create("segment", [fastTip, fastFoot], { strokeColor: "#c2410c", strokeWidth: 1.4, dash: 2, highlight: false });
+                    planeBoard.create("segment", [slowFoot, sumPt], { strokeColor: "#c2410c", strokeWidth: 3.4, highlight: false });
+                }
+
+                if (document.getElementById("q1Box")) {
+                    var q1Base = 3.42;
+                    var q1Board = JXG.JSXGraph.initBoard("q1Box", Object.assign({
+                        boundingbox: [-0.1, 5.62, Math.PI / 4 + 0.14, 3.05],
+                        axis: true,
+                        grid: false,
+                        keepAspectRatio: false,
+                        defaultAxes: {
+                            x: { visible: false, withLabel: false, ticks: { visible: false } },
+                            y: {
+                                name: "y",
+                                withLabel: true,
+                                strokeColor: "#94a3b8",
+                                label: { position: "rt", offset: [4, 2], fontSize: 13, strokeColor: "#64748b" },
+                                ticks: {
+                                    strokeColor: "#94a3b8",
+                                    insertTicks: false,
+                                    ticksDistance: 1,
+                                    minorTicks: 0,
+                                    majorHeight: 6,
+                                    drawZero: false,
+                                    label: { fontSize: 12, strokeColor: "#64748b", offset: [-4, 0], anchorX: "right" }
+                                }
+                            }
+                        }
+                    }, lock));
+                    q1Board.create("segment", [[0, q1Base], [Math.PI / 4, q1Base]], {
+                        strokeColor: "#94a3b8",
+                        strokeWidth: 1.2,
+                        fixed: true,
+                        highlight: false
+                    });
+                    [0, 15, 30, 45].forEach(function (deg) {
+                        var x = deg * Math.PI / 180;
+                        q1Board.create("segment", [[x, q1Base], [x, q1Base + 0.08]], {
+                            strokeColor: "#94a3b8",
+                            strokeWidth: 1.2,
+                            fixed: true,
+                            highlight: false
+                        });
+                        q1Board.create("text", [x, q1Base - 0.02, deg + "°"], {
+                            anchorX: "middle",
+                            anchorY: "top",
+                            fontSize: 12,
+                            strokeColor: "#64748b",
+                            fixed: true,
+                            highlight: false
+                        });
+                    });
+                    q1Board.create("segment", [[Math.PI / 6, q1Base], [Math.PI / 6, 3 * Math.sqrt(3)]], {
+                        strokeColor: "#166534",
+                        strokeWidth: 1.2,
+                        dash: 2,
+                        fixed: true,
+                        highlight: false
+                    });
+                    q1Board.create("functiongraph", [function (t) {
+                        return 5 * Math.cos(t) - Math.cos(5 * t);
+                    }, 0, Math.PI / 4], {
+                        strokeColor: "#166534",
+                        strokeWidth: 2.6,
+                        highlight: false,
+                        numberPoints: 240
+                    });
+                    q1Board.create("point", [Math.PI / 6, 3 * Math.sqrt(3)], {
+                        size: 2.2,
+                        face: "o",
+                        fillColor: "#166534",
+                        strokeColor: "#166534",
+                        fixed: true,
+                        withLabel: false,
+                        highlight: false,
+                        showInfobox: false
+                    });
+                }
+            }
+
+            function updateBoards(phiChanged) {
+                if (!boardsOk || !waveBoard) return;
+                var c = Math.cos(xRad);
+                var s = Math.sin(xRad);
+                var ang = 5 * xRad + phi;
+                var c5 = Math.cos(ang);
+                var s5 = Math.sin(ang);
+                pSlow.setPosition(JXG.COORDS_BY_USER, [xRad, 5 * c]);
+                pFast.setPosition(JXG.COORDS_BY_USER, [xRad, -c5]);
+                pSum.setPosition(JXG.COORDS_BY_USER, [xRad, 5 * c - c5]);
+                vLineA.setPosition(JXG.COORDS_BY_USER, [xRad, -6.45]);
+                vLineB.setPosition(JXG.COORDS_BY_USER, [xRad, 6.55]);
+                maxA.setPosition(JXG.COORDS_BY_USER, [0, view.max]);
+                maxB.setPosition(JXG.COORDS_BY_USER, [Math.PI * 2, view.max]);
+                maxPt.setPosition(JXG.COORDS_BY_USER, [view.maxAt, view.max]);
+                if (phiChanged) {
+                    if (fastGraph.updateCurve) fastGraph.updateCurve();
+                    if (sumGraph.updateCurve) sumGraph.updateCurve();
+                }
+                if (planeBoard && slowTip) {
+                    slowTip.setPosition(JXG.COORDS_BY_USER, [5 * c, 5 * s]);
+                    slowFoot.setPosition(JXG.COORDS_BY_USER, [5 * c, 0]);
+                    fastTip.setPosition(JXG.COORDS_BY_USER, [-c5, -s5]);
+                    fastFoot.setPosition(JXG.COORDS_BY_USER, [-c5, 0]);
+                    sumPt.setPosition(JXG.COORDS_BY_USER, [5 * c - c5, 0]);
+                    planeBoard.update();
+                }
+                waveBoard.update();
+            }
+
+            function update() {
+                var phiDeg = parseFloat(phiInput.value);
+                var xDeg = parseFloat(xInput.value);
+                if (isNaN(phiDeg)) phiDeg = 0;
+                if (isNaN(xDeg)) xDeg = 0;
+                phi = phiDeg * Math.PI / 180;
+                xRad = xDeg * Math.PI / 180;
+                var phiChanged = scannedPhi === null || Math.abs(phi - scannedPhi) > 1e-12;
+                if (phiChanged) {
+                    var found = critMax(phi);
+                    view.max = found.max;
+                    view.maxAt = found.at;
+                    scannedPhi = phi;
+                }
+                phiShow.textContent = fmtDeg(phiDeg) + "°";
+                xShow.textContent = fmtDeg(xDeg) + "°";
+                var c = Math.cos(xRad);
+                var c5 = Math.cos(5 * xRad + phi);
+                v1.textContent = fmt(5 * c);
+                v2.textContent = fmt(-c5);
+                v3.textContent = fmt(5 * c - c5);
+                var raw = 5 * xDeg + phiDeg;
+                var onCircle = mod360(raw);
+                var fastLine = fmtDeg(raw) + "°";
+                if (Math.abs(raw - onCircle) > 0.05) {
+                    fastLine = fmtDeg(raw) + "°，还没取反时方向是 " + fmtDeg(onCircle) + "°";
+                }
+                turnsRead.innerHTML = "慢角 " + fmtDeg(xDeg) + "°，快角 " + fastLine + "。慢角多 1°，快角多 5°。";
+                var diff = view.max - baseline;
+                var cmp;
+                if (Math.abs(diff) < 5e-4) {
+                    cmp = "当前相位 " + fmtDeg(phiDeg) + "°。所有时刻里的最高处约 " + fmt(view.max) + "。先记住它，再把相位拖开。";
+                } else if (diff > 0) {
+                    cmp = "φ = 0° 的最高处约 " + fmt(baseline) + "。当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，比 0° 高了 " + fmt(diff) + "。";
+                } else {
+                    cmp = "φ = 0° 的最高处约 " + fmt(baseline) + "。当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，比 0° 低了 " + fmt(-diff) + "。";
+                }
+                maxRead.textContent = cmp;
+                updateBoards(phiChanged);
+            }
+
+            function setPlaying(on) {
+                playing = on;
+                if (playBtn) {
+                    playBtn.textContent = on ? "暂停" : "播放";
+                    playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+                }
+                if (on) {
+                    last = 0;
+                    frame = requestAnimationFrame(tick);
+                } else if (frame) {
+                    cancelAnimationFrame(frame);
+                    frame = 0;
+                }
+            }
+
+            function pause() {
+                if (playing) setPlaying(false);
+            }
+
+            function tick(now) {
+                if (!playing) return;
+                if (!last) last = now;
+                var dt = Math.min(now - last, 40);
+                last = now;
+                var x = parseFloat(xInput.value) + dir * speed * dt;
+                if (x >= 360) {
+                    x = 360;
+                    dir = -1;
+                }
+                if (x <= 0) {
+                    x = 0;
+                    dir = 1;
+                }
+                fromAnim = true;
+                xInput.value = String(x);
+                fromAnim = false;
+                update();
+                frame = requestAnimationFrame(tick);
+            }
+
+            function jump(which, value) {
+                pause();
+                fromAnim = true;
+                which.value = String(value);
+                fromAnim = false;
+                update();
+            }
+
+            phiInput.addEventListener("input", function () {
+                if (!fromAnim) pause();
+                update();
+            });
+            xInput.addEventListener("input", function () {
+                if (!fromAnim) pause();
+                update();
+            });
+            phiInput.addEventListener("pointerdown", pause);
+            xInput.addEventListener("pointerdown", pause);
+            if (playBtn) {
+                playBtn.addEventListener("click", function () {
+                    setPlaying(!playing);
+                });
+            }
+            document.getElementById("resetBtn").addEventListener("click", function () {
+                dir = 1;
+                pause();
+                fromAnim = true;
+                phiInput.value = "0";
+                xInput.value = "0";
+                fromAnim = false;
+                update();
+            });
+            document.getElementById("jumpX0").addEventListener("click", function () { jump(xInput, 0); });
+            document.getElementById("jumpX30").addEventListener("click", function () { jump(xInput, 30); });
+            document.getElementById("jumpPhi180").addEventListener("click", function () { jump(phiInput, 180); });
+            var lookBtn = document.getElementById("lookBtn");
+            var lookHint = document.getElementById("lookHint");
+            if (lookBtn && lookHint) {
+                lookBtn.addEventListener("click", function () {
+                    lookHint.textContent = "第一空：慢角多 1°，快角多 5°，转满一圈就是 5 圈。第二空按恢复初始，读红线在 0° 的高度。第三空再拖相位，看红线升不升。";
+                });
+            }
+
+            bootBoards();
+            update();
+        })();
+    </script>
+    <script>
+        (function () {
+            var bar = document.getElementById("nowAsking");
+            var label = document.getElementById("nowLabel");
+            var slot = document.getElementById("nowText");
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll("section[data-q], section[data-nav='看']"));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector(".ask");
+                return { label: section.getAttribute("data-q") || section.getAttribute("data-nav"), html: ask ? ask.innerHTML : "" };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([slot]) : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty("--ask-space", bar.offsetHeight + "px");
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener("scroll", render, { passive: true });
+            window.addEventListener("resize", function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise ? MathJax.startup.promise : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=8"></script>
+</body>
+</html>

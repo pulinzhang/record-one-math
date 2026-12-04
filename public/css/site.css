@@ -817,6 +817,120 @@ body.lecture .status-readout {
     border-left: 4px solid var(--primary);
 }
 
+body.lecture .status-readout.is-max { border-left-color: #b42318; }
+
+body.lecture .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    margin-top: 0.35rem;
+}
+
+body.lecture .lab-grid > .canvas-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.lecture .interactive-panel .lab-grid .jxgbox { aspect-ratio: 1 / 1; }
+
+body.lecture .interactive-panel .lab-grid .is-wave .jxgbox { aspect-ratio: 1.65 / 1; }
+
+body.lecture .lab-meters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+}
+
+body.lecture .lab-meters p {
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    min-width: 0;
+}
+
+body.lecture .lab-k {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+body.lecture .lab-meters strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}
+
+body.lecture .lab-meters .is-slow { color: #1d4ed8; }
+body.lecture .lab-meters .is-fast { color: #c2410c; }
+body.lecture .lab-meters .is-sum { color: #166534; }
+
+body.lecture .lab-lines p { margin: 0.4rem 0; }
+
+body.lecture .lab-blank {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--secondary);
+    border: 0;
+    border-bottom: 1.5px solid var(--primary);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.1rem 0.35rem;
+    min-width: 7rem;
+    margin: 0 0.2rem;
+}
+
+body.lecture details.hold-solution {
+    margin-top: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem 0.8rem;
+}
+
+body.lecture details.hold-solution summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+body.lecture details.hold-solution p { margin-top: 0.55rem; }
+
+body.lecture .depth-wrap { overflow-x: auto; margin-top: 1rem; }
+
+body.lecture .depth-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+}
+
+body.lecture .depth-table th,
+body.lecture .depth-table td {
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+body.lecture .depth-table th {
+    background: #1e4b78;
+    color: #fff;
+    font-weight: 700;
+}
+
+body.lecture .depth-table td:nth-child(2) { background: #f8f4ec; }
+body.lecture .depth-table td:nth-child(3) { background: #f3f7f5; }
+
 body.lecture .case-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -1398,6 +1512,10 @@ body.catalog .repo a:hover {
     body.catalog .catalog { grid-template-columns: 1fr 1fr 1fr; }
 }
 
+@media (max-width: 860px) {
+    body.lecture .lab-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 720px) {
     body.lecture .canvas-pair,
     body.lecture .canvas-trio {
@@ -1429,6 +1547,7 @@ body.catalog .repo a:hover {
     }
     body.lecture .formula-block { padding: 0.75rem 0.6rem 0.9rem; }
     body.lecture .interactive-panel { padding: 1rem; }
+    body.lecture .lab-meters { grid-template-columns: 1fr; }
     body.lecture .keep { white-space: normal; }
 
     body.catalog { padding: 1.15rem 0.75rem 2rem; }
@@ -1581,6 +1700,14 @@ body.catalog .repo a:hover {
 
     body.lecture .translate-table {
         border: 1.5px solid #111 !important;
+    }
+
+    body.lecture .depth-table,
+    body.lecture .depth-table th,
+    body.lecture .depth-table td {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #111 !important;
     }
 
     body.lecture .translate-lead {
