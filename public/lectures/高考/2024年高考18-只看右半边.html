@@ -247,13 +247,17 @@
                 <h3>分界点条件</h3>
                 <p>由第（2）问，\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 是奇函数。\(1&lt;x&lt;2\) 就是 \(0&lt;t&lt;1\)。条件即</p>
                 <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
-                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。</p>
+                <h3><span class="step-num">1</span>先出候选</h3>
+                <p>分界点是 \(t=0\)，高度就是 \(a\)。解集要正好是 \((0,1)\)，这个高度先看成 \(-2\)，候选是 \(a=-2\)。这时还只是候选。</p>
+                <h3><span class="step-num">2</span>临界单独代入</h3>
+                <p>\(a=-2\) 时，\(t=0\) 的高度正好是 \(-2\)，这个点不进解集。\(t\) 靠近 \(0\) 时，\(G(t)\) 靠近 \(0\)，高度可以任意靠近 \(-2\)。右边会不会出现 \(G(t)+a\leqslant -2\)，这一步还看不出来，要等后面的单调性。分界点先贴住了。</p>
+                <h3><span class="step-num">3</span>往外退，写反例</h3>
                 <p>若 \(a&gt;-2\)，高度已经高于 \(-2\)。\(t=0\) 不在 \((0,1)\) 里，解集多了一个点。</p>
-                <p>若 \(a&lt;-2\)，缺口记成 \(\varepsilon=-2-a&gt;0\)。\(G\) 在 \(t=0\) 连续，就是：给这个 \(\varepsilon\)，能找到宽度 \(\delta\in(0,1)\)，只要 \(0&lt;t&lt;\delta\)，\(G\) 离开 \(0\) 的距离就小于缺口，\(\lvert G(t)\rvert&lt;\varepsilon\)。于是</p>
-                <div class="formula-block">$$G(t)+a&lt;a+\varepsilon=-2.$$</div>
-                <p>这些 \(t\) 落在 \((0,1)\) 里，却低于 \(-2\)，解集少了一段。</p>
-                <p>高的一边、低的一边都排掉，只剩</p>
-                <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
+                <p>若 \(a&lt;-2\)，低出 \(-2\) 的那一截是缺口 \(\varepsilon=-2-a&gt;0\)。这个正数由低出多少决定。先看 \(0&lt;t&lt;\dfrac12\) 时 \(\ln\dfrac{1+t}{1-t}&lt;4t\)。令 \(\varphi(t)=4t-\ln\dfrac{1+t}{1-t}\)，\(\varphi(0)=0\)。\(\varphi'(t)=4-\dfrac{2}{1-t^{2}}\)。这段里 \(1-t^{2}&gt;\dfrac34\)，所以 \(\dfrac{2}{1-t^{2}}&lt;\dfrac83&lt;4\)，\(\varphi'(t)&gt;0\)，\(\varphi(t)&gt;0\)。又 \(t^{2}&lt;1\)，故 \(t^{3}&lt;t\)。于是</p>
+                <div class="formula-block">$$\lvert G(t)\rvert&lt;4t+\lvert a\rvert t+\lvert b\rvert t=t\left(4+\lvert a\rvert+\lvert b\rvert\right).$$</div>
+                <p>取宽度 \(\delta=\min\left\{\dfrac12,\dfrac{\varepsilon}{4+\lvert a\rvert+\lvert b\rvert}\right\}&gt;0\)。它把 \(t\) 卡在分界点 \(0\) 的右侧。只要 \(0&lt;t&lt;\delta\)，就有 \(\lvert G(t)\rvert&lt;\varepsilon\)，于是 \(G(t)+a&lt;a+\varepsilon=-2\)。这些 \(t\) 落在 \((0,1)\) 里，却有 \(G(t)+a&lt;-2\)。往右这一小段就少了。</p>
+                <p>高的一边、低的一边都排掉，只剩已经单独看过的</p>
+                <div class="formula-block">$$a=-2.\tag{1}$$</div>
                 <h3>化成右半边</h3>
                 <p>由 (1)，\(a=-2\)。条件化为</p>
                 <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>
