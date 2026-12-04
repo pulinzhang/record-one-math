@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="stylesheet" href="../css/site.css?v=10">
+    <link rel="stylesheet" href="../css/site.css?v=13">
     <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
     <title>当且仅当 · 记一数学</title>
@@ -64,7 +64,7 @@
             <h1>当且仅当</h1>
             <p>\(P\) 当且仅当 \(Q\)，就是两个方向都成立：\(P\Rightarrow Q\)，并且 \(Q\Rightarrow P\)。</p>
             <p>解集要不多不少。分界点先卡住高度，单调性再决定等号留不留。</p>
-            <p>第 5 节是写下时的三招。第 6 节是写下之前再问四句。</p>
+            <p>第 4 节是牛顿和柯西，称呼是正着吵、反着吵。第 5 节是写下时的三招。第 6 节是写下之前再问四句。</p>
             <div class="badge-group">
                 <span class="badge">充要条件</span>
                 <span class="badge">单调性</span>
@@ -196,6 +196,38 @@
             <div class="result-box">\(k\geqslant -1\)。</div>
         </section>
 
+        <section class="card" data-q="牛顿和柯西">
+            <div class="section-header">
+                <span class="step-num">4</span>
+                <h2>牛顿和柯西</h2>
+            </div>
+            <p>四个称呼先记住。</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>牛顿：正着吵</h4>
+                    <p>先喊靠近了。对方问多近，一个数都没有，接不住。</p>
+                </div>
+                <div class="case-card">
+                    <h4>柯西：反着吵</h4>
+                    <p>精度先给，宽度再算。</p>
+                </div>
+                <div class="case-card">
+                    <h4>\(\varepsilon\)：精度</h4>
+                    <p>高度上对方要的那一截。</p>
+                </div>
+                <div class="case-card">
+                    <h4>\(\delta\)：宽度</h4>
+                    <p>横轴上卡在旁边的那一截。</p>
+                </div>
+            </div>
+            <p>看最直的一个：\(f(x)=x\)，要说明 \(x\) 靠近 \(1\) 时，高度靠近 \(1\)。对方给精度 \(\varepsilon=\dfrac12\)。取宽度 \(\delta=\dfrac12\)。\(0&lt;\lvert x-1\rvert&lt;\dfrac12\) 时，\(\lvert x-1\rvert&lt;\dfrac12\)。</p>
+            <div class="canvas-wrap">
+                <div id="ed-limit" class="jxgbox" role="img" aria-label="f(x) 等于 x。精度 ε 等于二分之一，画成上下两条虚线。宽度 δ 等于二分之一，画成左右两条虚线。蓝色一段落在这个精度里。空心点是 x 等于 1，看的是旁边。"></div>
+                <p class="cap">横线是精度 \(\varepsilon\)，竖线是宽度 \(\delta\)。蓝段落在这个精度里。空心点是 \(x=1\)，看的是旁边。</p>
+            </div>
+            <p>吵架会：<a href="牛顿和柯西.html">牛顿和柯西</a>。</p>
+        </section>
+
         <section class="card" data-q="三招">
             <div class="section-header">
                 <span class="step-num">5</span>
@@ -253,7 +285,7 @@
     <script src="../js/jsxgraphcore.js?v=1"></script>
     <script>
         (function () {
-            var ids = ["ed-keep", "ed-gap", "ed-flat"];
+            var ids = ["ed-keep", "ed-gap", "ed-flat", "ed-limit"];
             function failAll() {
                 ids.forEach(function (id) {
                     var el = document.getElementById(id);
@@ -376,8 +408,27 @@
                 txt(flat, 3.4, 0.48, "a=0", INK);
                 dot(flat, 1, -2, RED, RED);
             }
+
+            var lim = board("ed-limit", [-1.15, 2.05, 3.8, -0.7]);
+            if (lim) {
+                seg(lim, [0.5, -0.08], [0.5, 1.85], ORANGE, 1.4, true);
+                seg(lim, [1.5, -0.08], [1.5, 1.85], ORANGE, 1.4, true);
+                seg(lim, [0.15, 0.5], [2.02, 0.5], ORANGE, 1.4, true);
+                seg(lim, [0.15, 1.5], [2.02, 1.5], ORANGE, 1.4, true);
+                seg(lim, [1, -0.08], [1, 1.85], GRAY, 1.2, true);
+                seg(lim, [0.15, 0.15], [0.5, 0.5], SLATE, 2.2, false);
+                seg(lim, [0.52, 0.52], [1.48, 1.48], BLUE, 2.8, false);
+                seg(lim, [1.5, 1.5], [1.85, 1.85], SLATE, 2.2, false);
+                axes(lim, -0.4, 3.45, -0.5, 1.9);
+                bracketV(lim, 2.12, 1, 1.5, ORANGE);
+                txt(lim, 2.28, 1.25, "精度 ε=1/2", ORANGE, "left");
+                bracketH(lim, 1, 1.5, -0.28, ORANGE);
+                txt(lim, 1.25, -0.5, "宽度 δ=1/2", ORANGE);
+                txt(lim, 2.7, 1.72, "f(x)=x", INK);
+                dot(lim, 1, 1, "#fff", BLUE);
+            }
         })();
     </script>
-    <script src="../js/site.js?v=8"></script>
+    <script src="../js/site.js?v=11"></script>
 </body>
 </html>

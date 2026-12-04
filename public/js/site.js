@@ -121,7 +121,7 @@
             });
         })).then(function (pages) {
             var cssLink = document.querySelector("link[rel='stylesheet']");
-            var css = cssLink ? cssLink.href : new URL("css/site.css?v=10", location.href).href;
+            var css = cssLink ? cssLink.href : new URL("css/site.css?v=13", location.href).href;
             var mj = new URL("../vendor/tex-svg.js", css).href.replace(/[?#].*$/, "") + "?v=1";
             var html = "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><title>记一数学 · 讲义</title>"
                 + "<link rel=\"stylesheet\" href=\"" + css + "\">"

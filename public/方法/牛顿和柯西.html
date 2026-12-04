@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../css/site.css?v=13">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
+    <title>牛顿和柯西 · 记一数学</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印</button>
+            <a class="home-link" href="../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">方法</span>
+            <div class="now-text" id="nowText">牛顿正着吵，挂了。柯西反着吵，赢了。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">方法</div>
+            <h1>牛顿和柯西</h1>
+            <p>先给题。牛顿正着吵，挂了。柯西反着吵，赢了。</p>
+            <div class="badge-group">
+                <span class="badge">正着吵</span>
+                <span class="badge">反着吵</span>
+            </div>
+        </header>
+
+        <section class="card" data-q="题目">
+            <div class="section-header">
+                <span class="step-num">题</span>
+                <h2>先把题摆上</h2>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">题</div>
+                <p>已知 \(f(x)=ax\)。若 \(f(x)&gt;0\) 当且仅当 \(x&gt;0\)，求 \(a\)。</p>
+            </div>
+            <p>这局就吵这一句。谁先开口，谁怎么吵，下面见分晓。</p>
+        </section>
+
+        <section class="card" data-q="正着吵">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>牛顿上：正着吵，挂了</h2>
+            </div>
+            <p class="stage">正着吵，是自己先喊结论。牛顿在左，学生在右。</p>
+            <div class="play">
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>\(a\) 是正的！直线往上走，靠近 \(0\) 也掉不下去！完了！</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>等于几？</p>
+                </div>
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>反正正数！</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>\(a=0\) 呢？它离正数就差一口气。</p>
+                </div>
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>接近也算！你抬杠！</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>多近？你一个数都没给。接不住。</p>
+                </div>
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>……</p>
+                </div>
+            </div>
+            <div class="result-box">正着吵，挂了。</div>
+        </section>
+
+        <section class="card" data-q="反着吵">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>柯西上：反着吵，赢了</h2>
+            </div>
+            <p class="stage">反着吵，是让对方先出具体的一招，自己再算回去。学生在左，柯西在右。</p>
+            <div class="play face">
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>别先喊结论。你先出招。</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>我要两头。\(x&gt;0\) 时 \(ax\) 必须大于 \(0\)。\(x\leqslant 0\) 时不许再正。</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>行。你点：正的、零、还是负的？</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>正的。\(x=0.0001\) 也要正！</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>\(a&gt;0\)。正乘正还是正。再小也一样。</p>
+                    <p>\(a=1\)、\(a=\dfrac12\)、\(a=0.001\) 都接得住。</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>零！</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>你要 \(x=1\) 时大于 \(0\)。\(a=0\) 时 \(f(1)=0\)。零，出局。</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>负数！看着就往下！</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>看着不算。</p>
+                    <p>\(x=1\)，\(f(1)=a&lt;0\)，该正的是负的。\(x=-1\)，\(f(-1)=-a&gt;0\)，不该正的倒正了。负数，两头都倒。</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>所以？</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>三招出完了。剩下所有正数。\(a&gt;0\)。</p>
+                </div>
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>结论不还是我说的！</p>
+                </div>
+                <div class="line cauchy">
+                    <span class="who">柯西</span>
+                    <p>你先喊，接不住，挂了。我让他先出招，再一个个数回去。这局我赢。</p>
+                </div>
+            </div>
+            <div class="result-box">反着吵，赢了。\(a&gt;0\)。</div>
+            <div class="solution-step">
+                <h3><span class="step-num">1</span>先出候选</h3>
+                <p>分界点是 \(x=0\)，基准高度是 \(0\)。\(f(0)=0\)，任何 \(a\) 都贴在基准上，这一步还定不出数。解集要正好是 \((0,+\infty)\)，往右必须升高，候选是 \(a&gt;0\)。这时还只是候选。</p>
+                <h3><span class="step-num">2</span>临界单独代入</h3>
+                <p>\(a&gt;0\) 时 \(f(x)=ax\)。\(x&gt;0\) 时 \(ax&gt;0\)，严格大于 \(0\)。\(x\leqslant 0\) 时 \(ax\leqslant 0\)。两个方向都要写。</p>
+                <p>再看能不能任意靠近。任给精度 \(\varepsilon&gt;0\)，取宽度 \(\delta=\dfrac{\varepsilon}{a}&gt;0\)。它把 \(x\) 卡在分界点 \(0\) 的右侧。\(0&lt;x&lt;\delta\) 时</p>
+                <div class="formula-block">$$0&lt;ax&lt;a\cdot\frac{\varepsilon}{a}=\varepsilon.$$</div>
+                <p>高度大于 \(0\)，又可以进到任意小的 \(\varepsilon\) 里面。前者不掉下去，后者说明再退到 \(a\leqslant 0\) 必有反例。</p>
+                <h3><span class="step-num">3</span>往外退，写反例</h3>
+                <p>若 \(a=0\)，则 \(f(x)=0\)。取 \(x=1&gt;0\)，\(f(1)=0\)。<span class="is-warn">解集少了整段。当且仅当，少一段不行。</span></p>
+                <p>若 \(a&lt;0\)，取 \(x=1&gt;0\)，\(f(1)=a&lt;0\)。<span class="is-warn">右边少了。</span>取 \(x=-1&lt;0\)，\(f(-1)=-a&gt;0\)。<span class="is-warn">左边多了一截。当且仅当，多一截也不行。</span></p>
+                <p>外面都排掉，只剩已经单独看过的 \(a&gt;0\)。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">别收成一个最好看的数</div>
+                <p>看见「求 \(a\)」就写成 \(a=1\)，少了一整段正数。\(a=0\) 也要单独代，它不是「很小的正数」。</p>
+            </div>
+            <div class="motto">正着吵是先喊结论。反着吵是你先出招，我再算回去。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">这是一场教学吵架</div>
+                <p>牛顿和柯西在这里是两个角色，不是一段真实的历史对话。这一页只算直线 \(f(x)=ax\)。</p>
+            </div>
+        </section>
+    </div>
+    <script src="../js/site.js?v=11"></script>
+</body>
+</html>

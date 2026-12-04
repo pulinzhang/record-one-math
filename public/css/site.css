@@ -748,6 +748,76 @@ body.lecture .motto {
     font-weight: 600;
 }
 
+body.lecture .play {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0.35rem 0 1rem;
+}
+
+body.lecture .line {
+    width: min(22rem, 58%);
+    padding: 0.65rem 0.9rem 0.7rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f7f8fa;
+}
+
+body.lecture .line .who {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+}
+
+body.lecture .line p { margin: 0; }
+body.lecture .line p + p { margin-top: 0.4rem; }
+
+body.lecture .line.newton {
+    align-self: flex-start;
+    background: #fbf6ee;
+    border-color: #ead9c0;
+    border-bottom-left-radius: 4px;
+}
+
+body.lecture .line.newton .who { color: #9a6b2f; }
+
+body.lecture .line.student {
+    align-self: flex-end;
+    background: #fff;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 14px;
+}
+
+body.lecture .line.student .who { color: var(--text-muted); text-align: right; }
+
+body.lecture .play.face .line.student {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 14px;
+}
+
+body.lecture .play.face .line.student .who { text-align: left; }
+
+body.lecture .line.cauchy {
+    align-self: flex-end;
+    background: #eef3f8;
+    border-color: #c5d4e4;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 14px;
+}
+
+body.lecture .line.cauchy .who { color: var(--primary); text-align: right; }
+
+body.lecture .stage {
+    margin: 0.85rem 0 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+body.lecture .play .stage { margin: 0; }
+
 body.lecture .interactive-panel {
     background: #f4f6f8;
     border: 1px solid var(--border);
@@ -1707,6 +1777,7 @@ body.catalog .repo a:hover {
     body.lecture .matryoshka-box,
     body.lecture .case-card,
     body.lecture .motto,
+    body.lecture .line,
     body.lecture .flow-node,
     body.lecture figure,
     body.lecture .canvas-wrap,
@@ -1759,6 +1830,9 @@ body.catalog .repo a:hover {
     body.lecture .flow-node,
     body.lecture .flow-arrow,
     body.lecture .motto,
+    body.lecture .line,
+    body.lecture .line .who,
+    body.lecture .stage,
     body.lecture .handoff strong,
     body.lecture .handoff .give,
     body.lecture .handoff .arrow,
