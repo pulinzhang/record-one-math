@@ -64,7 +64,7 @@
             <div class="section-kicker">高考</div>
             <h1>一次换元走完三问</h1>
             <p>真数大于 \(0\)，并且分母中 \(x\neq 2\)，定义域是 \((0,2)\)。\(f'(x)\geqslant 0\) 就是 \(f\) 在这段上单调递增。中心对称就是存在一个点 \(P(m,n)\)。令 \(t=x-1\)，由原来变量的范围确定新元的范围，二者一一对应时取值不变，计算后再代回。</p>
-            <p>三问都先写成新元的函数。第（1）问看它增不增。第（2）问用 \(1+x\) 与 \(1-x\)，把原函数收成奇函数 \(G\)。第（3）问只留 \(G\) 的右半边。</p>
+            <p>三问都先写成新元的函数。第（1）问看它增不增。第（2）问用 \(1+t\) 与 \(1-t\)，把原函数收成奇函数 \(G(t)\)。第（3）问只对这个 \(G(t)\)，式子一步比一步短。</p>
             <div class="badge-group">
                 <span class="badge">导数即递增</span>
                 <span class="badge">存在中心</span>
@@ -91,7 +91,7 @@
             <p>第一眼只看两处。对数要真数大于 \(0\)，分母还要 \(x\neq 2\)。\(\dfrac{x}{2-x}&gt;0\) 且 \(x\neq 2\)，就是 \(x\in(0,2)\)。</p>
             <p>式子里已经有 \((x-1)\)。令 \(t=x-1\)，则 \(t\in(-1,1)\)，\(x=1+t\)。记</p>
             <div class="formula-block">$$F(t)=f(1+t)=\ln\frac{1+t}{1-t}+a(1+t)+bt^{3}.$$</div>
-            <p>\(F'(t)=f'(1+t)\)。第（1）问看这个导数。第（2）问再用 \(1+x\)、\(1-x\) 收成 \(G\)。</p>
+            <p>\(F'(t)=f'(1+t)\)。第（1）问看这个导数。第（2）问再用 \(1+t\)、\(1-t\) 收成 \(G(t)\)。第（3）问只对它求值。</p>
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>第（1）问用导数非负换成递增，第（2）问要你找出一个点 \(P(m,n)\)，第（3）问把同一条曲线的右半边卡在 \(-2\) 上面。</p>
@@ -115,7 +115,7 @@
                 </div>
                 <div class="case-card">
                     <h4>考点三：一次换元</h4>
-                    <p>第（1）问看 \(F'\)。第（2）问用 \(1+x\)、\(1-x\)，把原函数收成奇函数 \(G\)。</p>
+                    <p>第（1）问看 \(F'\)。第（2）问用 \(1+t\)、\(1-t\)，把原函数收成奇函数 \(G(t)\)。</p>
                 </div>
             </div>
             <div class="matryoshka-box translate-block">
@@ -144,12 +144,12 @@
                             <tr>
                                 <td data-label="原题说">曲线 \(y=f(x)\) 是中心对称图形</td>
                                 <td data-label="白话">存在一个点 \(P(m,n)\)，左右绕着它转</td>
-                                <td data-label="执行">取 \(1+x\) 与 \(1-x\)，记 \(G(x)=f(1+x)-a\)</td>
+                                <td data-label="执行">取 \(1+t\) 与 \(1-t\)，记 \(G(t)=f(1+t)-a\)</td>
                             </tr>
                             <tr>
                                 <td data-label="原题说">\(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)</td>
-                                <td data-label="白话">比 \(-2\) 高的 \(t\)，正好是 \(0\) 的右侧</td>
-                                <td data-label="执行">先钉住 \(f(1)\)。右半边看 \(G'\) 的符号</td>
+                                <td data-label="白话">分析和解答都写成 \(G(t)\)，式子一步比一步短</td>
+                                <td data-label="执行">分界点高度就是 \(a\)，直接得 \(a=-2\)。再化成 \(G(t)&gt;0\)，看括号</td>
                             </tr>
                         </tbody>
                     </table>
@@ -194,7 +194,7 @@
         <section class="card" data-q="第（2）问">
             <div class="section-header">
                 <span class="step-num">2</span>
-                <h2>第（2）问：用 \(1-x\) 收成 \(G\)</h2>
+                <h2>第（2）问：用 \(1-t\) 收成 \(G(t)\)</h2>
             </div>
             <div class="ask">证明：曲线 \(y=f(x)\) 是中心对称图形。</div>
             <div class="mindset-box">
@@ -211,24 +211,24 @@
             </div>
             <div class="solution-step">
                 <p>曲线关于 \(P(m,n)\) 中心对称，是说：自变量在定义域中时，关于 \(m\) 的对称点也在，且两个函数值之和为 \(2n\)。</p>
-                <p>取 \(m=1\)。设 \(x\in(-1,1)\)，则 \(1+x\) 与 \(1-x\) 都在 \((0,2)\) 里。</p>
-                <div class="formula-block">$$f(1+x)+f(1-x)=2a.$$</div>
-                <p>对数互为相反数，\(bx^{3}\) 与 \(b(-x)^{3}\) 也互为相反数。一次项 \(a(1+x)+a(1-x)=2a\)。故 \(n=a\)。</p>
+                <p>取 \(m=1\)。设 \(t\in(-1,1)\)，则 \(1+t\) 与 \(1-t\) 都在 \((0,2)\) 里。</p>
+                <div class="formula-block">$$f(1+t)+f(1-t)=2a.$$</div>
+                <p>对数互为相反数，\(bt^{3}\) 与 \(b(-t)^{3}\) 也互为相反数。一次项 \(a(1+t)+a(1-t)=2a\)。故 \(n=a\)。</p>
                 <p>点 \(P(1,a)\) 就是对称中心。减去这个高度，原函数收成</p>
-                <div class="formula-block">$$G(x)=f(1+x)-a=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
-                <p>\(G(-x)=f(1-x)-a=-G(x)\)。\(G\) 是奇函数，后面只留它。</p>
+                <div class="formula-block">$$G(t)=f(1+t)-a=\ln\frac{1+t}{1-t}+at+bt^{3}.$$</div>
+                <p>\(G(-t)=f(1-t)-a=-G(t)\)。\(G\) 是奇函数。后面分析和求值都只对这个 \(G(t)\)。</p>
             </div>
             <div class="canvas-wrap">
                 <div id="sym-board" class="jxgbox" role="img" aria-label="曲线关于点 P(1, a) 中心对称。虚线段连接一对对称点，中点落在橙点上。图中的 a、b 只是用来画出形状。"></div>
                 <p class="cap">橙点是 \(P(1,a)\)。虚线连接一对对称点，中点落在橙点上。图里的 \(a\)、\(b\) 只为看见形状，\(n\) 随 \(a\) 走。</p>
             </div>
-            <div class="result-box">关于 \(P(1,a)\) 对称。原函数收成 \(G(x)=\ln\dfrac{1+x}{1-x}+ax+bx^{3}\)。</div>
+            <div class="result-box">关于 \(P(1,a)\) 对称。原函数收成 \(G(t)=\ln\dfrac{1+t}{1-t}+at+bt^{3}\)。</div>
         </section>
 
         <section class="card" data-q="第（3）问">
             <div class="section-header">
                 <span class="step-num">3</span>
-                <h2>第（3）问：看 \(G'\) 的符号</h2>
+                <h2>第（3）问：收成 \(G(t)\)</h2>
             </div>
             <div class="ask">若 \(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)，求 \(b\) 的取值范围。</div>
             <div class="mindset-box">
@@ -241,31 +241,25 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「当且仅当 \(1&lt;x&lt;2\)」。它招呼的是：分界点先定死，再看 \(G'\) 的符号。</p>
+                <p>暗号是「当且仅当 \(1&lt;x&lt;2\)」。它招呼的是：分界点贴在界上，再用单调性读出范围。</p>
             </div>
             <div class="solution-step">
-                <h3>分界点把 \(a\) 钉住</h3>
-                <p>条件是：\(f(x)&gt;-2\) 的解集正好是 \((1,2)\)。\(f(1)=a\)。</p>
-                <p>若 \(a&gt;-2\)，则 \(f(1)&gt;-2\)。\(x=1\) 不在 \((1,2)\) 里，解集多了一个点。</p>
-                <p>若 \(a&lt;-2\)，取 \(\varepsilon=-2-a&gt;0\)。由连续，存在 \(\delta\in(0,1)\)，当 \(1&lt;x&lt;1+\delta\) 时，\(|f(x)-a|&lt;\varepsilon\)，从而 \(f(x)&lt;a+\varepsilon=-2\)。这些 \(x\) 落在 \((1,2)\) 里，却不高于 \(-2\)。</p>
-                <p>故 \(a=-2\)。中心是 \(P(1,-2)\)。</p>
-                <h3>奇函数把左边交出去</h3>
-                <p>第（2）问已经得到奇函数</p>
-                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
-                <p>把 \(a=-2\) 代进去：</p>
-                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}-2x+bx^{3},\qquad x\in(-1,1).$$</div>
-                <p>\(f(1+x)=G(x)-2\)，所以 \(f(1+x)&gt;-2\) 就是 \(G(x)&gt;0\)。\(1&lt;1+x&lt;2\) 就是 \(0&lt;x&lt;1\)。</p>
-                <p>若对任意 \(x\in(0,1)\) 都有 \(G(x)&gt;0\)，则 \(x\in(-1,0)\) 时 \(G(x)=-G(-x)&lt;0\)，再加上 \(G(0)=0\)，解集正好是 \((0,1)\)。所以只需证右半边：</p>
-                <div class="formula-block">$$G(x)&gt;0\quad(0&lt;x&lt;1).$$</div>
-                <h3>看 \(G'\) 的符号</h3>
-                <div class="formula-block">$$G'(x)=\frac{2}{1-x^{2}}-2+3bx^{2}=x^{2}\left(\frac{2}{1-x^{2}}+3b\right).$$</div>
-                <p>\(x\in(0,1)\) 时 \(x^{2}&gt;0\)，且 \(0&lt;1-x^{2}&lt;1\)，故 \(\dfrac{2}{1-x^{2}}&gt;2\)。</p>
-                <p><strong>\(b\geqslant -\dfrac{2}{3}\) 时</strong>，</p>
-                <div class="formula-block">$$\frac{2}{1-x^{2}}+3b&gt;2+3b\geqslant 0,$$</div>
-                <p>故 \(G'(x)&gt;0\)。\(b=-\dfrac{2}{3}\) 时，\(2+3b=0\)，左边仍严格大于 \(0\)，等号留在范围内。\(G\) 在 \([0,1)\) 上严格递增，\(G(x)&gt;G(0)=0\)。右半边成立，左边和 \(x=0\) 已由奇函数交出去。</p>
-                <p><strong>\(b&lt;-\dfrac{2}{3}\) 时</strong>，\(b&lt;0\)，故 \(\dfrac{2}{3b}&lt;0\)，从而 \(1+\dfrac{2}{3b}&lt;1\)。又 \(-3b&gt;2\)，取倒数并乘 \(2\)，得 \(-\dfrac{2}{3b}&lt;1\)，即 \(\dfrac{2}{3b}&gt;-1\)。故 \(0&lt;1+\dfrac{2}{3b}&lt;1\)。令</p>
-                <div class="formula-block">$$x_{1}=\sqrt{1+\frac{2}{3b}},$$</div>
-                <p>则 \(x_{1}\in(0,1)\)，且 \(1-x_{1}^{2}=-\dfrac{2}{3b}\)。当 \(0&lt;x&lt;x_{1}\) 时，\(1-x^{2}&gt;-\dfrac{2}{3b}\)，取倒数再乘 \(2\)，得 \(\dfrac{2}{1-x^{2}}&lt;-3b\)，故 \(G'(x)&lt;0\)。于是 \(G(x_{1})&lt;G(0)=0\)。右半边破了。</p>
+                <h3>分界点条件</h3>
+                <p>由第（2）问，\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 是奇函数。\(1&lt;x&lt;2\) 就是 \(0&lt;t&lt;1\)。条件即</p>
+                <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
+                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。解集恰好是 \((0,1)\)，所以这个高度不能高也不能低：高了，\(t=0\) 自己混进解集；低了，由连续，\(0\) 右侧一小段被排出去。故</p>
+                <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
+                <h3>化成右半边</h3>
+                <p>由 (1)，\(a=-2\)。条件化为</p>
+                <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>
+                <p>由奇性，只需 \(G(t)&gt;0\)（\(0&lt;t&lt;1\)）。把 \(a=-2\) 代进 \(G\)：</p>
+                <div class="formula-block">$$G(t)=\ln\frac{1+t}{1-t}-2t+bt^{3}.$$</div>
+                <h3>单调性直接读出范围</h3>
+                <div class="formula-block">$$G'(t)=t^{2}\left(\frac{2}{1-t^{2}}+3b\right).$$</div>
+                <p>\(t\in(0,1)\) 时 \(t^{2}&gt;0\)，符号只看括号。又 \(0&lt;1-t^{2}&lt;1\)，故 \(\dfrac{2}{1-t^{2}}&gt;2\)，而且 \(t\) 靠近 \(0\) 时它可以任意靠近 \(2\)。括号比 \(2+3b\) 大，又可以任意靠近 \(2+3b\)。</p>
+                <p>要 (2) 成立，需括号恒正，当且仅当</p>
+                <div class="formula-block">$$b\geqslant -\frac{2}{3}.$$</div>
+                <p>\(b=-\dfrac{2}{3}\) 时 \(2+3b=0\)，括号仍严格大于 \(0\)，等号留着。于是 \(G'(t)&gt;0\)，\(G(t)&gt;G(0)=0\)。</p>
             </div>
             <div class="result-box">\(b\geqslant -\dfrac{2}{3}\)。</div>
             <div class="interactive-panel">
@@ -282,8 +276,8 @@
                 </div>
                 <div class="status-readout" id="bStatus"></div>
                 <div class="canvas-wrap">
-                    <div id="half-board" class="jxgbox" role="img" aria-label="奇函数 G(x) 的图像。右半边是蓝色。横轴上方才算高于 -2。b 小于临界时，红点标出右半边掉到横轴下方的位置。"></div>
-                    <p class="cap">灰线是左半边，蓝线是右半边。横轴是 \(G=0\)，也就是 \(f=-2\)。红点出现时，右半边已经掉下去。</p>
+                    <div id="half-board" class="jxgbox" role="img" aria-label="奇函数 G(t) 的图像。右半边是蓝色。横轴上方才算高于 -2。b 小于临界时，红点标出右半边掉到横轴下方的位置。"></div>
+                    <p class="cap">灰线是左半边，蓝线是右半边。横轴是 \(G(t)=0\)，也就是 \(f=-2\)。红点出现时，右半边已经掉下去。</p>
                 </div>
             </div>
         </section>
@@ -291,7 +285,7 @@
         <section class="card" data-nav="连">
             <div class="section-header">
                 <span class="step-num">连</span>
-                <h2>先看导数，再用 \(1-x\) 收成 \(G\)</h2>
+                <h2>先看导数，再收成 \(G(t)\)</h2>
             </div>
             <div class="handoff">
                 <article>
@@ -302,18 +296,18 @@
                 <div class="arrow">点留下</div>
                 <article>
                     <div class="tag">（2）存在 \(P(m,n)\)</div>
-                    <strong>\(1+x\) 与 \(1-x\)</strong>
-                    <div class="give">\(G(x)=\ln\dfrac{1+x}{1-x}+ax+bx^{3}\)</div>
+                    <strong>\(1+t\) 与 \(1-t\)</strong>
+                    <div class="give">\(G(t)=\ln\dfrac{1+t}{1-t}+at+bt^{3}\)</div>
                 </article>
                 <div class="arrow">只留右边</div>
                 <article>
                     <div class="tag">（3）当且仅当</div>
-                    <strong>看 \(G'\) 的符号</strong>
+                    <strong>单调性读出范围</strong>
                     <div class="give">\(b\geqslant -\dfrac{2}{3}\)</div>
                 </article>
             </div>
-            <p>第（3）问把 \(a\) 代成 \(-2\)，\(G\) 只剩 \(\ln\dfrac{1+x}{1-x}-2x+bx^{3}\)。两问共用导数里的那个 \(2\)：第（1）问是 \(\dfrac{2}{1-t^{2}}\) 的最低，第（3）问拿它去和 \(-3b\) 比。</p>
-            <div class="motto">中心是 \((1,a)\)。用 \(1+x\) 与 \(1-x\)，原函数收成 \(G\)。</div>
+            <p>第（3）问在分界点直接读出 \(a=-2\)。条件化成 \(G(t)&gt;0\)。括号恒正直接读出 \(b\geqslant -\dfrac{2}{3}\)。</p>
+            <div class="motto">中心是 \((1,a)\)。收成 \(G(t)\) 之后，式子只变短，不再回到 \(f\)。</div>
         </section>
 
         <section class="card paper-card">
@@ -336,31 +330,25 @@
                 <p>因此 \(F'(t)\geqslant 0\) 对任意 \(t\in(-1,1)\) 成立当且仅当 \(a\geqslant -2\)。所以 \(a\) 的最小值为 \(-2\)。</p>
 
                 <p><strong>（2）</strong> 曲线关于点 \(P(m,n)\) 中心对称，是说：自变量在定义域中时，关于 \(m\) 的对称点也在定义域中，且两个函数值之和为 \(2n\)。</p>
-                <p>取 \(m=1\)。设 \(x\in(-1,1)\)，则 \(1+x\) 与 \(1-x\) 都在 \((0,2)\) 中。对数项互为相反数，\(bx^{3}\) 与 \(b(-x)^{3}\) 互为相反数，故</p>
-                <div class="formula-block">$$f(1+x)+f(1-x)=a(1+x)+a(1-x)=2a.$$</div>
+                <p>取 \(m=1\)。设 \(t\in(-1,1)\)，则 \(1+t\) 与 \(1-t\) 都在 \((0,2)\) 中。对数项互为相反数，\(bt^{3}\) 与 \(b(-t)^{3}\) 互为相反数，故</p>
+                <div class="formula-block">$$f(1+t)+f(1-t)=a(1+t)+a(1-t)=2a.$$</div>
                 <p>取 \(n=a\)，则曲线关于点 \(P(1,a)\) 中心对称。记</p>
-                <div class="formula-block">$$G(x)=f(1+x)-a=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
-                <p>于是 \(G(-x)=f(1-x)-a=-G(x)\)。</p>
+                <div class="formula-block">$$G(t)=f(1+t)-a=\ln\frac{1+t}{1-t}+at+bt^{3}.$$</div>
+                <p>于是 \(G(-t)=f(1-t)-a=-G(t)\)。</p>
 
-                <p><strong>（3）</strong> \(f(1)=a\)。条件即 \(\{x\in(0,2):f(x)&gt;-2\}=(1,2)\)。</p>
-                <p>若 \(a&gt;-2\)，则 \(f(1)&gt;-2\)，而 \(1\notin(1,2)\)，矛盾。</p>
-                <p>若 \(a&lt;-2\)，取 \(\varepsilon=-2-a&gt;0\)。\(f\) 在 \(x=1\) 处连续，故存在 \(\delta\in(0,1)\)，当 \(1&lt;x&lt;1+\delta\) 时 \(|f(x)-a|&lt;\varepsilon\)，从而 \(f(x)&lt;-2\)，与 \(1&lt;x&lt;2\) 时 \(f(x)&gt;-2\) 矛盾。</p>
-                <p>故 \(a=-2\)。由（2），</p>
-                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}+ax+bx^{3}.$$</div>
-                <p>代入 \(a=-2\)，得</p>
-                <div class="formula-block">$$G(x)=\ln\frac{1+x}{1-x}-2x+bx^{3}.$$</div>
-                <p>\(G(-x)=-G(x)\)，\(G(0)=0\)。又 \(f(1+x)=G(x)-2\)，故 \(f(1+x)&gt;-2\iff G(x)&gt;0\)。\(1&lt;1+x&lt;2\iff 0&lt;x&lt;1\)。</p>
-                <p>若对任意 \(x\in(0,1)\) 有 \(G(x)&gt;0\)，则 \(x\in(-1,0)\) 时 \(G(x)&lt;0\)。结合 \(G(0)=0\)，得 \(G(x)&gt;0\iff 0&lt;x&lt;1\)。故只需 \(G(x)&gt;0\) 对任意 \(x\in(0,1)\) 成立。</p>
-                <div class="formula-block">$$G'(x)=\frac{2}{1-x^{2}}-2+3bx^{2}=x^{2}\left(\frac{2}{1-x^{2}}+3b\right).$$</div>
-                <p>当 \(x\in(0,1)\) 时，\(x^{2}&gt;0\)，且 \(0&lt;1-x^{2}&lt;1\)，故 \(\dfrac{2}{1-x^{2}}&gt;2\)。</p>
-                <p>若 \(b\geqslant -\dfrac{2}{3}\)，则对任意 \(x\in(0,1)\)，</p>
-                <div class="formula-block">$$\frac{2}{1-x^{2}}+3b&gt;2+3b\geqslant 0,$$</div>
-                <p>故 \(G'(x)&gt;0\)。因此 \(G\) 在 \([0,1)\) 上严格递增，\(G(x)&gt;G(0)=0\)。条件成立。</p>
-                <p>若 \(b&lt;-\dfrac{2}{3}\)，则 \(b&lt;0\)，\(\dfrac{2}{3b}&lt;0\)，故 \(1+\dfrac{2}{3b}&lt;1\)。又 \(3b&lt;-2\)，得 \(-3b&gt;2\)。两边为正，取倒数得 \(\dfrac{1}{-3b}&lt;\dfrac{1}{2}\)，从而 \(\dfrac{2}{3b}&gt;-1\)，即 \(1+\dfrac{2}{3b}&gt;0\)。</p>
-                <p>所以 \(0&lt;1+\dfrac{2}{3b}&lt;1\)。令 \(x_{1}=\sqrt{1+\dfrac{2}{3b}}\)，则 \(x_{1}\in(0,1)\)，且 \(1-x_{1}^{2}=-\dfrac{2}{3b}\)。</p>
-                <p>当 \(0&lt;x&lt;x_{1}\) 时，\(1-x^{2}&gt;-\dfrac{2}{3b}&gt;0\)，取倒数并乘 \(2\) 得 \(\dfrac{2}{1-x^{2}}&lt;-3b\)，故 \(G'(x)&lt;0\)。</p>
-                <p>因此 \(G\) 在 \([0,x_{1}]\) 上严格递减，\(G(x_{1})&lt;G(0)=0\)。这与 \(x\in(0,1)\) 时 \(G(x)&gt;0\) 矛盾。</p>
-                <p>综上所述，\(b\geqslant -\dfrac{2}{3}\)。</p>
+                <p><strong>（3）</strong> 由（2），\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 为奇函数。\(1&lt;x&lt;2\iff 0&lt;t&lt;1\)，故条件即</p>
+                <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
+                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。解集恰好是 \((0,1)\)，所以这个高度不能高也不能低：高了，\(t=0\) 自己混进解集；低了，由连续，\(0\) 右侧一小段被排出去。故</p>
+                <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
+                <p>由 (1)，\(a=-2\)。条件化为</p>
+                <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>
+                <p>由奇性，只需 \(G(t)&gt;0\)（\(0&lt;t&lt;1\)）。把 \(a=-2\) 代入 \(G(t)=\ln\dfrac{1+t}{1-t}+at+bt^{3}\)，得</p>
+                <div class="formula-block">$$G(t)=\ln\frac{1+t}{1-t}-2t+bt^{3}.$$</div>
+                <p>求导得</p>
+                <div class="formula-block">$$G'(t)=\frac{2}{1-t^{2}}-2+3bt^{2}=t^{2}\left(\frac{2}{1-t^{2}}+3b\right).$$</div>
+                <p>当 \(t\in(0,1)\) 时，\(t^{2}&gt;0\)，故 \(G'(t)\) 与括号 \(\dfrac{2}{1-t^{2}}+3b\) 同号。又 \(0&lt;1-t^{2}&lt;1\)，所以 \(\dfrac{2}{1-t^{2}}&gt;2\)。当 \(t\to 0\) 时，\(\dfrac{2}{1-t^{2}}\to 2\)，因此该分式可以任意靠近 \(2\)。</p>
+                <p>于是括号恒为正，当且仅当 \(2+3b\geqslant 0\)，即 \(b\geqslant -\dfrac{2}{3}\)。此时 \(G'(t)&gt;0\)。特别地，\(b=-\dfrac{2}{3}\) 时 \(2+3b=0\)，而 \(\dfrac{2}{1-t^{2}}&gt;2\)，括号仍严格大于 \(0\)。因此 \(G\) 在 \([0,1)\) 上严格递增，\(G(t)&gt;G(0)=0\)，(2) 成立。</p>
+                <p>故 \(b\geqslant -\dfrac{2}{3}\)。</p>
             </div>
         </section>
     </div>
@@ -488,7 +476,7 @@
             name: "", size: 3.2, face: "o", fillColor: RED, strokeColor: RED, strokeWidth: 2,
             fixed: true, highlight: false, showInfobox: false, withLabel: false, visible: false
         });
-        txt(half, 0.96, -0.14, "x", INK);
+        txt(half, 0.96, -0.14, "t", INK);
         txt(half, 0.1, 1.1, "G", BLUE);
         function fmtB(b) {
             if (Math.abs(b) < 5e-4) return "0";
