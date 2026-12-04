@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../css/site.css?v=10">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
+    <title>当且仅当 · 记一数学</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印</button>
+            <a class="home-link" href="../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">方法</span>
+            <div class="now-text" id="nowText">\(P\) 当且仅当 \(Q\)，就是 \(P\Rightarrow Q\) 并且 \(Q\Rightarrow P\)。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">方法</div>
+            <h1>当且仅当</h1>
+            <p>\(P\) 当且仅当 \(Q\)，就是两个方向都成立：\(P\Rightarrow Q\)，并且 \(Q\Rightarrow P\)。</p>
+            <p>解集要不多不少。分界点先卡住高度，单调性再决定等号留不留。</p>
+            <p>第 5 节是写下时的三招。第 6 节是写下之前再问四句。</p>
+            <div class="badge-group">
+                <span class="badge">充要条件</span>
+                <span class="badge">单调性</span>
+            </div>
+        </header>
+
+        <section class="card" data-q="两个方向">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>两个方向</h2>
+            </div>
+            <p>题里写「\(f(x)&gt;0\) 当且仅当 \(x&gt;1\)」时，把 \(f(x)&gt;0\) 记作 \(P\)，把 \(x&gt;1\) 记作 \(Q\)。</p>
+            <p>解集，是使 \(P\) 成立的全体 \(x\)。这里就是使 \(f(x)&gt;0\) 的那些 \(x\)。当且仅当 \(x&gt;1\)，是说这个集合要正好等于 \((1,+\infty)\)：里面的点都算进去，外面的点都不算进去。</p>
+            <p>分界点，是解集靠边的那个数。\((1,+\infty)\) 的分界点是 \(1\)：\(x\leqslant 1\) 不在里面，\(x&gt;1\) 整段都要在里面。后面先看函数在这一点的高度。</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>\(P\Rightarrow Q\)：不能多</h4>
+                    <p>只要 \(f(x)&gt;0\)，\(x\) 就一定大于 \(1\)。解集里不能混进 \(x\leqslant 1\) 的点。</p>
+                </div>
+                <div class="case-card">
+                    <h4>\(Q\Rightarrow P\)：不能少</h4>
+                    <p>只要 \(x&gt;1\)，就一定有 \(f(x)&gt;0\)。这一段里不能有 \(f(x)\leqslant 0\) 的点。</p>
+                </div>
+            </div>
+            <p>三招按这个顺序写。</p>
+            <div class="case-grid move-index">
+                <div class="case-card">
+                    <h4><span class="step-num">1</span>先出候选</h4>
+                    <p>分界点的高度先对上基准。这时还只是候选。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">2</span>临界单独代入</h4>
+                    <p>只代这一个值，两个方向都写。严格大于，并且可以任意靠近。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">3</span>往外退，写反例</h4>
+                    <p>高的一边不能多，低的一边不能少。竖着写 \(\varepsilon\)，横着写 \(\delta\)。</p>
+                </div>
+            </div>
+            <p>下面用 \(f(x)=ax-2\) 把这三招走一遍。</p>
+            <div class="solution-step">
+                <h3>先把 \(a\) 卡成 \(2\)</h3>
+                <div class="ask">已知 \(f(x)=ax-2\)。若 \(f(x)&gt;0\) 当且仅当 \(x&gt;1\)，求 \(a\)。</div>
+                <h3><span class="step-num">1</span>先出候选</h3>
+                <p>分界点是 \(x=1\)，高度 \(f(1)=a-2\)。解集要正好是 \((1,+\infty)\)，这个高度先看成 \(0\)，候选是 \(a=2\)。这时还只是候选。</p>
+                <h3><span class="step-num">2</span>临界单独代入</h3>
+                <p>\(a=2\) 时 \(f(x)=2(x-1)\)。\(x&gt;1\) 时 \(f(x)&gt;0\)，而且 \(x\) 靠近 \(1\) 时，高度可以任意靠近 \(0\)。前者不掉下去，后者说明再小一档必有反例。\(x\leqslant 1\) 时 \(f(x)\leqslant 0\)。两个方向都成立。</p>
+                <h3><span class="step-num">3</span>往外退，写反例</h3>
+                <p>若 \(a&gt;2\)，则 \(f(1)&gt;0\)。\(1\) 不在 \((1,+\infty)\) 里。<span class="is-warn">解集多了一个点。当且仅当，多一个点不行。</span></p>
+                <p>若 \(a&lt;2\)，分界点的高度 \(f(1)=a-2\) 在 \(0\) 的下面。低出的那一截是缺口 \(\varepsilon=2-a&gt;0\)。这个正数由低出多少决定。把这截补上，才回到 \(0\)：\(f(1)+\varepsilon=0\)。</p>
+                <p>从 \(x=1\) 往右，高度升高多少，就是 \(f(x)-f(1)=a(x-1)\)。直线的斜率是 \(a\)：往右 \(1\)，高度升高 \(a\)。</p>
+                <p>\(a\leqslant 0\) 时，往右并不升高。\(x&gt;1\) 使 \(a(x-1)\leqslant 0\)，故 \(f(x)\leqslant f(1)&lt;0\)。整个 \((1,+\infty)\) 都在 \(0\) 下面。<span class="is-warn">解集少了整段。当且仅当，少一段也不行。</span></p>
+                <p>\(0&lt;a&lt;2\) 时，直线往上爬，起点仍低着 \(\varepsilon\)。缺口有 \(\varepsilon\)，补上它要往右 \(\dfrac{\varepsilon}{a}\)。比这更近，缺口还没补完。取宽度 \(\delta=\dfrac{\varepsilon}{a}&gt;0\)，只看 \(1&lt;x&lt;1+\delta\)。</p>
+                <div class="formula-block">$$0&lt;f(x)-f(1)=a(x-1)&lt;a\cdot\frac{\varepsilon}{a}=\varepsilon.$$</div>
+                <p>爬升比缺口小，所以 \(f(x)&lt;f(1)+\varepsilon=0\)。这些 \(x\) 落在 \((1,+\infty)\) 里，函数值却不大于 \(0\)。<span class="is-warn">解集往右这一小段就少了。当且仅当，少一段也不行。</span></p>
+                <p>高的一边、低的一边都排掉，只剩 \(a=2\)。</p>
+            </div>
+            <div class="result-box">\(a=2\)。</div>
+            <p>三张图用同一把尺子。竖的是 \(\varepsilon\)，横的是 \(\delta\)。\(\varepsilon\) 画在 \(0\) 的上面，是目标精度；画在 \(0\) 的下面，是缺口。</p>
+            <div class="canvas-trio">
+                <div class="canvas-wrap">
+                    <div id="ed-keep" class="jxgbox" role="img" aria-label="a 等于 2。ε 等于 1 画在 0 的上面，δ 等于二分之一画在 1 的右边。直线从 (1, 0) 升起，这一小段大于 0，又低于 ε。"></div>
+                    <p class="cap">\(a=2\)。\(\varepsilon=1\)，\(\delta=\dfrac12\)。大于 \(0\)，又整个落进 \(\varepsilon\)。</p>
+                </div>
+                <div class="canvas-wrap">
+                    <div id="ed-gap" class="jxgbox" role="img" aria-label="a 等于 1。分界点高度是负 1，竖的缺口 ε 等于 1，横的 δ 等于 1。从 1 到 2 的线段在 0 下面，画成红色。"></div>
+                    <p class="cap">\(a=1\)。缺口 \(\varepsilon=1\)，\(\delta=1\)。这一小段还在 \(0\) 下面。</p>
+                </div>
+                <div class="canvas-wrap">
+                    <div id="ed-flat" class="jxgbox" role="img" aria-label="a 等于 0。直线停在负 2，缺口 ε 等于 2。1 的右边整段都在 0 下面，没有 δ。"></div>
+                    <p class="cap">\(a=0\)。缺口 \(\varepsilon=2\)。往右不升高，整段都在 \(0\) 下面。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-q="分界点">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>分界点只给出必要条件</h2>
+            </div>
+            <div class="ask">已知 \(g(x)=x+\dfrac{1}{x}+bx^{2}\)，\(x&gt;0\)。若 \(g(x)&gt;2\) 当且仅当 \(x&gt;1\)，求 \(b\) 的取值范围。</div>
+            <div class="solution-step">
+                <h3><span class="step-num">1</span>先出候选</h3>
+                <p>分界点是 \(x=1\)，高度 \(g(1)=2+b\)。解集要正好是 \((1,+\infty)\)，这个高度先看成 \(2\)，候选是 \(b=0\)。这时还只是候选。</p>
+                <h3><span class="step-num">2</span>临界单独代入</h3>
+                <p>\(b=0\) 时 \(g(x)=x+\dfrac{1}{x}\)。\(x&gt;0\) 时</p>
+                <div class="formula-block">$$g(x)-2=\frac{(x-1)^{2}}{x}\geqslant 0,$$</div>
+                <p>等号只在 \(x=1\) 取到。\(x&gt;1\) 时 \(g(x)&gt;2\)，而且 \(x\) 靠近 \(1\) 时，高度可以任意靠近 \(2\)。右边不掉下去。</p>
+                <p>\(0&lt;x&lt;1\) 时也有 \(g(x)&gt;2\)。这些 \(x\) 不该进解集。<span class="is-warn">解集多出 \((0,1)\)。当且仅当，多一截不行。</span>候选没有通过。</p>
+                <h3><span class="step-num">3</span>往外退，写反例</h3>
+                <p>若 \(b&gt;0\)，则 \(g(1)=2+b&gt;2\)。\(1\) 不在 \((1,+\infty)\) 里。<span class="is-warn">解集多了一个点。当且仅当，多一个点不行。</span></p>
+                <p>若 \(b&lt;0\)，分界点的高度 \(g(1)=2+b\) 在 \(2\) 的下面。低出的那一截是缺口 \(\varepsilon=-b&gt;0\)。这个正数由低出多少决定。把这截补上，才回到 \(2\)：\(g(1)+\varepsilon=2\)。</p>
+                <p>从 \(x=1\) 往右，</p>
+                <div class="formula-block">$$g(x)-g(1)=\frac{(x-1)^{2}}{x}+b(x^{2}-1).$$</div>
+                <p>\(x&gt;1\) 且 \(b&lt;0\) 时，后一项是负的，升高量比前一项还小，而 \(\dfrac{(x-1)^{2}}{x}\leqslant x-1\)。取宽度 \(\delta=\varepsilon=-b&gt;0\)。则 \(1&lt;x&lt;1+\delta\) 时 \(x-1&lt;\varepsilon\)，升高量就小于缺口：</p>
+                <div class="formula-block">$$g(x)-g(1)&lt;\frac{(x-1)^{2}}{x}\leqslant x-1&lt;\varepsilon,$$</div>
+                <p>所以 \(g(x)&lt;g(1)+\varepsilon=2\)。这些 \(x\) 落在 \((1,+\infty)\) 里，函数值却不大于 \(2\)。<span class="is-warn">往右这一小段就少了。当且仅当，少一段也不行。</span></p>
+                <p>\(b&gt;0\) 多一个点，\(b&lt;0\) 少一段，\(b=0\) 多出 \((0,1)\)。三种情况都排除，所以没有这样的实数 \(b\)。</p>
+            </div>
+            <div class="result-box">没有这样的实数 \(b\)。</div>
+            <div class="motto">只盯住分界点，范围还没求完。反方向要单独写。</div>
+        </section>
+
+        <section class="card" data-q="单调性">
+            <div class="section-header">
+                <span class="step-num">3</span>
+                <h2>单调性决定等号留不留</h2>
+            </div>
+            <div class="ask">已知奇函数 \(h(x)=x^{3}+(k+1)x\)。若 \(h(x)&gt;0\) 当且仅当 \(x&gt;0\)，求 \(k\) 的取值范围。</div>
+            <div class="solution-step">
+                <h3><span class="step-num">1</span>先出候选</h3>
+                <p>分界点是 \(x=0\)，高度 \(h(0)=0\)。\(h\) 是奇函数，只要右边恒有 \(h(x)&gt;0\)，左边就自动恒负。</p>
+                <div class="formula-block">$$h'(x)=3x^{2}+k+1.$$</div>
+                <p>\(x&gt;0\) 时 \(3x^{2}&gt;0\)，并且可以任意靠近 \(0\)。要导数不掉到负的一边，\(k+1\) 先看成不小于 \(0\)。候选是 \(k\geqslant -1\)，临界等号是 \(k=-1\)。这时还只是候选。</p>
+                <h3><span class="step-num">2</span>临界单独代入</h3>
+                <p>\(k=-1\) 时 \(h(x)=x^{3}\)，\(h'(x)=3x^{2}\)，只在 \(x=0\) 处为 \(0\)。\((0,+\infty)\) 上导数仍为正，\(h\) 在 \([0,+\infty)\) 上严格递增。\(x&gt;0\) 时 \(h(x)&gt;h(0)=0\)，而且 \(x\) 靠近 \(0\) 时，高度可以任意靠近 \(0\)。前者不掉下去，后者说明再小一档必有反例。\(x\leqslant 0\) 时 \(h(x)\leqslant 0\)。两个方向都成立。等号留得住。</p>
+                <p>\(k&gt;-1\) 时 \(k+1&gt;0\)，\(h'(x)&gt;0\) 在 \((0,+\infty)\) 上恒成立。同样严格递增，\(x&gt;0\) 时 \(h(x)&gt;0\)，靠近 \(0\) 时高度也可以任意靠近 \(0\)。再由奇性，左边恒负。候选里的点都通过。</p>
+                <h3><span class="step-num">3</span>往外退，写反例</h3>
+                <p>若 \(k&lt;-1\)，则 \(h'(0)=k+1&lt;0\)。导数低出 \(0\) 的那一截是缺口 \(\varepsilon=-(k+1)&gt;0\)。这个正数由低出多少决定。\(h'(x)=3x^{2}-\varepsilon\)。</p>
+                <p>取宽度 \(\delta=\sqrt{\dfrac{\varepsilon}{6}}&gt;0\)。它把 \(x\) 卡在分界点 \(0\) 的右侧。\(0\leqslant x\leqslant\delta\) 时 \(3x^{2}\leqslant\dfrac{\varepsilon}{2}\)，所以</p>
+                <div class="formula-block">$$h'(x)=3x^{2}-\varepsilon\leqslant-\frac{\varepsilon}{2}&lt;0.$$</div>
+                <p>\(h\) 在 \([0,\delta]\) 上严格递减。于是 \(0&lt;x&lt;\delta\) 时 \(h(x)&lt;h(0)=0\)。这些 \(x\) 落在 \((0,+\infty)\) 里，函数值却不大于 \(0\)。<span class="is-warn">往右这一小段就少了。当且仅当，少一段也不行。</span></p>
+                <p>临界等号 \(k=-1\) 留着，\(k&gt;-1\) 也通过。再往下退就少一段。所以 \(k\geqslant -1\)。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">等号要留</div>
+                <p>\(h'(0)=0\) 只说明这一处斜率为 \(0\)，右边的导数仍可以是正的。\(k=-1\) 已经单独代入，不能因为它使 \(h'(0)=0\) 就扔掉。</p>
+            </div>
+            <div class="result-box">\(k\geqslant -1\)。</div>
+        </section>
+
+        <section class="card" data-q="三招">
+            <div class="section-header">
+                <span class="step-num">5</span>
+                <h2>写下时走这三招</h2>
+            </div>
+            <p>题里出现这四个字，先把这句话看完，再按这个顺序写。三招的名字固定。第 1 节、第 2 节、第 3 节就是按这个写的。</p>
+            <div class="case-grid move-index">
+                <div class="case-card">
+                    <h4><span class="step-num">1</span>先出候选</h4>
+                    <p>分界点的高度先对上基准，得到候选。这时还只是候选，不先写成最终范围。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">2</span>临界单独代入</h4>
+                    <p>只把这个候选代回去，两个方向都写。比基准严格大，并且高度可以任意靠近基准。大，才不掉下去；靠得近，再小一档必有反例。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">3</span>往外退，写反例</h4>
+                    <p>高的一边是不能多，低的一边是不能少。竖的缺口用 \(\varepsilon\)，写明这个正数由低出多少决定，比如 \(\varepsilon=2-a\)。横的宽度用 \(\delta\)，写明它把自变量卡在分界点旁边；能算出来就写出式子。两边排掉，只剩已经单独看过的候选。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-q="自检">
+            <div class="section-header">
+                <span class="step-num">6</span>
+                <h2>写下之前问四句</h2>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">先问范围</div>
+                <p>定义域、分母、真数写全了吗？令 \(t=\varphi(x)\) 之后，新元的范围和开闭跟着变了吗？</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">再问方向</div>
+                <p>这一步是 \(P\Rightarrow Q\)，还是 \(Q\Rightarrow P\)，还是两个方向都已经有了？只写出一边，不能当最终范围。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">再问单调性</div>
+                <p>分界点的函数值，加上这一段的单调性，能不能直接卡住参数？</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">最后问临界</div>
+                <p>临界值代回去：等号仍成立，还是已经越线？</p>
+            </div>
+            <div class="solution-step">
+                <h3>打印时对着看</h3>
+                <p>打印这一页，看题时对着勾。</p>
+                <ol>
+                    <li>先出候选：分界点的高度对上基准了吗？候选先写出来，还没当成最终范围。</li>
+                    <li>临界单独代入：只代了这一个值吗？严格大于，并且可以任意靠近，两句都在。</li>
+                    <li>往外退，写反例：不能多，也不能少。\(\varepsilon\) 为什么是正的，\(\delta\) 卡在分界点哪一侧，式子写出来了吗？</li>
+                </ol>
+            </div>
+        </section>
+    </div>
+    <script src="../js/jsxgraphcore.js?v=1"></script>
+    <script>
+        (function () {
+            var ids = ["ed-keep", "ed-gap", "ed-flat"];
+            function failAll() {
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = "图像未能载入。";
+                });
+            }
+            if (!window.JXG) {
+                failAll();
+                return;
+            }
+            var BLUE = "#2563eb";
+            var RED = "#b42318";
+            var ORANGE = "#ea580c";
+            var GRAY = "#94a3b8";
+            var SLATE = "#64748b";
+            var INK = "#334155";
+            var label = {
+                fixed: true, highlight: false, parse: false, fontSize: 14,
+                cssStyle: "font-weight:700", anchorX: "middle", anchorY: "middle"
+            };
+            function board(id, box) {
+                var el = document.getElementById(id);
+                if (!el) return null;
+                el.textContent = "";
+                var b = JXG.JSXGraph.initBoard(id, {
+                    boundingbox: box,
+                    axis: false,
+                    grid: false,
+                    keepAspectRatio: false,
+                    showCopyright: false,
+                    showNavigation: false,
+                    showInfobox: false,
+                    pan: { enabled: false },
+                    zoom: { enabled: false, wheel: false, pinch: false }
+                });
+                if (b.infobox) b.infobox.setAttribute({ visible: false });
+                return b;
+            }
+            function txt(b, x, y, str, color, ax, ay) {
+                b.create("text", [x, y, str], Object.assign({}, label, {
+                    strokeColor: color || INK,
+                    anchorX: ax || "middle",
+                    anchorY: ay || "middle"
+                }));
+            }
+            function seg(b, a, c, color, width, dashed) {
+                return b.create("segment", [a, c], {
+                    strokeColor: color, strokeWidth: width || 1.6,
+                    dash: dashed ? 2 : 0,
+                    highlight: false, fixed: true
+                });
+            }
+            function dot(b, x, y, fill, stroke) {
+                b.create("point", [x, y], {
+                    name: "", size: 3.2, face: "o",
+                    fillColor: fill, strokeColor: stroke, strokeWidth: 2,
+                    fixed: true, highlight: false, showInfobox: false, withLabel: false
+                });
+            }
+            function axes(b, x0, x1, y0, y1) {
+                seg(b, [x0, 0], [x1, 0], GRAY, 1.4, false);
+                seg(b, [0, y0], [0, y1], GRAY, 1.4, false);
+                seg(b, [1, -0.08], [1, 0.08], INK, 1.6, false);
+            }
+            function bracketV(b, x, y0, y1, color) {
+                var h = 0.07;
+                seg(b, [x, y0], [x, y1], color, 2.2, false);
+                seg(b, [x - h, y0], [x + h, y0], color, 2.2, false);
+                seg(b, [x - h, y1], [x + h, y1], color, 2.2, false);
+            }
+            function bracketH(b, x0, x1, y, color) {
+                var h = 0.07;
+                seg(b, [x0, y], [x1, y], color, 2.2, false);
+                seg(b, [x0, y - h], [x0, y + h], color, 2.2, false);
+                seg(b, [x1, y - h], [x1, y + h], color, 2.2, false);
+            }
+
+            var keep = board("ed-keep", [-0.55, 1.9, 4.94, -1.15]);
+            if (keep) {
+                seg(keep, [1, -0.7], [1, 1.65], GRAY, 1.2, true);
+                seg(keep, [0.6, -0.8], [1, 0], SLATE, 2.2, false);
+                seg(keep, [1, 0], [1.5, 1], BLUE, 2.8, false);
+                seg(keep, [1.5, 1], [1.85, 1.7], BLUE, 2.2, false);
+                seg(keep, [0.4, 1], [1.7, 1], ORANGE, 1.5, true);
+                axes(keep, -0.3, 4.6, -0.85, 1.7);
+                bracketV(keep, 0.52, 0, 1, ORANGE);
+                txt(keep, 0.38, 0.5, "ε=1", ORANGE, "right");
+                bracketH(keep, 1, 1.5, -0.58, ORANGE);
+                txt(keep, 1.25, -0.9, "δ=1/2", ORANGE);
+                txt(keep, 2.55, 1.55, "a=2", INK);
+                dot(keep, 1, 0, "#fff", BLUE);
+                dot(keep, 1.5, 1, "#fff", ORANGE);
+            }
+
+            var gap = board("ed-gap", [-0.7, 1.45, 5.78, -2.15]);
+            if (gap) {
+                seg(gap, [1, -1.55], [1, 1.2], GRAY, 1.2, true);
+                seg(gap, [0.35, -1.65], [1, -1], SLATE, 2.2, false);
+                seg(gap, [1, -1], [2, 0], RED, 2.8, false);
+                seg(gap, [2, 0], [3.3, 1.3], BLUE, 2.2, false);
+                axes(gap, -0.4, 5.4, -1.9, 1.25);
+                bracketV(gap, 0.52, -1, 0, RED);
+                txt(gap, 0.38, -0.5, "ε=1", RED, "right");
+                bracketH(gap, 1, 2, -1.48, ORANGE);
+                txt(gap, 1.5, -1.82, "δ=1", ORANGE);
+                txt(gap, 3.5, 1.12, "a=1", INK);
+                dot(gap, 1, -1, RED, RED);
+                dot(gap, 2, 0, "#fff", RED);
+            }
+
+            var flat = board("ed-flat", [-0.6, 0.85, 6.15, -2.9]);
+            if (flat) {
+                seg(flat, [1, -2.55], [1, 0.6], GRAY, 1.2, true);
+                seg(flat, [0.2, -2], [1, -2], SLATE, 2.2, false);
+                seg(flat, [1, -2], [5.5, -2], RED, 2.8, false);
+                axes(flat, -0.3, 5.8, -2.6, 0.65);
+                bracketV(flat, 0.52, -2, 0, RED);
+                txt(flat, 0.38, -1, "ε=2", RED, "right");
+                txt(flat, 3.2, -1.15, "没有 δ", RED);
+                txt(flat, 3.4, 0.48, "a=0", INK);
+                dot(flat, 1, -2, RED, RED);
+            }
+        })();
+    </script>
+    <script src="../js/site.js?v=8"></script>
+</body>
+</html>

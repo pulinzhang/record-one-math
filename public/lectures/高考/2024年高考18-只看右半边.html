@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="stylesheet" href="../../css/site.css?v=7">
+    <link rel="stylesheet" href="../../css/site.css?v=10">
     <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
     <title>只看右半边 · 一次换元走完三问</title>
@@ -149,7 +149,7 @@
                             <tr>
                                 <td data-label="原题说">\(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)</td>
                                 <td data-label="白话">分析和解答都写成 \(G(t)\)，式子一步比一步短</td>
-                                <td data-label="执行">分界点高度就是 \(a\)，直接得 \(a=-2\)。再化成 \(G(t)&gt;0\)，看括号</td>
+                                <td data-label="执行">用 \(\varepsilon\)、\(\delta\) 把分界点卡成 \(a=-2\)。再化成 \(G(t)&gt;0\)，看括号</td>
                             </tr>
                         </tbody>
                     </table>
@@ -247,7 +247,12 @@
                 <h3>分界点条件</h3>
                 <p>由第（2）问，\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 是奇函数。\(1&lt;x&lt;2\) 就是 \(0&lt;t&lt;1\)。条件即</p>
                 <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
-                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。解集恰好是 \((0,1)\)，所以这个高度不能高也不能低：高了，\(t=0\) 自己混进解集；低了，由连续，\(0\) 右侧一小段被排出去。故</p>
+                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。</p>
+                <p>若 \(a&gt;-2\)，高度已经高于 \(-2\)。\(t=0\) 不在 \((0,1)\) 里，解集多了一个点。</p>
+                <p>若 \(a&lt;-2\)，缺口记成 \(\varepsilon=-2-a&gt;0\)。\(G\) 在 \(t=0\) 连续，就是：给这个 \(\varepsilon\)，能找到宽度 \(\delta\in(0,1)\)，只要 \(0&lt;t&lt;\delta\)，\(G\) 离开 \(0\) 的距离就小于缺口，\(\lvert G(t)\rvert&lt;\varepsilon\)。于是</p>
+                <div class="formula-block">$$G(t)+a&lt;a+\varepsilon=-2.$$</div>
+                <p>这些 \(t\) 落在 \((0,1)\) 里，却低于 \(-2\)，解集少了一段。</p>
+                <p>高的一边、低的一边都排掉，只剩</p>
                 <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
                 <h3>化成右半边</h3>
                 <p>由 (1)，\(a=-2\)。条件化为</p>
@@ -306,7 +311,7 @@
                     <div class="give">\(b\geqslant -\dfrac{2}{3}\)</div>
                 </article>
             </div>
-            <p>第（3）问在分界点直接读出 \(a=-2\)。条件化成 \(G(t)&gt;0\)。括号恒正直接读出 \(b\geqslant -\dfrac{2}{3}\)。</p>
+            <p>第（3）问用 \(\varepsilon\)、\(\delta\) 把分界点卡成 \(a=-2\)。条件化成 \(G(t)&gt;0\)。括号恒正直接读出 \(b\geqslant -\dfrac{2}{3}\)。</p>
             <div class="motto">中心是 \((1,a)\)。收成 \(G(t)\) 之后，式子只变短，不再回到 \(f\)。</div>
         </section>
 
@@ -338,7 +343,10 @@
 
                 <p><strong>（3）</strong> 由（2），\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 为奇函数。\(1&lt;x&lt;2\iff 0&lt;t&lt;1\)，故条件即</p>
                 <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
-                <p>分界点 \(t=0\) 处，\(G(0)=0\)，高度就是 \(a\)。解集恰好是 \((0,1)\)，所以这个高度不能高也不能低：高了，\(t=0\) 自己混进解集；低了，由连续，\(0\) 右侧一小段被排出去。故</p>
+                <p>分界点 \(t=0\) 处，\(G(0)=0\)，故 \(G(0)+a=a\)。</p>
+                <p>若 \(a&gt;-2\)，则 \(G(0)+a&gt;-2\)，而 \(0\notin(0,1)\)，解集多一个点，矛盾。</p>
+                <p>若 \(a&lt;-2\)，令 \(\varepsilon=-2-a&gt;0\)，即高度 \(a\) 到 \(-2\) 的缺口。由 \(G\) 在 \(t=0\) 连续，存在 \(\delta\in(0,1)\)，当 \(0&lt;t&lt;\delta\) 时 \(\lvert G(t)-G(0)\rvert&lt;\varepsilon\)，即 \(\lvert G(t)\rvert&lt;\varepsilon\)。从而 \(G(t)+a&lt;a+\varepsilon=-2\)。这些 \(t\in(0,1)\) 却不满足不等式，解集少一段，矛盾。</p>
+                <p>故</p>
                 <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
                 <p>由 (1)，\(a=-2\)。条件化为</p>
                 <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>

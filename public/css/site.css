@@ -188,6 +188,8 @@ body.lecture .mindset-box.pit > p {
     color: #7a2e24;
 }
 
+body.lecture .is-warn { color: #b42318; font-weight: 700; }
+
 body.lecture .solution-step { margin-bottom: 1.5rem; }
 body.lecture .solution-step h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 0.5rem; }
 body.lecture .solution-step p { margin-bottom: 0.6rem; }
@@ -938,6 +940,14 @@ body.lecture .case-grid {
     margin-top: 1rem;
 }
 
+body.lecture .move-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+    body.lecture .move-index { grid-template-columns: 1fr; }
+}
+
 body.lecture .case-card {
     background: #f8fafc;
     border: 1px solid var(--border);
@@ -950,6 +960,23 @@ body.lecture .case-card h4 {
     margin-bottom: 0.5rem;
     font-size: 1rem;
 }
+
+body.lecture .case-card h4:has(.step-num),
+body.lecture .solution-step h3:has(.step-num) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+body.lecture .case-card h4 .step-num,
+body.lecture .solution-step h3 .step-num {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+body.lecture .solution-step h3:has(.step-num) { margin-top: 1.15rem; }
 
 body.lecture .paper-card { background: #fbfaf7; }
 
@@ -1720,7 +1747,8 @@ body.catalog .repo a:hover {
     }
 
     body.lecture .mindset-box.pit .mindset-title,
-    body.lecture .mindset-box.pit > p {
+    body.lecture .mindset-box.pit > p,
+    body.lecture .is-warn {
         color: #7a2e24 !important;
     }
 

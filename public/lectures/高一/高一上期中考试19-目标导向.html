@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="stylesheet" href="../../css/site.css?v=7">
+    <link rel="stylesheet" href="../../css/site.css?v=10">
     <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
     <title>目标导向 · 中心对称</title>
@@ -68,7 +68,7 @@
             <div class="badge-group">
                 <span class="badge">中心对称换奇</span>
                 <span class="badge">按住 \(G(t)\)</span>
-                <span class="badge">参变分离</span>
+                <span class="badge">当且仅当</span>
             </div>
         </header>
 
@@ -92,7 +92,7 @@
             </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>题干给了推广，式子绕着 \((x-1)\)。先看清考点：中心对称会不会换成奇函数，会不会按住 \(G(t)\) 一路用，第三问会不会参变分离定 \(n\)。</p>
+                <p>题干给了推广，式子绕着 \((x-1)\)。先看清考点：中心对称会不会换成奇函数，会不会按住 \(G(t)\) 一路用，第三问会不会把「当且仅当」拆开，再用单调性定 \(n\)。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -100,7 +100,7 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号有三处：题干推广招呼「中心对称换奇」；\((x-1)\) 招呼「按住 \(G(t)\)」；\(f(x)\geqslant -2\) 当且仅当一段区间招呼「参变分离」。</p>
+                <p>暗号有三处：题干推广招呼「中心对称换奇」；\((x-1)\) 招呼「按住 \(G(t)\)」；\(f(x)\geqslant -2\) 当且仅当一段区间招呼「当且仅当」。</p>
             </div>
 
             <div class="case-grid">
@@ -113,8 +113,8 @@
                     <p>令 \(t=x-1\)，写出 \(G(t)\) 后旧的忘掉；三问都只盯这一个奇函数。</p>
                 </div>
                 <div class="case-card">
-                    <h4>考点三：参变分离</h4>
-                    <p>不等式里参数与变量分开，再用「当且仅当」落在哪一段反定 \(n\)。</p>
+                    <h4>考点三：当且仅当</h4>
+                    <p>两个方向都要。奇性把左边交给右边，单调性再定 \(n\)。</p>
                 </div>
             </div>
 
@@ -138,8 +138,8 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">\(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)</td>
-                                <td data-label="白话">新坐标里，非负只准落在右半段</td>
-                                <td data-label="执行">化为 \(G(t)\geqslant 0\) 只落在 \(0\leqslant t&lt;1\)，再定 \(n\)</td>
+                                <td data-label="白话">解集要不多不少，正好是右半边</td>
+                                <td data-label="执行">奇性收成右边严格为正，再用 \(\varphi\) 的单调性定 \(n\)</td>
                             </tr>
                         </tbody>
                     </table>
@@ -175,8 +175,8 @@
                     <div class="arrow">接着用</div>
                     <article>
                         <div class="tag">\(G\) 已经是奇函数</div>
-                        <strong>解 \(G(t)\geqslant 0\) 只落在 \(0\leqslant t&lt;1\)</strong>
-                        <div class="give">得到：\(n\) 的取值范围</div>
+                        <strong>当且仅当收成右边严格为正</strong>
+                        <div class="give">得到：单调性定出 \(n\)</div>
                     </article>
                 </div>
                 <div class="motto">按住 \(G(t)\) 一路向前。</div>
@@ -247,55 +247,73 @@
         <section class="card" data-q="第（3）问" data-try>
             <div class="section-header">
                 <span class="step-num">3</span>
-                <h2>第（3）问：奇函数，只看 \(t\in(0,1)\)</h2>
+                <h2>第（3）问：当且仅当，再用单调性</h2>
             </div>
             <div class="ask">当 \(m=-2\) 时，若 \(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)，求 \(n\) 的取值范围。</div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>写着「当且仅当」：已经对称。条件翻成 \(G(t)\geqslant 0\) 只落在 \(0\leqslant t&lt;1\)。\(n\) 要卡在哪里？</p>
+                <p>一句「当且仅当」是两个方向：右边不能少，左边不能多。\(G\) 已经是奇函数。两个方向收成右边严格为正，再用单调性把 \(n\) 卡住。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>\(h(t)\) 取不到警戒线时，横线压在警戒线上仍可能全程压过 \(h\)；若以为碰不到就要丢掉等号，会把仍成立的边界误判出去。</p>
+                <p>只证右边 \(G(t)\geqslant 0\)：右边若碰零，奇性会在左边再抄一个零，解集就多了。\(n=-2\) 时 \(\varphi\) 在 \(0\) 处为 \(0\)，但 \((0,1)\) 上取不到，等号要留。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「当且仅当」和已经奇的 \(G\)。它招呼的是：只看 \(t\in(0,1)\)，参变分离。</p>
+                <p>暗号是「当且仅当」。它招呼的是：先拆成两句，奇性把左边交给右边，单调性再定 \(n\)。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>不能少</h4>
+                    <p>\(0\leqslant t&lt;1\) 时，\(G(t)\geqslant 0\)。这一段不能掉下去。</p>
+                </div>
+                <div class="case-card">
+                    <h4>不能多</h4>
+                    <p>\(-1&lt;t&lt;0\) 时，\(G(t)&lt;0\)。左边不能再有合条件的点。</p>
+                </div>
             </div>
             <div class="mindset-box">
-                <div class="mindset-title">参变分离</div>
-                <p>记 \(h(t)=-\dfrac{2}{1-t^2}\)，\(g(t)=n-h(t)\)。\(t\in(0,1)\) 时 \(t^3&gt;0\)，\(G\) 与 \(g\) 同号。</p>
-                <p>\(h\) 不动；\(y=n\) 跟着 \(n\) 动。看它压不压过 \(h\)。</p>
+                <div class="mindset-title">当且仅当</div>
+                <p>\(G\) 是奇函数，\(G(0)=0\)。右边处处严格为正，左边就自动为负。右边有一个零或负值，两句里必有一句失败。</p>
+                <p>所以整句成立，当且仅当：对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
             </div>
             <div class="mindset-box">
-                <div class="mindset-title"><strong style="color:#b42318">端点检查</strong></div>
-                <p>算出边界后，看临界能不能取。本题 \(h(t)&lt;-2\) 取不到警戒线：\(n=-2\) 仍全程压过 \(h\)，等号要留。</p>
+                <div class="mindset-title">单调性</div>
+                <p>令 \(u=t^{2}\)，记 \(\varphi(u)=2+n(1-u)\)。\(t\in(0,1)\) 时 \(G\) 与 \(\varphi\) 同号。</p>
+                <p>\(\varphi\) 是一次函数。作差看它增还是减，再看它会不会掉到 \(0\) 以下。</p>
+            </div>
+            <div class="solution-step">
+                <p>条件翻成：\(G(t)\geqslant 0\) 当且仅当 \(0\leqslant t&lt;1\)。上面两句同时成立，当且仅当对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
+                <p>通分：</p>
+                <div class="formula-block">$$G(t)=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
+                <p>\(t\in(0,1)\) 时 \(t^{3}&gt;0\)，\(1-t^{2}&gt;0\)，故 \(G(t)&gt;0\) 当且仅当 \(2+n(1-t^{2})&gt;0\)。</p>
+                <p>令 \(u=t^{2}\in(0,1)\)，记 \(\varphi(u)=2+n(1-u)\)。所求当且仅当 \(\varphi(u)&gt;0\) 对任意 \(u\in(0,1)\)。</p>
+                <p>作差：\(0\leqslant u_{1}&lt;u_{2}&lt;1\) 时，</p>
+                <div class="formula-block">$$\varphi(u_{2})-\varphi(u_{1})=-n(u_{2}-u_{1}).$$</div>
+                <p>\(n&gt;0\) 时差为负，\(\varphi\) 严格递减。\(u\) 靠近 \(1\) 时 \(\varphi\) 靠近 \(2\)，还没降到 \(2\)，故 \(\varphi(u)&gt;2&gt;0\)。</p>
+                <p>\(n=0\) 时 \(\varphi(u)=2&gt;0\)。</p>
+                <p>\(n&lt;0\) 时差为正，\(\varphi\) 严格递增，\(\varphi(u)&gt;\varphi(0)=2+n\)。恒正当且仅当 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。</p>
+                <p><strong style="color:#b42318">等号留：</strong>\(n=-2\) 时 \(\varphi(u)=2u\)。\(u\in(0,1)\) 取不到 \(0\)，仍严格为正。</p>
+                <p>\(n&lt;-2\) 时 \(2+n&lt;0\)，\(u\) 靠近 \(0\) 就有 \(\varphi(u)&lt;0\)，右边出现 \(G(t)&lt;0\)。</p>
+                <p>每一步都是当且仅当。\(n\geqslant 0\) 都成立，\(n&lt;0\) 时又要 \(n\geqslant -2\)，故 \(n\geqslant -2\)。</p>
             </div>
             <div class="interactive-panel">
-                <div class="interactive-title">拖动 \(n\)：橙线对 \(h\)，蓝线 \(g\) 上下移</div>
+                <div class="interactive-title">拖动 \(n\)：看 \(\varphi\) 的增减，是否整段在横轴上方</div>
                 <div class="slider-control">
                     <label for="paramN"><strong>\(n\)：</strong></label>
-                    <input type="range" id="paramN" min="-4" max="0" step="0.05" value="-1">
+                    <input type="range" id="paramN" min="-4" max="2" step="0.05" value="-1">
                     <span id="nValDisplay" style="font-weight:700;color:var(--primary);min-width:5.5rem;">n = −1</span>
                 </div>
                 <div class="slider-actions">
-                    <button type="button" id="jumpNAbove">定位到 \(n=-1\)</button>
+                    <button type="button" id="jumpNAbove">定位到 \(n=1\)</button>
                     <button type="button" id="jumpNBound">定位到 \(n=-2\)</button>
                     <button type="button" id="jumpNBelow">定位到 \(n=-3\)</button>
                 </div>
                 <div class="status-readout" id="nStatus"></div>
                 <div class="canvas-wrap">
-                    <div id="hn-board" class="jxgbox" role="img" aria-label="固定 h、警戒线负 2、水平线 n，以及随 n 上下移的 g"></div>
-                    <p class="cap">琥珀虚线是 \(h(t)\)。深蓝是 \(g(t)=n-h(t)\)。橙实线是 \(y=n\)。红虚线是 \(y=-2\)。</p>
+                    <div id="phi-board" class="jxgbox" role="img" aria-label="一次函数 φ(u) 在 (0,1) 上的图像。空心点是 u=0 的值。横轴上方表示右边 G 为正。"></div>
+                    <p class="cap">蓝线是 \(\varphi(u)=2+n(1-u)\)，画在 \((0,1)\) 上。空心点是 \(u=0\) 的值，开区间取不到。虚线 \(y=2\) 是 \(u\) 靠近 \(1\) 时的高度。\(\varphi\) 在 \((0,1)\) 上恒正，当且仅当 \(n\geqslant -2\)。</p>
                 </div>
-            </div>
-            <div class="solution-step">
-                <p>条件翻成：\(G(t)\geqslant 0\) 当且仅当 \(0\leqslant t&lt;1\)。通分提 \(t^3\)：</p>
-                <div class="formula-block">$$G(t)=t^3\,g(t),\qquad g(t)=\dfrac{2}{1-t^2}+n=n-h(t),\quad h(t)=-\dfrac{2}{1-t^2}.$$</div>
-                <p>\(t=0\) 时 \(G(0)=0\)。\(t\in(0,1)\) 时 \(t^3&gt;0\)，故只需 \(g(t)&gt;0\)，也就是</p>
-                <div class="formula-block">$$n&gt;h(t)=-\dfrac{2}{1-t^2}.$$</div>
-                <p>由 \(0&lt;t^2&lt;1\) 得 \(0&lt;1-t^2&lt;1\)，取倒数得 \(\dfrac{1}{1-t^2}&gt;1\)，乘 \(-2\) 变号得 \(h(t)&lt;-2\)。要让 \(n\) 一直大于这串小于 \(-2\) 的数，候选为 \(n\geqslant -2\)。</p>
-                <p><strong style="color:#b42318">端点检查：</strong>取 \(n=-2\)。对一切 \(t\in(0,1)\) 仍有 \(-2&gt;h(t)\)，故 \(g(t)&gt;0\)，条件成立。等号能留。</p>
             </div>
             <div class="result-box">\(n\in[-2,+\infty)\)。</div>
         </section>
@@ -326,11 +344,11 @@
                 <div class="arrow">（3）</div>
                 <article>
                     <div class="tag">已经奇</div>
-                    <strong>只看 \(t\in(0,1)\)</strong>
-                    <div class="give">参变分离定 \(n\)</div>
+                    <strong>当且仅当，只看右边</strong>
+                    <div class="give">单调性定 \(n\)</div>
                 </article>
             </div>
-            <div class="motto">三问共用一个 \(G\)。第（3）问做端点检查：碰不到警戒线，等号要留。</div>
+            <div class="motto">三问共用一个 \(G\)。第（3）问每一步都写成当且仅当：右边必须严格为正，\(n=-2\) 的等号留着。</div>
         </section>
 
         <section class="card paper-card">
@@ -345,12 +363,23 @@
                 <div class="formula-block">$$G(t)=f(1+t)-m=\dfrac{2t}{1-t^{2}}+mt+nt^{3}.$$</div>
                 <p><strong>（1）</strong> 当 \(m=n=0\) 时，\(G(t)=\dfrac{2t}{1-t^2}\)。定义域 \((-1,1)\) 关于原点对称，且 \(G(-t)=-G(t)\)，故 \(G\) 为奇函数。此时 \(G(t)=f(1+t)\)，故 \(y=f(x+1)\) 为奇函数。</p>
                 <p><strong>（2）</strong> 由（1），第一项换成 \(-t\) 变号。又 \(m(-t)+n(-t)^3=-mt-nt^3\)，故 \(G(-t)=-G(t)\)。定义域 \((-1,1)\) 关于原点对称，故 \(G\) 为奇函数。由题设，取 \(a=1\)，\(b=m\)，\(y=f(x)\) 的图象关于点 \(P(1,m)\) 中心对称。</p>
-                <p><strong>（3）</strong> 当 \(m=-2\) 时，\(f(x)\geqslant -2\iff G(t)\geqslant 0\)，\(1\leqslant x&lt;2\iff 0\leqslant t&lt;1\)。此时</p>
-                <div class="formula-block">$$G(t)=\dfrac{2t}{1-t^2}-2t+nt^3=t^3\left(\dfrac{2}{1-t^2}+n\right).$$</div>
-                <p>由（2），\(G\) 为奇函数，\(G(0)=0\)。右边大于 \(0\) 时左边小于 \(0\)，故只要对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。此时 \(t^3&gt;0\)，故 \(G(t)&gt;0\iff n&gt;-\dfrac{2}{1-t^2}\)。</p>
-                <p>由 \(0&lt;t^2&lt;1\) 得 \(0&lt;1-t^2&lt;1\)，取倒数得 \(\dfrac{1}{1-t^2}&gt;1\)，两边乘 \(-2\) 得 \(-\dfrac{2}{1-t^2}&lt;-2\)。若 \(n&gt;-2\)，则 \(n&gt;-2&gt;-\dfrac{2}{1-t^2}\)，故 \(G(t)&gt;0\)。若 \(n&lt;-2\)，因 \(-\dfrac{2}{1-t^2}\) 可任意接近 \(-2\)，存在 \(t\in(0,1)\) 使 \(n\leqslant -\dfrac{2}{1-t^2}\)，故 \(G(t)\leqslant 0\)，不合题意。</p>
-                <p><strong style="color:#b42318">端点检查：</strong>若 \(n=-2\)，则对一切 \(t\in(0,1)\) 有 \(-2&gt;-\dfrac{2}{1-t^2}\)，故 \(G(t)&gt;0\)，条件仍成立，等号能留。</p>
-                <p>故 \(n\in[-2,+\infty)\)。</p>
+                <p><strong>（3）</strong> 当 \(m=-2\) 时，</p>
+                <div class="formula-block">$$G(t)=\dfrac{2t}{1-t^{2}}-2t+nt^{3}=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
+                <p>\(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)，即 \(G(t)\geqslant 0\) 当且仅当 \(0\leqslant t&lt;1\)。也就是：</p>
+                <p>（i）若 \(0\leqslant t&lt;1\)，则 \(G(t)\geqslant 0\)；</p>
+                <p>（ii）若 \(-1&lt;t&lt;0\)，则 \(G(t)&lt;0\)。</p>
+                <p>由（2），\(G\) 为奇函数，\(G(0)=0\)。下面证明：（i）与（ii）同时成立，当且仅当对任意 \(t\in(0,1)\) 有 \(G(t)&gt;0\)。</p>
+                <p>若对任意 \(t\in(0,1)\) 有 \(G(t)&gt;0\)，则 \(0\leqslant t&lt;1\) 时 \(G(t)\geqslant 0\)；又 \(-1&lt;t&lt;0\) 时 \(G(t)=-G(-t)&lt;0\)。（i）（ii）都成立。</p>
+                <p>反之，若存在 \(t_{0}\in(0,1)\) 使 \(G(t_{0})&lt;0\)，则（i）不成立；若 \(G(t_{0})=0\)，则 \(G(-t_{0})=0\)，而 \(-t_{0}\notin[0,1)\)，（ii）不成立。</p>
+                <p>因此条件成立当且仅当对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
+                <p>\(t\in(0,1)\) 时 \(t^{3}&gt;0\)，\(1-t^{2}&gt;0\)，故 \(G(t)&gt;0\) 当且仅当 \(2+n(1-t^{2})&gt;0\)。</p>
+                <p>令 \(u=t^{2}\)。\(t\in(0,1)\) 与 \(u\in(0,1)\) 一一对应。记 \(\varphi(u)=2+n(1-u)\)。于是所求当且仅当：对任意 \(u\in(0,1)\)，\(\varphi(u)&gt;0\)。</p>
+                <p>设 \(0\leqslant u_{1}&lt;u_{2}&lt;1\)，则</p>
+                <div class="formula-block">$$\varphi(u_{2})-\varphi(u_{1})=-n(u_{2}-u_{1}).$$</div>
+                <p>若 \(n&gt;0\)，则 \(\varphi(u_{2})-\varphi(u_{1})&lt;0\)，\(\varphi\) 在 \([0,1)\) 上严格递减，且 \(u\to 1^{-}\) 时 \(\varphi(u)\to 2\)，故 \(\varphi(u)&gt;2&gt;0\)。</p>
+                <p>若 \(n=0\)，则 \(\varphi(u)=2&gt;0\)。</p>
+                <p>若 \(n&lt;0\)，则 \(\varphi(u_{2})-\varphi(u_{1})&gt;0\)，\(\varphi\) 在 \([0,1)\) 上严格递增，故 \(u\in(0,1)\) 时 \(\varphi(u)&gt;\varphi(0)=2+n\)。此时 \(\varphi(u)&gt;0\) 对任意 \(u\in(0,1)\) 成立，当且仅当 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。特别地，\(n=-2\) 时 \(\varphi(u)=2u\)，\(u\in(0,1)\) 时仍有 \(\varphi(u)&gt;0\)。若 \(n&lt;-2\)，则 \(1+\dfrac{2}{n}\in(0,1)\)，取 \(0&lt;u&lt;1+\dfrac{2}{n}\) 得 \(\varphi(u)&lt;0\)，从而存在 \(t\in(0,1)\) 使 \(G(t)&lt;0\)，不合题意。</p>
+                <p>\(n\geqslant 0\) 时已证 \(\varphi(u)&gt;0\)。\(n&lt;0\) 时恒正当且仅当 \(n\geqslant -2\)。故条件成立当且仅当 \(n\geqslant -2\)，即 \(n\in[-2,+\infty)\)。</p>
             </div>
         </section>
     </div>
@@ -455,9 +484,8 @@
             symg.create("text", [1.72, m + 0.32, "t"], Object.assign({ strokeColor: "#1c3d5a" }, label));
             symg.create("text", [0.62, 2.35, "Y"], Object.assign({ strokeColor: "#1c3d5a" }, label));
             symg.create("text", [1.14, 2.05, "新原点"], Object.assign({ strokeColor: "#ea580c" }, label));
-            function hOf(t) { return -2 / (1 - t * t); }
             var nCurr = -1;
-            function gOf(t) { return nCurr - hOf(t); }
+            function phiOf(u) { return 2 + nCurr * (1 - u); }
             var slider = document.getElementById("paramN");
             var nDisp = document.getElementById("nValDisplay");
             var nStatus = document.getElementById("nStatus");
@@ -465,55 +493,43 @@
             var jumpBound = document.getElementById("jumpNBound");
             var jumpBelow = document.getElementById("jumpNBelow");
             if (!slider || !nDisp || !nStatus) return;
-            var board = JXG.JSXGraph.initBoard("hn-board", {
-                boundingbox: [-0.08, 5.6, 1.12, -8.4],
+            var board = JXG.JSXGraph.initBoard("phi-board", {
+                boundingbox: [-0.22, 5.5, 1.35, -3.5],
                 axis: false, grid: false, keepAspectRatio: false,
                 showCopyright: false, showNavigation: false, showInfobox: false,
                 pan: { enabled: false }, zoom: { enabled: false, wheel: false, pinch: false }
             });
-            board.create("segment", [[-0.02, 0], [1.05, 0]], {
+            board.create("segment", [[-0.08, 0], [1.22, 0]], {
                 strokeColor: "#94a3b8", strokeWidth: 1.5, lastArrow: true, highlight: false, fixed: true
             });
-            board.create("segment", [[0, -8], [0, 5.2]], {
+            board.create("segment", [[0, -3.2], [0, 5.15]], {
                 strokeColor: "#94a3b8", strokeWidth: 1.5, lastArrow: true, highlight: false, fixed: true
             });
-            board.create("segment", [[1, -8], [1, 5.2]], {
+            board.create("segment", [[1, -3.2], [1, 5.15]], {
                 strokeColor: "#cbd5e1", strokeWidth: 1.2, dash: 2, highlight: false, fixed: true
             });
-            board.create("segment", [[0, -2], [1.02, -2]], {
-                strokeColor: "#dc2626", strokeWidth: 1.4, dash: 2, highlight: false, fixed: true
+            board.create("segment", [[0, 2], [1.15, 2]], {
+                strokeColor: "#94a3b8", strokeWidth: 1.3, dash: 2, highlight: false, fixed: true
             });
-            board.create("functiongraph", [hOf, 0.03, 0.86], {
-                strokeColor: "#d97706", strokeWidth: 2.4, dash: 2, highlight: false, numberPoints: 160
+            board.create("functiongraph", [phiOf, 0.02, 0.97], {
+                strokeColor: "#1d4ed8", strokeWidth: 2.8, highlight: false, numberPoints: 160
             });
-            board.create("functiongraph", [gOf, 0.03, 0.86], {
-                strokeColor: "#1d4ed8", strokeWidth: 2.9, highlight: false, numberPoints: 160
-            });
-            board.create("point", [0, -2], {
-                name: "", size: 2.2, face: "o", fillColor: "#fff", strokeColor: "#dc2626", strokeWidth: 2,
+            var openPt = board.create("point", [0, 1], {
+                name: "", size: 2.6, face: "o", fillColor: "#fff", strokeColor: "#1d4ed8", strokeWidth: 2,
                 fixed: true, highlight: false, showInfobox: false, withLabel: false
             });
-            var nLine = board.create("segment", [[0, -1], [1.02, -1]], {
-                strokeColor: "#ea580c", strokeWidth: 2.5, highlight: false, fixed: true
-            });
-            var nTag = board.create("text", [0.08, -0.55, "n"], Object.assign({ strokeColor: "#ea580c" }, label));
-            var hitN = board.create("point", [0.5, -3], {
-                name: "", size: 2.4, face: "o", fillColor: "#fff", strokeColor: "#ea580c", strokeWidth: 2,
+            var hit = board.create("point", [0.3, 0], {
+                name: "", size: 2.4, face: "o", fillColor: "#fff", strokeColor: "#b42318", strokeWidth: 2,
                 fixed: true, highlight: false, showInfobox: false, withLabel: false, visible: false
             });
-            var hitG = board.create("point", [0.5, 0], {
-                name: "", size: 2.4, face: "o", fillColor: "#fff", strokeColor: "#1d4ed8", strokeWidth: 2,
-                fixed: true, highlight: false, showInfobox: false, withLabel: false, visible: false
+            var guide = board.create("segment", [[0.3, -3.2], [0.3, 5.15]], {
+                strokeColor: "#b42318", strokeWidth: 1.3, dash: 2, highlight: false, fixed: true, visible: false
             });
-            var guide = board.create("segment", [[0.5, -8], [0.5, 5.2]], {
-                strokeColor: "#f59e0b", strokeWidth: 1.3, dash: 2, highlight: false, fixed: true, visible: false
-            });
-            board.create("text", [0.98, 0.35, "t"], Object.assign({ strokeColor: "#64748b" }, label));
-            board.create("text", [0.08, 4.9, "y"], Object.assign({ strokeColor: "#64748b" }, label));
-            board.create("text", [0.72, -1.5, "−2"], Object.assign({ strokeColor: "#dc2626" }, label));
-            board.create("text", [0.42, -5.8, "h(t)"], Object.assign({ strokeColor: "#d97706" }, label));
-            board.create("text", [0.42, 3.2, "g(t)"], Object.assign({ strokeColor: "#1d4ed8" }, label));
-            board.create("text", [0.98, -0.45, "1"], Object.assign({ strokeColor: "#64748b", anchorX: "middle" }, label));
+            var phiTag = board.create("text", [0.62, 2.7, "φ(u)"], Object.assign({ strokeColor: "#1d4ed8" }, label));
+            board.create("text", [1.12, 0.32, "u"], Object.assign({ strokeColor: "#64748b" }, label));
+            board.create("text", [0.1, 4.85, "y"], Object.assign({ strokeColor: "#64748b" }, label));
+            board.create("text", [1.08, 2.32, "2"], Object.assign({ strokeColor: "#64748b" }, label));
+            board.create("text", [1, -0.38, "1"], Object.assign({ strokeColor: "#64748b", anchorX: "middle" }, label));
             function fmt(n) {
                 var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.?0+$/, "");
                 return s.replace("-", "−");
@@ -526,29 +542,37 @@
                 var n = parseFloat(slider.value);
                 nCurr = n;
                 nDisp.textContent = "n = " + fmt(n);
-                nLine.point1.setPosition(JXG.COORDS_BY_USER, [0, n]);
-                nLine.point2.setPosition(JXG.COORDS_BY_USER, [1.02, n]);
-                nTag.setPosition(JXG.COORDS_BY_USER, [0.08, n + 0.35]);
+                var y0 = phiOf(0);
+                var stroke = "#1d4ed8";
+                if (Math.abs(y0) < 1e-9) stroke = "#ea580c";
+                else if (y0 < 0) stroke = "#b42318";
+                openPt.setAttribute({ strokeColor: stroke });
+                openPt.setPosition(JXG.COORDS_BY_USER, [0, y0]);
+                phiTag.setPosition(JXG.COORDS_BY_USER, [0.58, phiOf(0.55) + 0.55]);
                 if (n < -2) {
-                    var tHit = Math.sqrt(1 + 2 / n);
+                    var uHit = 1 + 2 / n;
                     guide.setAttribute({ visible: true });
-                    hitN.setAttribute({ visible: true });
-                    hitG.setAttribute({ visible: true });
-                    guide.point1.setPosition(JXG.COORDS_BY_USER, [tHit, -8]);
-                    guide.point2.setPosition(JXG.COORDS_BY_USER, [tHit, 5.2]);
-                    hitN.setPosition(JXG.COORDS_BY_USER, [tHit, n]);
-                    hitG.setPosition(JXG.COORDS_BY_USER, [tHit, 0]);
-                    nStatus.innerHTML = "橙线撞上 \(h\)。同一竖线处蓝线 \(g\) 穿过 \(0\)，左侧 \(g&lt;0\)，不合题意。";
+                    hit.setAttribute({ visible: true });
+                    guide.point1.setPosition(JXG.COORDS_BY_USER, [uHit, -3.2]);
+                    guide.point2.setPosition(JXG.COORDS_BY_USER, [uHit, 5.15]);
+                    hit.setPosition(JXG.COORDS_BY_USER, [uHit, 0]);
+                    nStatus.innerHTML = "\\(\\varphi\\) 严格递增，但从负值出发，在 \\(u=" + fmt(uHit) + "\\) 穿过 \\(0\\)。左边 \\(\\varphi&lt;0\\)，右边就有 \\(G(t)&lt;0\\)。当且仅当不成立。";
                 } else if (Math.abs(n + 2) < 1e-9) {
                     guide.setAttribute({ visible: false });
-                    hitN.setAttribute({ visible: false });
-                    hitG.setAttribute({ visible: false });
-                    nStatus.innerHTML = "橙线压在 \(-2\) 上，碰不到 \(h\)。蓝线 \(g\) 全程在 \(0\) 上方。";
+                    hit.setAttribute({ visible: false });
+                    nStatus.innerHTML = "\\(\\varphi(u)=2u\\)，严格递增。空心点在原点，\\((0,1)\\) 上取不到 \\(0\\)，整段为正。等号留。当且仅当成立。";
+                } else if (n < 0) {
+                    guide.setAttribute({ visible: false });
+                    hit.setAttribute({ visible: false });
+                    nStatus.innerHTML = "\\(\\varphi\\) 严格递增，左端 \\(2+n=" + fmt(2 + n) + "\\) 已为正，整段在上方。当且仅当成立。";
+                } else if (Math.abs(n) < 1e-9) {
+                    guide.setAttribute({ visible: false });
+                    hit.setAttribute({ visible: false });
+                    nStatus.innerHTML = "\\(\\varphi(u)=2\\)，恒正。当且仅当成立。";
                 } else {
                     guide.setAttribute({ visible: false });
-                    hitN.setAttribute({ visible: false });
-                    hitG.setAttribute({ visible: false });
-                    nStatus.innerHTML = "橙线整段压过 \(h\)。蓝线 \(g\) 跟着上移，全程在 \(0\) 上方。";
+                    hit.setAttribute({ visible: false });
+                    nStatus.innerHTML = "\\(\\varphi\\) 严格递减，整段高于 \\(2\\)。当且仅当成立。";
                 }
                 board.update();
                 if (window.MathJax && MathJax.typesetPromise) {
@@ -556,7 +580,7 @@
                 }
             }
             slider.addEventListener("input", update);
-            if (jumpAbove) jumpAbove.addEventListener("click", function () { setN(-1); });
+            if (jumpAbove) jumpAbove.addEventListener("click", function () { setN(1); });
             if (jumpBound) jumpBound.addEventListener("click", function () { setN(-2); });
             if (jumpBelow) jumpBelow.addEventListener("click", function () { setN(-3); });
             update();
