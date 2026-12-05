@@ -55,14 +55,14 @@
         </div>
         <div class="now-inner">
             <span class="now-label" id="nowLabel">方法</span>
-            <div class="now-text" id="nowText">牛顿正着吵，挂了。柯西反着吵，赢了。</div>
+            <div class="now-text" id="nowText">牛顿先把宽度喊死，学生一改就破。柯西等他说完高度，再除以 3。</div>
         </div>
     </div>
     <div class="container">
         <header>
             <div class="section-kicker">方法</div>
             <h1>牛顿和柯西</h1>
-            <p>先给题。牛顿正着吵，挂了。柯西反着吵，赢了。</p>
+            <p>一根斜率是 \(3\) 的直线。牛顿先把话说死，学生一改口他就破。柯西不急，学生说多少，他就除以 \(3\)。</p>
             <div class="badge-group">
                 <span class="badge">正着吵</span>
                 <span class="badge">反着吵</span>
@@ -72,13 +72,24 @@
         <section class="card" data-q="题目">
             <div class="section-header">
                 <span class="step-num">题</span>
-                <h2>先把题摆上</h2>
+                <h2>先把线看明白</h2>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">题</div>
-                <p>已知 \(f(x)=ax\)。若 \(f(x)&gt;0\) 当且仅当 \(x&gt;0\)，求 \(a\)。</p>
+                <p>直线 \(y=3x-1\)。\(x=2\) 时，\(y=5\)。横着每走 \(1\)，高度就涨 \(3\)。</p>
+                <p>吵的不是站在 \(2\) 上等于几。吵的是：人站到 \(2\) 旁边，高度还认不认 \(5\)。</p>
             </div>
-            <p>这局就吵这一句。谁先开口，谁怎么吵，下面见分晓。</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>精度</h4>
+                    <p>高度上，许它离 \(5\) 差多少。</p>
+                </div>
+                <div class="case-card">
+                    <h4>宽度</h4>
+                    <p>横着上，许 \(x\) 离 \(2\) 走多远。</p>
+                </div>
+            </div>
+            <p>这两个词先记住。下面就靠它们吵架。</p>
         </section>
 
         <section class="card" data-q="正着吵">
@@ -86,38 +97,48 @@
                 <span class="step-num">1</span>
                 <h2>牛顿上：正着吵，挂了</h2>
             </div>
-            <p class="stage">正着吵，是自己先喊结论。牛顿在左，学生在右。</p>
+            <p class="stage">正着吵，是自己先喊「靠近了」，宽度也自己先喊死。牛顿在左，学生在右。</p>
             <div class="play">
                 <div class="line newton">
                     <span class="who">牛顿</span>
-                    <p>\(a\) 是正的！直线往上走，靠近 \(0\) 也掉不下去！完了！</p>
+                    <p>靠近了！\(x\) 到 \(2\)，\(y\) 就是 \(5\)。你代一下，\(3\times 2-1=5\)。这还用吵？</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>等于几？</p>
+                    <p>我没问你正好站在 \(2\) 上。我问旁边。多近算近？</p>
                 </div>
                 <div class="line newton">
                     <span class="who">牛顿</span>
-                    <p>反正正数！</p>
+                    <p>横着离 \(2\) 不到 \(1\)，都算近。数我给了，你还要怎样。</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>\(a=0\) 呢？它离正数就差一口气。</p>
+                    <p>\(x=2.5\)。离 \(2\) 是 \(0.5\)，不到 \(1\)，按你的得算近。</p>
+                    <p>高度：\(3\times 2.5-1=6.5\)。跟 \(5\) 差 \(1.5\)。我只许差不到 \(1\)。\(1.5\) 比 \(1\) 大。破了。</p>
                 </div>
                 <div class="line newton">
                     <span class="who">牛顿</span>
-                    <p>接近也算！你抬杠！</p>
+                    <p>那我改窄！不到 \(0.2\)！</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>多近？你一个数都没给。接不住。</p>
+                    <p>我也改。高度只许差不到 \(0.3\)。</p>
+                    <p>\(x=2.1\)，离 \(2\) 是 \(0.1\)，不到你的 \(0.2\)。高度差 \(3\times 0.1=0.3\)。你要「不到」，\(0.3\) 正好卡在线上，也不算进。又破。</p>
+                </div>
+                <div class="line newton">
+                    <span class="who">牛顿</span>
+                    <p>你能不能别改了！</p>
+                </div>
+                <div class="line student">
+                    <span class="who">学生</span>
+                    <p>我偏改。你先把宽度喊死，我一改，你就得重喊。喊到什么时候是个头？</p>
                 </div>
                 <div class="line newton">
                     <span class="who">牛顿</span>
                     <p>……</p>
                 </div>
             </div>
-            <div class="result-box">正着吵，挂了。</div>
+            <div class="result-box">正着吵，挂了。宽度先喊死，学生一改就破。</div>
         </section>
 
         <section class="card" data-q="反着吵">
@@ -125,85 +146,85 @@
                 <span class="step-num">2</span>
                 <h2>柯西上：反着吵，赢了</h2>
             </div>
-            <p class="stage">反着吵，是让对方先出具体的一招，自己再算回去。学生在左，柯西在右。</p>
+            <p class="stage">反着吵，是学生先说高度许差多少，柯西再拿这个数去除以 \(3\)。学生在左，柯西在右。</p>
             <div class="play face">
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>别先喊结论。你先出招。</p>
+                    <p>宽度先别喊。你说高度：差多少，你还肯点头？</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>我要两头。\(x&gt;0\) 时 \(ax\) 必须大于 \(0\)。\(x\leqslant 0\) 时不许再正。</p>
+                    <p>先松一点。差不到 \(3\)，我认。</p>
                 </div>
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>行。你点：正的、零、还是负的？</p>
+                    <p>这根线，横着走 \(1\)，高度走 \(3\)。你高度只给 \(3\) 的空，横着就只能走不到 \(1\)。</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>正的。\(x=0.0001\) 也要正！</p>
+                    <p>还用 \(2.5\)。横着 \(0.5\)，你验。</p>
                 </div>
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>\(a&gt;0\)。正乘正还是正。再小也一样。</p>
-                    <p>\(a=1\)、\(a=\dfrac12\)、\(a=0.001\) 都接得住。</p>
+                    <p>\(0.5\) 比 \(1\) 小，横着过了。高度差 \(1.5\)，比 \(3\) 小，高度也过了。这轮你难不倒。</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>零！</p>
+                    <p>太好说话了。我改严：高度差不到 \(0.3\)。</p>
                 </div>
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>你要 \(x=1\) 时大于 \(0\)。\(a=0\) 时 \(f(1)=0\)。零，出局。</p>
+                    <p>\(0.3\) 除以 \(3\)，是 \(0.1\)。这轮横着要比 \(0.1\) 小。\(2.5\) 离太远，别拿来混。</p>
+                    <p>换 \(x=2.05\)。横着 \(0.05\)，比 \(0.1\) 小。高度差 \(3\times 0.05=0.15\)，比 \(0.3\) 小。又过。</p>
                 </div>
                 <div class="line student">
                     <span class="who">学生</span>
-                    <p>负数！看着就往下！</p>
+                    <p>那我再说一个你没准备的。不到 \(0.03\)。或者说，我随便扔一个正数。</p>
                 </div>
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>看着不算。</p>
-                    <p>\(x=1\)，\(f(1)=a&lt;0\)，该正的是负的。\(x=-1\)，\(f(-1)=-a&gt;0\)，不该正的倒正了。负数，两头都倒。</p>
-                </div>
-                <div class="line student">
-                    <span class="who">学生</span>
-                    <p>所以？</p>
-                </div>
-                <div class="line cauchy">
-                    <span class="who">柯西</span>
-                    <p>三招出完了。剩下所有正数。\(a&gt;0\)。</p>
+                    <p>都一样。你说多少，我除以 \(3\)。\(0.03\) 就除成 \(0.01\)。你扔一个正数 \(\varepsilon\)，我还你 \(\dfrac{\varepsilon}{3}\)。正数除以 \(3\)，还是正数。你改一百次，我除一百次。</p>
                 </div>
                 <div class="line newton">
                     <span class="who">牛顿</span>
-                    <p>结论不还是我说的！</p>
+                    <p>说了半天，靠近不还是我先说的！</p>
                 </div>
                 <div class="line cauchy">
                     <span class="who">柯西</span>
-                    <p>你先喊，接不住，挂了。我让他先出招，再一个个数回去。这局我赢。</p>
+                    <p>字送你。你先把宽度喊死，他一改你就破。我等他先说高度，再除以 \(3\)。这局我赢。</p>
                 </div>
             </div>
-            <div class="result-box">反着吵，赢了。\(a&gt;0\)。</div>
+            <div class="result-box">反着吵，赢了。先听高度，再除以 \(3\)。</div>
+        </section>
+
+        <section class="card" data-q="标准答案">
+            <div class="section-header">
+                <span class="step-num">3</span>
+                <h2>标准答案：写下时走这三招</h2>
+            </div>
+            <p>吵架里的数，按这个顺序写。三招的名字固定。</p>
             <div class="solution-step">
+                <div class="ask">直线 \(y=3x-1\)。说明 \(x\) 靠近 \(2\) 时，\(y\) 靠近 \(5\)。</div>
                 <h3><span class="step-num">1</span>先出候选</h3>
-                <p>分界点是 \(x=0\)，基准高度是 \(0\)。\(f(0)=0\)，任何 \(a\) 都贴在基准上，这一步还定不出数。解集要正好是 \((0,+\infty)\)，往右必须升高，候选是 \(a&gt;0\)。这时还只是候选。</p>
+                <p>分界点是 \(x=2\)，基准高度是 \(5\)。代入得 \(y=3\cdot 2-1=5\)，高度先对上基准。候选是：\(x\) 靠近 \(2\) 时，高度靠近 \(5\)。这时还只是候选。斜率先记下：横着走 \(1\)，高度走 \(3\)。</p>
                 <h3><span class="step-num">2</span>临界单独代入</h3>
-                <p>\(a&gt;0\) 时 \(f(x)=ax\)。\(x&gt;0\) 时 \(ax&gt;0\)，严格大于 \(0\)。\(x\leqslant 0\) 时 \(ax\leqslant 0\)。两个方向都要写。</p>
-                <p>再看能不能任意靠近。任给精度 \(\varepsilon&gt;0\)，取宽度 \(\delta=\dfrac{\varepsilon}{a}&gt;0\)。它把 \(x\) 卡在分界点 \(0\) 的右侧。\(0&lt;x&lt;\delta\) 时</p>
-                <div class="formula-block">$$0&lt;ax&lt;a\cdot\frac{\varepsilon}{a}=\varepsilon.$$</div>
-                <p>高度大于 \(0\)，又可以进到任意小的 \(\varepsilon\) 里面。前者不掉下去，后者说明再退到 \(a\leqslant 0\) 必有反例。</p>
+                <p>只代这个候选。他许的高度差叫精度 \(\varepsilon&gt;0\)。宽度取精度的三分之一，\(\delta=\dfrac{\varepsilon}{3}&gt;0\)。它把 \(x\) 卡在分界点 \(2\) 的旁边。\(0&lt;\lvert x-2\rvert&lt;\delta\) 时，\(x\) 比 \(2\) 多走的那段乘 \(3\)，就是高度上多出来的：</p>
+                <div class="formula-block">$$\lvert y-5\rvert=\lvert(3x-1)-5\rvert=3\lvert x-2\rvert&lt;3\cdot\frac{\varepsilon}{3}=\varepsilon.$$</div>
+                <p>高度差比 \(\varepsilon\) 小，可以进到任意小的精度里面。\(x\) 在 \(2\) 的左边或右边，算的是同一段距离，两个方向都进。靠得近。宽度只要比 \(\dfrac{\varepsilon}{3}\) 再宽一档，下一招就有反例。</p>
                 <h3><span class="step-num">3</span>往外退，写反例</h3>
-                <p>若 \(a=0\)，则 \(f(x)=0\)。取 \(x=1&gt;0\)，\(f(1)=0\)。<span class="is-warn">解集少了整段。当且仅当，少一段不行。</span></p>
-                <p>若 \(a&lt;0\)，取 \(x=1&gt;0\)，\(f(1)=a&lt;0\)。<span class="is-warn">右边少了。</span>取 \(x=-1&lt;0\)，\(f(-1)=-a&gt;0\)。<span class="is-warn">左边多了一截。当且仅当，多一截也不行。</span></p>
-                <p>外面都排掉，只剩已经单独看过的 \(a&gt;0\)。</p>
+                <p>精度先给定 \(\varepsilon=1\)。该写的宽度是 \(\delta=\dfrac13\)。若把宽度喊成 \(1\)，比 \(\dfrac13\) 宽，取 \(x=2.5\)。横着 \(\lvert x-2\rvert=0.5&lt;1\)，这点进了他喊的宽度。高度 \(y=6.5\)，差 \(\lvert 6.5-5\rvert=1.5&gt;1\)。<span class="is-warn">精度里进不去。先喊死的宽度，往外一退就破。</span></p>
+                <p>吵架里收严的那一轮是同一招。精度 \(\varepsilon=0.3\) 时，宽度必须是 \(0.1\)。\(x=2.5\) 横着走了 \(0.5\)，比 \(0.1\) 大，本来就不该拿来验这一轮。</p>
+                <p>更宽的喊法都排掉，只剩已经单独代过的候选：\(x\) 靠近 \(2\) 时，\(y\) 靠近 \(5\)。</p>
             </div>
+            <div class="result-box">\(x\) 靠近 \(2\) 时，\(y=3x-1\) 靠近 \(5\)。</div>
             <div class="mindset-box pit">
-                <div class="mindset-title">别收成一个最好看的数</div>
-                <p>看见「求 \(a\)」就写成 \(a=1\)，少了一整段正数。\(a=0\) 也要单独代，它不是「很小的正数」。</p>
+                <div class="mindset-title">吵过的一轮，先别当成写完了</div>
+                <p>「差不到 \(3\)，横着不到 \(1\)」只是第 2 招里的一次代入。他下次还会改精度。标准答案要接住的是他随便扔来的下一个正数 \(\varepsilon\)。</p>
             </div>
-            <div class="motto">正着吵是先喊结论。反着吵是你先出招，我再算回去。</div>
+            <div class="motto">正着吵：自己先把宽度喊死。反着吵：你先说高度许差多少，我再除以 \(3\)。</div>
             <div class="mindset-box">
                 <div class="mindset-title">这是一场教学吵架</div>
-                <p>牛顿和柯西在这里是两个角色，不是一段真实的历史对话。这一页只算直线 \(f(x)=ax\)。</p>
+                <p>牛顿和柯西在这里是两个角色，不是一段真实的历史对话。这一页只吵这根直线：\(x\) 靠近 \(2\) 时，\(y=3x-1\) 靠近 \(5\)。</p>
             </div>
         </section>
     </div>
