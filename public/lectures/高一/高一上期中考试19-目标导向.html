@@ -68,7 +68,7 @@
             <div class="badge-group">
                 <span class="badge">中心对称换奇</span>
                 <span class="badge">按住 \(G(t)\)</span>
-                <span class="badge">当且仅当</span>
+                <span class="badge">边界搬到 \(0\)</span>
             </div>
         </header>
 
@@ -92,7 +92,7 @@
             </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>题干给了推广，式子绕着 \((x-1)\)。先看清考点：中心对称会不会换成奇函数，会不会按住 \(G(t)\) 一路用，第三问会不会把「当且仅当」拆开，再用单调性定 \(n\)。</p>
+                <p>题干给了推广，式子绕着 \((x-1)\)。先看清考点：中心对称会不会换成奇函数，会不会按住 \(G(t)\) 一路用，第三问会不会把边界 \(x=1\) 搬到 \(t=0\)，再只管内点。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -100,7 +100,7 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号有三处：题干推广招呼「中心对称换奇」；\((x-1)\) 招呼「按住 \(G(t)\)」；\(f(x)\geqslant -2\) 当且仅当一段区间招呼「当且仅当」。</p>
+                <p>暗号有三处：题干推广招呼「中心对称换奇」；\((x-1)\) 招呼「按住 \(G(t)\)」；\(m=-2\) 再加一段区间招呼「边界搬到 \(0\)」。</p>
             </div>
 
             <div class="case-grid">
@@ -113,8 +113,8 @@
                     <p>令 \(t=x-1\)，写出 \(G(t)\) 后旧的忘掉；三问都只盯这一个奇函数。</p>
                 </div>
                 <div class="case-card">
-                    <h4>考点三：当且仅当</h4>
-                    <p>两个方向都要。奇性把左边交给右边，单调性再定 \(n\)。</p>
+                    <h4>考点三：边界搬到 \(0\)</h4>
+                    <p>\(m=-2\) 时记 \(H(t)=f(1+t)+2\)。边界在 \(t=0\)，\(H(0)=0\) 已经贴上，再只管内点。</p>
                 </div>
             </div>
 
@@ -137,9 +137,9 @@
                                 <td data-label="执行">令 \(t=x-1\)，记 \(G(t)=f(1+t)-m\)，证 \(G(-t)=-G(t)\)</td>
                             </tr>
                             <tr>
-                                <td data-label="原题说">\(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)</td>
-                                <td data-label="白话">解集要不多不少，正好是右半边</td>
-                                <td data-label="执行">奇性收成右边严格为正，再用 \(\varphi\) 的单调性定 \(n\)</td>
+                                <td data-label="原题说">\(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)，且 \(m=-2\)</td>
+                                <td data-label="白话">先把边界 \(x=1\) 搬到 \(t=0\)，再看这个点</td>
+                                <td data-label="执行">记 \(H(t)=f(1+t)+2\)。\(H(0)=0\) 已在解集，只需 \((0,1)\) 内严格为正</td>
                             </tr>
                         </tbody>
                     </table>
@@ -174,9 +174,9 @@
                     </article>
                     <div class="arrow">接着用</div>
                     <article>
-                        <div class="tag">\(G\) 已经是奇函数</div>
-                        <strong>当且仅当收成右边严格为正</strong>
-                        <div class="give">得到：单调性定出 \(n\)</div>
+                        <div class="tag">\(m=-2\)</div>
+                        <strong>边界搬到 \(t=0\)，再管内点</strong>
+                        <div class="give">得到：\(\varphi\) 的下端定出 \(n\)</div>
                     </article>
                 </div>
                 <div class="motto">按住 \(G(t)\) 一路向前。</div>
@@ -247,55 +247,50 @@
         <section class="card" data-q="第（3）问" data-try>
             <div class="section-header">
                 <span class="step-num">3</span>
-                <h2>第（3）问：当且仅当，再用单调性</h2>
+                <h2>第（3）问：先把边界搬到 \(0\)</h2>
             </div>
             <div class="ask">当 \(m=-2\) 时，若 \(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)，求 \(n\) 的取值范围。</div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>一句「当且仅当」是两个方向：右边不能少，左边不能多。\(G\) 已经是奇函数。两个方向收成右边严格为正，再用单调性把 \(n\) 卡住。</p>
+                <p>出题人已经把 \(m\) 写成 \(-2\)。边界 \(x=1\) 搬到 \(t=0\) 之后，\(H(0)=0\) 是现成的，零属于解集。后面只管内点严格为正，再定 \(n\)。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>只证右边 \(G(t)\geqslant 0\)：右边若碰零，奇性会在左边再抄一个零，解集就多了。\(n=-2\) 时 \(\varphi\) 在 \(0\) 处为 \(0\)，但 \((0,1)\) 上取不到，等号要留。</p>
+                <p>只证右边不小于 \(0\)：右边若碰零，奇性会在左边再抄一个零，解集就多了。\(n=-2\) 时 \(\varphi\) 在 \(u=0\) 处为 \(0\)，但 \((0,1)\) 上取不到，等号要留。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「当且仅当」。它招呼的是：先拆成两句，奇性把左边交给右边，单调性再定 \(n\)。</p>
-            </div>
-            <div class="case-grid">
-                <div class="case-card">
-                    <h4>不能少</h4>
-                    <p>\(0\leqslant t&lt;1\) 时，\(G(t)\geqslant 0\)。这一段不能掉下去。</p>
-                </div>
-                <div class="case-card">
-                    <h4>不能多</h4>
-                    <p>\(-1&lt;t&lt;0\) 时，\(G(t)&lt;0\)。左边不能再有合条件的点。</p>
-                </div>
+                <p>暗号是「当且仅当」，再加上 \(m=-2\)。它招呼的是：先记 \(H(t)=f(1+t)+2\)，边界就在 \(t=0\)。</p>
             </div>
             <div class="mindset-box">
-                <div class="mindset-title">当且仅当</div>
-                <p>\(G\) 是奇函数，\(G(0)=0\)。右边处处严格为正，左边就自动为负。右边有一个零或负值，两句里必有一句失败。</p>
-                <p>所以整句成立，当且仅当：对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
-            </div>
-            <div class="mindset-box">
-                <div class="mindset-title">单调性</div>
-                <p>令 \(u=t^{2}\)，记 \(\varphi(u)=2+n(1-u)\)。\(t\in(0,1)\) 时 \(G\) 与 \(\varphi\) 同号。</p>
-                <p>\(\varphi\) 是一次函数。作差看它增还是减，再看它会不会掉到 \(0\) 以下。</p>
+                <div class="mindset-title">先移动</div>
+                <p>令 \(H(t)=f(1+t)+2\)。边界 \(x=1\) 搬到 \(t=0\)，横线 \(y=-2\) 搬到横轴。</p>
+                <p>\(H(0)=0\) 已经在解集里。后面只问 \((0,1)\) 内部是不是严格为正。</p>
             </div>
             <div class="solution-step">
-                <p>条件翻成：\(G(t)\geqslant 0\) 当且仅当 \(0\leqslant t&lt;1\)。上面两句同时成立，当且仅当对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
-                <p>通分：</p>
-                <div class="formula-block">$$G(t)=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
-                <p>\(t\in(0,1)\) 时 \(t^{3}&gt;0\)，\(1-t^{2}&gt;0\)，故 \(G(t)&gt;0\) 当且仅当 \(2+n(1-t^{2})&gt;0\)。</p>
-                <p>令 \(u=t^{2}\in(0,1)\)，记 \(\varphi(u)=2+n(1-u)\)。所求当且仅当 \(\varphi(u)&gt;0\) 对任意 \(u\in(0,1)\)。</p>
+                <h3>先把边界搬到 \(0\)</h3>
+                <p>当 \(m=-2\) 时，令</p>
+                <div class="formula-block">$$H(t)=f(1+t)+2.$$</div>
+                <p>这一步把边界 \(x=1\) 搬到 \(t=0\)。条件变成</p>
+                <div class="formula-block">$$H(t)\geqslant 0\quad\Longleftrightarrow\quad 0\leqslant t&lt;1.$$</div>
+                <p>由第（2）问，\(G(t)=f(1+t)-m\)。\(m=-2\)，故 \(H(t)=G(t)\)。通分：</p>
+                <div class="formula-block">$$H(t)=\dfrac{2t}{1-t^{2}}-2t+nt^{3}=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
+                <h3>边界已经贴上</h3>
+                <p>\(G(0)=0\)，所以 \(H(0)=0\)。\(t=0\) 属于解集。这一条已经满足。</p>
+                <p>剩下只管 \((0,1)\) 内部：\(H(t)\) 必须严格为正。某点为零，奇性把这个零抄到左边，左边不在解集。某点为负，右边直接少了一段。</p>
+                <h3>看 \(\varphi\) 的下端</h3>
+                <p>\(t\in(0,1)\) 时 \(\dfrac{t^{3}}{1-t^{2}}&gt;0\)，故只需</p>
+                <div class="formula-block">$$2+n(1-t^{2})&gt;0.$$</div>
+                <p>令 \(u=t^{2}\in(0,1)\)，记 \(\varphi(u)=2+n(1-u)\)。</p>
                 <p>作差：\(0\leqslant u_{1}&lt;u_{2}&lt;1\) 时，</p>
                 <div class="formula-block">$$\varphi(u_{2})-\varphi(u_{1})=-n(u_{2}-u_{1}).$$</div>
-                <p>\(n&gt;0\) 时差为负，\(\varphi\) 严格递减。\(u\) 靠近 \(1\) 时 \(\varphi\) 靠近 \(2\)，还没降到 \(2\)，故 \(\varphi(u)&gt;2&gt;0\)。</p>
+                <p>差的符号只看 \(-n\)。</p>
+                <p>\(n&gt;0\) 时 \(\varphi\) 严格递减。\(u\) 靠近 \(1\) 时 \(\varphi\) 靠近 \(2\)，还在 \(2\) 之上，故 \(\varphi(u)&gt;2&gt;0\)。</p>
                 <p>\(n=0\) 时 \(\varphi(u)=2&gt;0\)。</p>
-                <p>\(n&lt;0\) 时差为正，\(\varphi\) 严格递增，\(\varphi(u)&gt;\varphi(0)=2+n\)。恒正当且仅当 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。</p>
+                <p>\(n&lt;0\) 时 \(\varphi\) 严格递增，下端靠近 \(2+n\)。要恒正，需 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。</p>
                 <p><strong style="color:#b42318">等号留：</strong>\(n=-2\) 时 \(\varphi(u)=2u\)。\(u\in(0,1)\) 取不到 \(0\)，仍严格为正。</p>
-                <p>\(n&lt;-2\) 时 \(2+n&lt;0\)，\(u\) 靠近 \(0\) 就有 \(\varphi(u)&lt;0\)，右边出现 \(G(t)&lt;0\)。</p>
-                <p>每一步都是当且仅当。\(n\geqslant 0\) 都成立，\(n&lt;0\) 时又要 \(n\geqslant -2\)，故 \(n\geqslant -2\)。</p>
+                <p>\(n&lt;-2\) 时 \(2+n&lt;0\)。\(u\) 靠近 \(0\) 就有 \(\varphi(u)&lt;0\)，右边出现 \(H(t)&lt;0\)。</p>
+                <p>故 \(n\geqslant -2\)。</p>
             </div>
             <div class="interactive-panel">
                 <div class="interactive-title">拖动 \(n\)：看 \(\varphi\) 的增减，是否整段在横轴上方</div>
@@ -311,7 +306,7 @@
                 </div>
                 <div class="status-readout" id="nStatus"></div>
                 <div class="canvas-wrap">
-                    <div id="phi-board" class="jxgbox" role="img" aria-label="一次函数 φ(u) 在 (0,1) 上的图像。空心点是 u=0 的值。横轴上方表示右边 G 为正。"></div>
+                    <div id="phi-board" class="jxgbox" role="img" aria-label="一次函数 φ(u) 在 (0,1) 上的图像。空心点是 u=0 的值。横轴上方表示 (0,1) 上 H 为正。"></div>
                     <p class="cap">蓝线是 \(\varphi(u)=2+n(1-u)\)，画在 \((0,1)\) 上。空心点是 \(u=0\) 的值，开区间取不到。虚线 \(y=2\) 是 \(u\) 靠近 \(1\) 时的高度。\(\varphi\) 在 \((0,1)\) 上恒正，当且仅当 \(n\geqslant -2\)。</p>
                 </div>
             </div>
@@ -343,12 +338,53 @@
                 </article>
                 <div class="arrow">（3）</div>
                 <article>
-                    <div class="tag">已经奇</div>
-                    <strong>当且仅当，只看右边</strong>
-                    <div class="give">单调性定 \(n\)</div>
+                    <div class="tag">\(m=-2\)</div>
+                    <strong>记 \(H(t)=f(1+t)+2\)</strong>
+                    <div class="give">边界在 \(t=0\)，再定 \(n\)</div>
                 </article>
             </div>
-            <div class="motto">三问共用一个 \(G\)。第（3）问每一步都写成当且仅当：右边必须严格为正，\(n=-2\) 的等号留着。</div>
+            <div class="motto">三问共用一个 \(G\)。第（3）问先把边界搬到 \(0\)：\(H(0)=0\) 已经贴上，只管内点，\(n=-2\) 的等号留着。</div>
+        </section>
+
+        <section class="card" data-nav="从哪里设计">
+            <div class="section-header">
+                <span class="step-num">问</span>
+                <h2>找出题人从哪里开始设计</h2>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">还原构造顺序</div>
+                <p>出题人通常先定一个边界点函数值为零的位置（也就是我们说的「井冈山」），再往两边设计符号，最后反推原函数。</p>
+                <p>解题时先找这个位置：边界被搬到了哪个点？那个点的函数值是多少？把它找出来，后面的路就顺了。</p>
+                <p>函数、区间、参数都可以换。这个位置常常不换。</p>
+            </div>
+            <div class="case-grid move-index">
+                <div class="case-card">
+                    <h4><span class="step-num">1</span>先问这一句</h4>
+                    <p>这次出题人从哪里开始设计的？问完，再去找那个函数值为零的点。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">2</span>先移动，再看边界，再管内点</h4>
+                    <p>边界被搬到了哪个点？那个点的函数值是多少？再处理内点的符号。中心对称、端点、当且仅当，都可以先搬。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">3</span>和出题人走同一条路</h4>
+                    <p>出题人从 \(H(t)\) 出发：\(H(0)=0\)，右侧为正，再反推 \(f(x)\)。解法也从 \(H(t)\) 出发。</p>
+                </div>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>明牌：零是题目给的</h4>
+                    <p>边界在解集里。零合法，不用再证。只管内点严格为正。</p>
+                    <p>这道题就是这一张。\(m=-2\)，\(H(t)=f(1+t)+2\)，\(H(0)=0\) 已知，再定 \(n\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>暗牌：零是逼出来的</h4>
+                    <p>边界不在解集里。\(H(0)\) 不能正，也不能负，所以必须为零。</p>
+                    <p>高考那道题 \(H(0)=a+2=0\)，得到 \(a=-2\)，再定 \(b\)。同一处设计，换一道练：<a href="../高考/2024年高考18-只看右半边.html">只看右半边</a>。</p>
+                </div>
+            </div>
+            <p>换题时先问同一句：这次出题人从哪里开始设计的？问完就去边界：搬到了哪个点？那个点的函数值是多少？零是逼出来的，还是题目给的？</p>
+            <div class="motto">换了函数，还是先问出题人从哪里开始设计，再看边界点的函数值。</div>
         </section>
 
         <section class="card paper-card">
@@ -363,23 +399,21 @@
                 <div class="formula-block">$$G(t)=f(1+t)-m=\dfrac{2t}{1-t^{2}}+mt+nt^{3}.$$</div>
                 <p><strong>（1）</strong> 当 \(m=n=0\) 时，\(G(t)=\dfrac{2t}{1-t^2}\)。定义域 \((-1,1)\) 关于原点对称，且 \(G(-t)=-G(t)\)，故 \(G\) 为奇函数。此时 \(G(t)=f(1+t)\)，故 \(y=f(x+1)\) 为奇函数。</p>
                 <p><strong>（2）</strong> 由（1），第一项换成 \(-t\) 变号。又 \(m(-t)+n(-t)^3=-mt-nt^3\)，故 \(G(-t)=-G(t)\)。定义域 \((-1,1)\) 关于原点对称，故 \(G\) 为奇函数。由题设，取 \(a=1\)，\(b=m\)，\(y=f(x)\) 的图象关于点 \(P(1,m)\) 中心对称。</p>
-                <p><strong>（3）</strong> 当 \(m=-2\) 时，</p>
-                <div class="formula-block">$$G(t)=\dfrac{2t}{1-t^{2}}-2t+nt^{3}=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
-                <p>\(f(x)\geqslant -2\) 当且仅当 \(1\leqslant x&lt;2\)，即 \(G(t)\geqslant 0\) 当且仅当 \(0\leqslant t&lt;1\)。也就是：</p>
-                <p>（i）若 \(0\leqslant t&lt;1\)，则 \(G(t)\geqslant 0\)；</p>
-                <p>（ii）若 \(-1&lt;t&lt;0\)，则 \(G(t)&lt;0\)。</p>
-                <p>由（2），\(G\) 为奇函数，\(G(0)=0\)。下面证明：（i）与（ii）同时成立，当且仅当对任意 \(t\in(0,1)\) 有 \(G(t)&gt;0\)。</p>
-                <p>若对任意 \(t\in(0,1)\) 有 \(G(t)&gt;0\)，则 \(0\leqslant t&lt;1\) 时 \(G(t)\geqslant 0\)；又 \(-1&lt;t&lt;0\) 时 \(G(t)=-G(-t)&lt;0\)。（i）（ii）都成立。</p>
-                <p>反之，若存在 \(t_{0}\in(0,1)\) 使 \(G(t_{0})&lt;0\)，则（i）不成立；若 \(G(t_{0})=0\)，则 \(G(-t_{0})=0\)，而 \(-t_{0}\notin[0,1)\)，（ii）不成立。</p>
-                <p>因此条件成立当且仅当对任意 \(t\in(0,1)\)，\(G(t)&gt;0\)。</p>
-                <p>\(t\in(0,1)\) 时 \(t^{3}&gt;0\)，\(1-t^{2}&gt;0\)，故 \(G(t)&gt;0\) 当且仅当 \(2+n(1-t^{2})&gt;0\)。</p>
-                <p>令 \(u=t^{2}\)。\(t\in(0,1)\) 与 \(u\in(0,1)\) 一一对应。记 \(\varphi(u)=2+n(1-u)\)。于是所求当且仅当：对任意 \(u\in(0,1)\)，\(\varphi(u)&gt;0\)。</p>
+                <p><strong>（3）</strong> 当 \(m=-2\) 时，令</p>
+                <div class="formula-block">$$H(t)=f(1+t)+2.$$</div>
+                <p>由 \(x=1+t\)，边界 \(x=1\) 对应 \(t=0\)，\(1\leqslant x&lt;2\) 对应 \(0\leqslant t&lt;1\)。条件即</p>
+                <div class="formula-block">$$H(t)\geqslant 0\quad\Longleftrightarrow\quad 0\leqslant t&lt;1.$$</div>
+                <p>由前面所设，\(G(t)=f(1+t)-m\)。\(m=-2\) 时 \(H(t)=G(t)\)。又 \(G(0)=0\)，故 \(H(0)=0\)，\(t=0\) 属于解集。</p>
+                <p>因此条件成立，当且仅当对任意 \(t\in(0,1)\) 有 \(H(t)&gt;0\)。若对任意 \(t\in(0,1)\) 有 \(H(t)&gt;0\)，则 \(0\leqslant t&lt;1\) 时 \(H(t)\geqslant 0\)；由奇性，\(-1&lt;t&lt;0\) 时 \(H(t)&lt;0\)，这些点不进入解集。若存在 \(t_{0}\in(0,1)\) 使 \(H(t_{0})=0\)，则由奇性 \(H(-t_{0})=0\)，而 \(-t_{0}\notin[0,1)\)，解集多了一个点。若 \(H(t_{0})&lt;0\)，则 \(t_{0}\in(0,1)\) 不满足 \(H(t)\geqslant 0\)。</p>
+                <div class="formula-block">$$H(t)=\dfrac{2t}{1-t^{2}}-2t+nt^{3}=\dfrac{t^{3}\bigl(2+n(1-t^{2})\bigr)}{1-t^{2}}.$$</div>
+                <p>\(t\in(0,1)\) 时 \(\dfrac{t^{3}}{1-t^{2}}&gt;0\)，故 \(H(t)&gt;0\) 当且仅当 \(2+n(1-t^{2})&gt;0\)。</p>
+                <p>令 \(u=t^{2}\)。\(t\in(0,1)\) 与 \(u\in(0,1)\) 一一对应。记 \(\varphi(u)=2+n(1-u)\)。所求当且仅当：对任意 \(u\in(0,1)\)，\(\varphi(u)&gt;0\)。</p>
                 <p>设 \(0\leqslant u_{1}&lt;u_{2}&lt;1\)，则</p>
                 <div class="formula-block">$$\varphi(u_{2})-\varphi(u_{1})=-n(u_{2}-u_{1}).$$</div>
-                <p>若 \(n&gt;0\)，则 \(\varphi(u_{2})-\varphi(u_{1})&lt;0\)，\(\varphi\) 在 \([0,1)\) 上严格递减，且 \(u\to 1^{-}\) 时 \(\varphi(u)\to 2\)，故 \(\varphi(u)&gt;2&gt;0\)。</p>
+                <p>若 \(n&gt;0\)，则 \(\varphi\) 在 \((0,1)\) 上严格递减，且 \(u\to 1^{-}\) 时 \(\varphi(u)\to 2\)，故 \(\varphi(u)&gt;2&gt;0\)。</p>
                 <p>若 \(n=0\)，则 \(\varphi(u)=2&gt;0\)。</p>
-                <p>若 \(n&lt;0\)，则 \(\varphi(u_{2})-\varphi(u_{1})&gt;0\)，\(\varphi\) 在 \([0,1)\) 上严格递增，故 \(u\in(0,1)\) 时 \(\varphi(u)&gt;\varphi(0)=2+n\)。此时 \(\varphi(u)&gt;0\) 对任意 \(u\in(0,1)\) 成立，当且仅当 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。特别地，\(n=-2\) 时 \(\varphi(u)=2u\)，\(u\in(0,1)\) 时仍有 \(\varphi(u)&gt;0\)。若 \(n&lt;-2\)，则 \(1+\dfrac{2}{n}\in(0,1)\)，取 \(0&lt;u&lt;1+\dfrac{2}{n}\) 得 \(\varphi(u)&lt;0\)，从而存在 \(t\in(0,1)\) 使 \(G(t)&lt;0\)，不合题意。</p>
-                <p>\(n\geqslant 0\) 时已证 \(\varphi(u)&gt;0\)。\(n&lt;0\) 时恒正当且仅当 \(n\geqslant -2\)。故条件成立当且仅当 \(n\geqslant -2\)，即 \(n\in[-2,+\infty)\)。</p>
+                <p>若 \(n&lt;0\)，则 \(\varphi(u)-(2+n)=-nu&gt;0\)，故 \(\varphi(u)&gt;2+n\)。此时 \(\varphi(u)&gt;0\) 对任意 \(u\in(0,1)\) 成立，当且仅当 \(2+n\geqslant 0\)，即 \(n\geqslant -2\)。特别地，\(n=-2\) 时 \(\varphi(u)=2u\)，\(u\in(0,1)\) 时仍有 \(\varphi(u)&gt;0\)。若 \(n&lt;-2\)，则 \(2+n&lt;0\)，且 \(1+\dfrac{2}{n}\in(0,1)\)，取 \(0&lt;u&lt;1+\dfrac{2}{n}\) 得 \(\varphi(u)&lt;0\)，从而存在 \(t\in(0,1)\) 使 \(H(t)&lt;0\)，不合题意。</p>
+                <p>故条件成立当且仅当 \(n\geqslant -2\)，即 \(n\in[-2,+\infty)\)。</p>
             </div>
         </section>
     </div>
@@ -556,7 +590,7 @@
                     guide.point1.setPosition(JXG.COORDS_BY_USER, [uHit, -3.2]);
                     guide.point2.setPosition(JXG.COORDS_BY_USER, [uHit, 5.15]);
                     hit.setPosition(JXG.COORDS_BY_USER, [uHit, 0]);
-                    nStatus.innerHTML = "\\(\\varphi\\) 严格递增，但从负值出发，在 \\(u=" + fmt(uHit) + "\\) 穿过 \\(0\\)。左边 \\(\\varphi&lt;0\\)，右边就有 \\(G(t)&lt;0\\)。当且仅当不成立。";
+                    nStatus.innerHTML = "\\(\\varphi\\) 严格递增，但从负值出发，在 \\(u=" + fmt(uHit) + "\\) 穿过 \\(0\\)。左边 \\(\\varphi&lt;0\\)，右边就有 \\(H(t)&lt;0\\)。条件不成立。";
                 } else if (Math.abs(n + 2) < 1e-9) {
                     guide.setAttribute({ visible: false });
                     hit.setAttribute({ visible: false });

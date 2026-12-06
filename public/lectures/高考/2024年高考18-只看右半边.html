@@ -64,7 +64,7 @@
             <div class="section-kicker">高考</div>
             <h1>一次换元走完三问</h1>
             <p>真数大于 \(0\)，并且分母中 \(x\neq 2\)，定义域是 \((0,2)\)。\(f'(x)\geqslant 0\) 就是 \(f\) 在这段上单调递增。中心对称就是存在一个点 \(P(m,n)\)。令 \(t=x-1\)，由原来变量的范围确定新元的范围，二者一一对应时取值不变，计算后再代回。</p>
-            <p>三问都先写成新元的函数。第（1）问看它增不增。第（2）问用 \(1+t\) 与 \(1-t\)，把原函数收成奇函数 \(G(t)\)。第（3）问只对这个 \(G(t)\)，式子一步比一步短。</p>
+            <p>三问都先写成新元的函数。第（1）问看它增不增。第（2）问用 \(1+t\) 与 \(1-t\)，把原函数收成奇函数 \(G(t)\)。第（3）问先记 \(H(t)=f(1+t)+2\)，再收成这个 \(G(t)\)。</p>
             <div class="badge-group">
                 <span class="badge">导数即递增</span>
                 <span class="badge">存在中心</span>
@@ -91,10 +91,10 @@
             <p>第一眼只看两处。对数要真数大于 \(0\)，分母还要 \(x\neq 2\)。\(\dfrac{x}{2-x}&gt;0\) 且 \(x\neq 2\)，就是 \(x\in(0,2)\)。</p>
             <p>式子里已经有 \((x-1)\)。令 \(t=x-1\)，则 \(t\in(-1,1)\)，\(x=1+t\)。记</p>
             <div class="formula-block">$$F(t)=f(1+t)=\ln\frac{1+t}{1-t}+a(1+t)+bt^{3}.$$</div>
-            <p>\(F'(t)=f'(1+t)\)。第（1）问看这个导数。第（2）问再用 \(1+t\)、\(1-t\) 收成 \(G(t)\)。第（3）问只对它求值。</p>
+            <p>\(F'(t)=f'(1+t)\)。第（1）问看这个导数。第（2）问再用 \(1+t\)、\(1-t\) 收成 \(G(t)\)。第（3）问先记 \(H(t)=f(1+t)+2\)，再对 \(G(t)\)。</p>
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>第（1）问用导数非负换成递增，第（2）问要你找出一个点 \(P(m,n)\)，第（3）问把同一条曲线的右半边卡在 \(-2\) 上面。</p>
+                <p>第（1）问用导数非负换成递增，第（2）问要你找出一个点 \(P(m,n)\)，第（3）问把边界搬到 \(0\)，逼出 \(H(0)=0\)，再把右半边卡在上面。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -148,8 +148,8 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">\(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)</td>
-                                <td data-label="白话">分析和解答都写成 \(G(t)\)，式子一步比一步短</td>
-                                <td data-label="执行">用 \(\varepsilon\)、\(\delta\) 把分界点卡成 \(a=-2\)。再化成 \(G(t)&gt;0\)，看括号</td>
+                                <td data-label="白话">比 \(-2\) 高的地方，必须不多不少正好是 \((1,2)\)</td>
+                                <td data-label="执行">记 \(H(t)=f(1+t)+2\)，盯住 \(H(0)\)。再化成 \(G(t)&gt;0\)，看括号</td>
                             </tr>
                         </tbody>
                     </table>
@@ -228,12 +228,12 @@
         <section class="card" data-q="第（3）问">
             <div class="section-header">
                 <span class="step-num">3</span>
-                <h2>第（3）问：收成 \(G(t)\)</h2>
+                <h2>第（3）问：整体 \(H(t)\)</h2>
             </div>
             <div class="ask">若 \(f(x)&gt;-2\) 当且仅当 \(1&lt;x&lt;2\)，求 \(b\) 的取值范围。</div>
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>比 \(-2\) 高的横坐标，必须不多不少正好是 \((1,2)\)。右半边要整段停在上面。</p>
+                <p>先把边界 \(x=1\) 搬到 \(t=0\)。\(t=0\) 不在解集里，这个点的函数值必须为零，零是逼出来的。零定下来，再让右半边为正。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -241,32 +241,30 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「当且仅当 \(1&lt;x&lt;2\)」。它招呼的是：分界点贴在界上，再用单调性读出范围。</p>
+                <p>暗号是「当且仅当 \(1&lt;x&lt;2\)」。它招呼的是：边界不在解集里，\(H(0)\) 必须为零。</p>
             </div>
             <div class="solution-step">
-                <h3>分界点条件</h3>
-                <p>由第（2）问，\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 是奇函数。\(1&lt;x&lt;2\) 就是 \(0&lt;t&lt;1\)。条件即</p>
-                <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
-                <h3><span class="step-num">1</span>先出候选</h3>
-                <p>分界点是 \(t=0\)，高度就是 \(a\)。解集要正好是 \((0,1)\)，这个高度先看成 \(-2\)，候选是 \(a=-2\)。这时还只是候选。</p>
-                <h3><span class="step-num">2</span>临界单独代入</h3>
-                <p>\(a=-2\) 时，\(t=0\) 的高度正好是 \(-2\)，这个点不进解集。\(t\) 靠近 \(0\) 时，\(G(t)\) 靠近 \(0\)，高度可以任意靠近 \(-2\)。右边会不会出现 \(G(t)+a\leqslant -2\)，这一步还看不出来，要等后面的单调性。分界点先贴住了。</p>
-                <h3><span class="step-num">3</span>往外退，写反例</h3>
-                <p>若 \(a&gt;-2\)，高度已经高于 \(-2\)。\(t=0\) 不在 \((0,1)\) 里，解集多了一个点。</p>
-                <p>若 \(a&lt;-2\)，低出 \(-2\) 的那一截是缺口 \(\varepsilon=-2-a&gt;0\)。这个正数由低出多少决定。先看 \(0&lt;t&lt;\dfrac12\) 时 \(\ln\dfrac{1+t}{1-t}&lt;4t\)。令 \(\varphi(t)=4t-\ln\dfrac{1+t}{1-t}\)，\(\varphi(0)=0\)。\(\varphi'(t)=4-\dfrac{2}{1-t^{2}}\)。这段里 \(1-t^{2}&gt;\dfrac34\)，所以 \(\dfrac{2}{1-t^{2}}&lt;\dfrac83&lt;4\)，\(\varphi'(t)&gt;0\)，\(\varphi(t)&gt;0\)。又 \(t^{2}&lt;1\)，故 \(t^{3}&lt;t\)。于是</p>
-                <div class="formula-block">$$\lvert G(t)\rvert&lt;4t+\lvert a\rvert t+\lvert b\rvert t=t\left(4+\lvert a\rvert+\lvert b\rvert\right).$$</div>
-                <p>取宽度 \(\delta=\min\left\{\dfrac12,\dfrac{\varepsilon}{4+\lvert a\rvert+\lvert b\rvert}\right\}&gt;0\)。它把 \(t\) 卡在分界点 \(0\) 的右侧。只要 \(0&lt;t&lt;\delta\)，就有 \(\lvert G(t)\rvert&lt;\varepsilon\)，于是 \(G(t)+a&lt;a+\varepsilon=-2\)。这些 \(t\) 落在 \((0,1)\) 里，却有 \(G(t)+a&lt;-2\)。往右这一小段就少了。</p>
-                <p>高的一边、低的一边都排掉，只剩已经单独看过的</p>
+                <h3>记整体 \(H(t)\)</h3>
+                <p>由第（2）问，\(G(t)=f(1+t)-a\)，\(G(0)=0\)，\(G\) 是奇函数。\(1&lt;x&lt;2\) 就是 \(0&lt;t&lt;1\)。记</p>
+                <div class="formula-block">$$H(t)=f(1+t)+2=G(t)+a+2.$$</div>
+                <p>条件就是</p>
+                <div class="formula-block">$$H(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
+                <h3>边界点必须为零</h3>
+                <p>\(G(0)=0\)，所以 \(H(0)=a+2\)。\(t=0\) 不在 \((0,1)\) 里。\(H(0)\) 不能正，也不能负。</p>
+                <p>若 \(H(0)&gt;0\)，则 \(t=0\) 也满足 \(H(t)&gt;0\)。解集多了一个点。</p>
+                <p>若 \(H(0)&lt;0\)，则 \(t=0\) 处函数值为负。\(H\) 由对数和多项式组成，在 \(t=0\) 连续。函数值在一点为负，右侧很近处仍为负。这些 \(t\) 属于 \((0,1)\)，按条件应有 \(H(t)&gt;0\)。解集少了一段。</p>
+                <p>故 \(H(0)=0\)，即</p>
                 <div class="formula-block">$$a=-2.\tag{1}$$</div>
                 <h3>化成右半边</h3>
-                <p>由 (1)，\(a=-2\)。条件化为</p>
+                <p>由 (1)，\(a=-2\)，于是 \(H(t)=G(t)\)。条件化为</p>
                 <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>
                 <p>由奇性，只需 \(G(t)&gt;0\)（\(0&lt;t&lt;1\)）。把 \(a=-2\) 代进 \(G\)：</p>
                 <div class="formula-block">$$G(t)=\ln\frac{1+t}{1-t}-2t+bt^{3}.$$</div>
                 <h3>单调性直接读出范围</h3>
                 <div class="formula-block">$$G'(t)=t^{2}\left(\frac{2}{1-t^{2}}+3b\right).$$</div>
                 <p>\(t\in(0,1)\) 时 \(t^{2}&gt;0\)，符号只看括号。又 \(0&lt;1-t^{2}&lt;1\)，故 \(\dfrac{2}{1-t^{2}}&gt;2\)，而且 \(t\) 靠近 \(0\) 时它可以任意靠近 \(2\)。括号比 \(2+3b\) 大，又可以任意靠近 \(2+3b\)。</p>
-                <p>要 (2) 成立，需括号恒正，当且仅当</p>
+                <p>括号要恒正。\(b&lt;-\dfrac{2}{3}\) 时 \(2+3b&lt;0\)，\(t\) 靠近 \(0\) 时括号靠近这个负数，于是括号为负，\(G'(t)&lt;0\)。\(G\) 从 \(0\) 往下走，右半边出现 \(G(t)&lt;0\)。</p>
+                <p>故括号恒正，当且仅当</p>
                 <div class="formula-block">$$b\geqslant -\frac{2}{3}.$$</div>
                 <p>\(b=-\dfrac{2}{3}\) 时 \(2+3b=0\)，括号仍严格大于 \(0\)，等号留着。于是 \(G'(t)&gt;0\)，\(G(t)&gt;G(0)=0\)。</p>
             </div>
@@ -315,8 +313,49 @@
                     <div class="give">\(b\geqslant -\dfrac{2}{3}\)</div>
                 </article>
             </div>
-            <p>第（3）问用 \(\varepsilon\)、\(\delta\) 把分界点卡成 \(a=-2\)。条件化成 \(G(t)&gt;0\)。括号恒正直接读出 \(b\geqslant -\dfrac{2}{3}\)。</p>
-            <div class="motto">中心是 \((1,a)\)。收成 \(G(t)\) 之后，式子只变短，不再回到 \(f\)。</div>
+            <p>第（3）问记 \(H(t)=f(1+t)+2\)。\(H(0)\) 必须为零，得到 \(a=-2\)。条件化成 \(G(t)&gt;0\)。括号恒正直接读出 \(b\geqslant -\dfrac{2}{3}\)。</p>
+            <div class="motto">中心是 \((1,a)\)。先看整体 \(H(t)\)，\(H(0)\) 必须为零。之后只对 \(G(t)\)，式子只变短。</div>
+        </section>
+
+        <section class="card" data-nav="从哪里设计">
+            <div class="section-header">
+                <span class="step-num">问</span>
+                <h2>找出题人从哪里开始设计</h2>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">还原构造顺序</div>
+                <p>出题人通常先定一个边界点函数值为零的位置（也就是我们说的「井冈山」），再往两边设计符号，最后反推原函数。</p>
+                <p>解题时先找这个位置：边界被搬到了哪个点？那个点的函数值是多少？把它找出来，后面的路就顺了。</p>
+                <p>函数、区间、参数都可以换。这个位置常常不换。</p>
+            </div>
+            <div class="case-grid move-index">
+                <div class="case-card">
+                    <h4><span class="step-num">1</span>先问这一句</h4>
+                    <p>这次出题人从哪里开始设计的？问完，再去找那个函数值为零的点。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">2</span>先移动，再看边界，再管内点</h4>
+                    <p>边界被搬到了哪个点？那个点的函数值是多少？再处理内点的符号。中心对称、端点、当且仅当，都可以先搬。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">3</span>和出题人走同一条路</h4>
+                    <p>出题人从 \(H(t)\) 出发：\(H(0)=0\)，右侧为正，再反推 \(f(x)\)。解法也从 \(H(t)\) 出发。</p>
+                </div>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>暗牌：零是逼出来的</h4>
+                    <p>边界不在解集里。\(H(0)\) 不能正，也不能负，所以必须为零。</p>
+                    <p>这道题就是这一张。\(H(t)=f(1+t)+2\)，\(H(0)=a+2=0\)，得到 \(a=-2\)。然后右半边为正，定 \(b\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>明牌：零是题目给的</h4>
+                    <p>边界在解集里。零合法，不用再证。只管内点严格为正。</p>
+                    <p>高一那道题 \(m=-2\)，\(H(0)=0\) 已知，再定 \(n\)。同一处设计，换一道练：<a href="../高一/高一上期中考试19-目标导向.html">目标导向</a>。</p>
+                </div>
+            </div>
+            <p>换题时先问同一句：这次出题人从哪里开始设计的？问完就去边界：搬到了哪个点？那个点的函数值是多少？零是逼出来的，还是题目给的？</p>
+            <div class="motto">换了函数，还是先问出题人从哪里开始设计，再看边界点的函数值。</div>
         </section>
 
         <section class="card paper-card">
@@ -345,21 +384,24 @@
                 <div class="formula-block">$$G(t)=f(1+t)-a=\ln\frac{1+t}{1-t}+at+bt^{3}.$$</div>
                 <p>于是 \(G(-t)=f(1-t)-a=-G(t)\)。</p>
 
-                <p><strong>（3）</strong> 由（2），\(f(1+t)=G(t)+a\)，\(G(0)=0\)，\(G\) 为奇函数。\(1&lt;x&lt;2\iff 0&lt;t&lt;1\)，故条件即</p>
-                <div class="formula-block">$$G(t)+a&gt;-2\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
-                <p>分界点 \(t=0\) 处，\(G(0)=0\)，故 \(G(0)+a=a\)。</p>
-                <p>若 \(a&gt;-2\)，则 \(G(0)+a&gt;-2\)，而 \(0\notin(0,1)\)，解集多一个点，矛盾。</p>
-                <p>若 \(a&lt;-2\)，令 \(\varepsilon=-2-a&gt;0\)，即高度 \(a\) 到 \(-2\) 的缺口。由 \(G\) 在 \(t=0\) 连续，存在 \(\delta\in(0,1)\)，当 \(0&lt;t&lt;\delta\) 时 \(\lvert G(t)-G(0)\rvert&lt;\varepsilon\)，即 \(\lvert G(t)\rvert&lt;\varepsilon\)。从而 \(G(t)+a&lt;a+\varepsilon=-2\)。这些 \(t\in(0,1)\) 却不满足不等式，解集少一段，矛盾。</p>
-                <p>故</p>
-                <div class="formula-block">$$a=G(0)+a=-2.\tag{1}$$</div>
-                <p>由 (1)，\(a=-2\)。条件化为</p>
+                <p><strong>（3）</strong> 由（2），\(G(t)=f(1+t)-a\)，\(G(0)=0\)，\(G\) 为奇函数。\(1&lt;x&lt;2\iff 0&lt;t&lt;1\)。记</p>
+                <div class="formula-block">$$H(t)=f(1+t)+2=G(t)+a+2.$$</div>
+                <p>条件即</p>
+                <div class="formula-block">$$H(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.$$</div>
+                <p>由 \(G(0)=0\)，得 \(H(0)=a+2\)。又 \(0\notin(0,1)\)。</p>
+                <p>若 \(H(0)&gt;0\)，则 \(t=0\) 满足 \(H(t)&gt;0\)，解集多一个点，矛盾。</p>
+                <p>若 \(H(0)&lt;0\)，由 \(H\) 在 \(t=0\) 处连续，\(t=0\) 右侧很近处仍有 \(H(t)&lt;0\)。这些 \(t\) 属于 \((0,1)\)，与 \(H(t)&gt;0\) 矛盾。</p>
+                <p>故 \(H(0)=0\)，即</p>
+                <div class="formula-block">$$a=-2.\tag{1}$$</div>
+                <p>由 (1)，\(a=-2\)，故 \(H(t)=G(t)\)。条件化为</p>
                 <div class="formula-block">$$G(t)&gt;0\quad\Longleftrightarrow\quad 0&lt;t&lt;1.\tag{2}$$</div>
                 <p>由奇性，只需 \(G(t)&gt;0\)（\(0&lt;t&lt;1\)）。把 \(a=-2\) 代入 \(G(t)=\ln\dfrac{1+t}{1-t}+at+bt^{3}\)，得</p>
                 <div class="formula-block">$$G(t)=\ln\frac{1+t}{1-t}-2t+bt^{3}.$$</div>
                 <p>求导得</p>
                 <div class="formula-block">$$G'(t)=\frac{2}{1-t^{2}}-2+3bt^{2}=t^{2}\left(\frac{2}{1-t^{2}}+3b\right).$$</div>
-                <p>当 \(t\in(0,1)\) 时，\(t^{2}&gt;0\)，故 \(G'(t)\) 与括号 \(\dfrac{2}{1-t^{2}}+3b\) 同号。又 \(0&lt;1-t^{2}&lt;1\)，所以 \(\dfrac{2}{1-t^{2}}&gt;2\)。当 \(t\to 0\) 时，\(\dfrac{2}{1-t^{2}}\to 2\)，因此该分式可以任意靠近 \(2\)。</p>
-                <p>于是括号恒为正，当且仅当 \(2+3b\geqslant 0\)，即 \(b\geqslant -\dfrac{2}{3}\)。此时 \(G'(t)&gt;0\)。特别地，\(b=-\dfrac{2}{3}\) 时 \(2+3b=0\)，而 \(\dfrac{2}{1-t^{2}}&gt;2\)，括号仍严格大于 \(0\)。因此 \(G\) 在 \([0,1)\) 上严格递增，\(G(t)&gt;G(0)=0\)，(2) 成立。</p>
+                <p>当 \(t\in(0,1)\) 时，\(t^{2}&gt;0\)，故 \(G'(t)\) 与括号 \(\dfrac{2}{1-t^{2}}+3b\) 同号。又 \(0&lt;1-t^{2}&lt;1\)，所以 \(\dfrac{2}{1-t^{2}}&gt;2\)。当 \(t\to 0\) 时，\(\dfrac{2}{1-t^{2}}\to 2\)，因此该分式可以任意靠近 \(2\)。括号大于 \(2+3b\)，也可以任意靠近 \(2+3b\)。</p>
+                <p>若 \(b&lt;-\dfrac{2}{3}\)，则 \(2+3b&lt;0\)。\(t\) 靠近 \(0\) 时括号为负，故 \(G'(t)&lt;0\)，从而存在 \(t\in(0,1)\) 使 \(G(t)&lt;G(0)=0\)，与 (2) 矛盾。</p>
+                <p>若 \(b\geqslant -\dfrac{2}{3}\)，则括号恒为正，\(G'(t)&gt;0\)。特别地，\(b=-\dfrac{2}{3}\) 时 \(2+3b=0\)，而 \(\dfrac{2}{1-t^{2}}&gt;2\)，括号仍严格大于 \(0\)。因此 \(G\) 在 \([0,1)\) 上严格递增，\(G(t)&gt;G(0)=0\)，(2) 成立。</p>
                 <p>故 \(b\geqslant -\dfrac{2}{3}\)。</p>
             </div>
         </section>
