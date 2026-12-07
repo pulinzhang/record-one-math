@@ -159,8 +159,8 @@
                 <span class="step-num">看</span>
                 <h2>先拖几分钟，再往下读证明</h2>
             </div>
-            <div class="ask">播放。绿线的最高点在哪里？把相位拖开，红色虚线会不会降下去？</div>
-            <p>横轴的 \(x\) 既是时刻，也是慢角。蓝线是慢波的电场 \(5\cos x\)，橙线是五次谐波先取反的 \(-\cos(5x+\varphi)\)，绿线是叠在一起的总电场。竖线是你正在看的那一个时刻。红点是总电场的最高点，红虚线是这个最高点的高度。</p>
+            <div class="ask">播放。绿线的最高点在哪里？把相位拖开，红虚线会不会落到红实线下面？</div>
+            <p>横轴的 \(x\) 既是时刻，也是慢角。蓝线是慢波的电场 \(5\cos x\)，橙线是五次谐波先取反的 \(-\cos(5x+\varphi)\)，绿线是叠在一起的总电场。竖线是你正在看的那一个时刻。红点是总电场的最高点，红虚线是这个最高点的高度，红实线不动。</p>
             <div class="interactive-panel">
                 <div class="interactive-title">\(\varphi&gt;0\) 时橙线向左移 \(\dfrac{\varphi}{5}\)，\(\varphi&lt;0\) 时向右移。时刻只改竖线停在哪里</div>
                 <div class="slider-control">
@@ -182,8 +182,8 @@
                 </div>
                 <div class="lab-grid">
                     <div class="canvas-wrap is-wave">
-                        <div id="waveBox" class="jxgbox" role="img" aria-label="三条曲线。蓝线是慢波电场 5cos x，橙线是五次谐波，绿线是总电场。竖线是当前时刻，红点是总电场的最高点，红虚线是最高处的高度。浅色竖带是 0 到 π/4。"></div>
-                        <p class="cap">浅色竖带是第（1）问的区间 \(\left[0,\dfrac{\pi}{4}\right]\)。拖动时刻，三条线上的点一起走。</p>
+                        <div id="waveBox" class="jxgbox" role="img" aria-label="三条曲线。蓝线是慢波电场 5cos x，橙线是五次谐波，绿线是总电场。竖线是当前时刻，红点是总电场的最高点，红虚线是最高处的高度，红实线不动。浅色竖带是 0 到 π/4。"></div>
+                        <p class="cap">浅色竖带是第（1）问的区间 \(\left[0,\dfrac{\pi}{4}\right]\)。看红虚线，别只看时刻 \(30^\circ\) 那一个点。拖相位，看虚线会不会落到红实线下面。</p>
                     </div>
                     <div class="canvas-wrap">
                         <div id="planeBox" class="jxgbox" role="img" aria-label="同一平面上的慢角和快角。蓝箭头长 5，橙箭头长 1 且已经取反。横轴上橙段接在蓝段后面，绿点是两个实部之和。"></div>
@@ -222,7 +222,8 @@
                 <p id="lookHint"></p>
                 <details class="hold-solution">
                     <summary>拖完再展开</summary>
-                    <p>相位从 \(0^\circ\) 拖开，红色虚线没有降下去。第（3）问证明：任何相位的最高处都至少是 \(3\sqrt{3}\)，而 \(\varphi=2k\pi\) 时最高处正好是 \(3\sqrt{3}\)。所以 \(b\) 的最小值是 \(3\sqrt{3}\)。</p>
+                    <p>红实线是 \(3\sqrt{3}\)。\(\varphi=0^\circ\) 时红虚线和它重合。相位拖开，虚线只会抬高。点「相位 \(180^\circ\)」，最高处升到 \(6\)：慢波取 \(5\)、快波取 \(1\)，两列在同一个时刻各自拉满。</p>
+                    <p>落不下去，是因为有一扇定长的窗。\(|x|\leqslant\dfrac{\pi}{6}\) 时，慢波整段不低于 \(5\cdot\dfrac{\sqrt{3}}{2}\)。快波把这段拉长 \(5\) 倍，窗里必有一次不低于 \(\dfrac{\sqrt{3}}{2}\)。快波的最大值是 \(1\)，这里用到的是 \(\dfrac{\sqrt{3}}{2}\)。这两下发生在同一个时刻，所以任何相位的最高处都至少是 \(3\sqrt{3}\)。\(\varphi=2k\pi\) 时最高处正好是它，\(b\) 的最小值就是这条实线。</p>
                 </details>
             </div>
         </section>
@@ -257,6 +258,7 @@
                 <p>在 \(\left(0,\dfrac{\pi}{4}\right)\) 上，\(2x\in\left(0,\dfrac{\pi}{2}\right)\)，\(\sin 2x&gt;0\)。所以 \(f'\) 的符号只看 \(\cos 3x\)。</p>
                 <p>\(3x=\dfrac{\pi}{2}\) 时 \(\cos 3x=0\)，即 \(x=\dfrac{\pi}{6}\)。把这个角代回去看：慢角 \(x\) 与快角 \(5x\) 加起来正好是 \(\pi\)。</p>
                 <div class="formula-block">$$x+5x=6x=\pi,\qquad x=\dfrac{\pi}{6}.$$</div>
+                <p>出题人先钉住这个角。振幅和倍数都写成 \(5\)，才有 \(f'(x)=5(\sin 5x-\sin x)\)。快角等于 \(\pi-x\) 时，\(\sin 5x=\sin x\)，导数是 \(0\)。</p>
                 <p>\(0&lt;x&lt;\dfrac{\pi}{6}\) 时，\(3x\in\left(0,\dfrac{\pi}{2}\right)\)，\(\cos 3x&gt;0\)，\(f'&gt;0\)，\(f\) 上升。</p>
                 <p>\(\dfrac{\pi}{6}&lt;x&lt;\dfrac{\pi}{4}\) 时，\(3x\in\left(\dfrac{\pi}{2},\dfrac{3\pi}{4}\right)\)，\(\cos 3x&lt;0\)，\(f'&lt;0\)，\(f\) 下降。</p>
                 <p>最高在 \(x=\dfrac{\pi}{6}\)，和图像上看到的位置一致。这时 \(\cos 5x=-\cos x\)，减号前面的两项同向：</p>
@@ -288,6 +290,7 @@
                 <p>暗号是 \(-\cos\alpha=\cos(\alpha+\pi)\)，再加窗口长度：负号吸进相位以后，「余弦太小」的开弧和窗口一样长，闭的塞不进开的。</p>
             </div>
             <div class="solution-step">
+                <p>先记住结论：窗口放在哪里，里面都有一次余弦不超过 \(\cos\theta\)。下面的反证只说明一件事：闭窗口塞不进那段「余弦太小」的开弧。</p>
                 <p>原题要在 \([a-\theta,a+\theta]\) 里找出一个 \(y\)，使 \(\cos y\leqslant\cos\theta\)。</p>
                 <p>用 \(-\cos y=\cos(y+\pi)\)。两边乘 \(-1\)，不等号反过来：</p>
                 <div class="formula-block">$$\cos(y+\pi)\geqslant-\cos\theta.$$</div>
@@ -398,6 +401,50 @@
                 </article>
             </div>
             <div class="motto">做综合题，先看出题人为什么把这三问放在一起。它们是在一步步教怎么做第（3）问。</div>
+        </section>
+
+        <section class="card" data-nav="从哪里设计">
+            <div class="section-header">
+                <span class="step-num">问</span>
+                <h2>找出题人从哪里开始设计</h2>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">还原构造顺序</div>
+                <p>出题人先钉一个角，再写成 \(5\cos x-\cos 5x\)。慢角和快角加起来等于 \(\pi\)。这个角就是这道题的井冈山。</p>
+                <p>在 \(x=\dfrac{\pi}{6}\) 上，\(\cos x\) 与 \(-\cos 5x\) 同号，绝对值都是 \(\dfrac{\sqrt{3}}{2}\)。倍数和振幅用同一个 \(5\)，导数在这里是 \(0\)。高度是</p>
+                <div class="formula-block">$$5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>换题时先问同一句：这次出题人从哪里开始设计的？这道题钉住的是这个角。</p>
+            </div>
+            <div class="case-grid move-index">
+                <div class="case-card">
+                    <h4><span class="step-num">1</span>先钉死这个角</h4>
+                    <p>要 \(x+5x=\pi\)，就得 \(x=\dfrac{\pi}{6}\)。慢角 \(30^\circ\)，快角 \(150^\circ\)。\(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\)，\(-\cos\dfrac{5\pi}{6}=\dfrac{\sqrt{3}}{2}\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">2</span>让导数在这里是 0</h4>
+                    <p>振幅也取 \(5\)，才有 \(f'(x)=5(\sin 5x-\sin x)\)。化成 \(10\cos 3x\sin 2x\) 以后，\(\cos 3x=0\) 正好落在 \(x=\dfrac{\pi}{6}\)。这一点在 \(\left[0,\dfrac{\pi}{4}\right]\) 内部，就是这段的最高。</p>
+                </div>
+                <div class="case-card">
+                    <h4><span class="step-num">3</span>相位会挪，加一扇窗</h4>
+                    <p>不能死守 \(30^\circ\)。窗口放在 \(0\) 两边，半宽 \(\dfrac{\pi}{6}\)。慢波整段不低于 \(5\cdot\dfrac{\sqrt{3}}{2}\)，快波在拉长 \(5\) 倍的窗里至少有一次不低于 \(\dfrac{\sqrt{3}}{2}\)。加起来还是 \(3\sqrt{3}\)。</p>
+                </div>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>为什么是五倍</h4>
+                    <p>\(\dfrac{\pi}{6}\) 落在第（1）问的区间里面。又 \(\dfrac{1}{6}&lt;\dfrac{1}{5}\)，所以 \(5\cdot\dfrac{\pi}{6}&lt;\pi\)，第（2）问的半宽还在 \((0,\pi)\) 里。最高的那个半宽用得上。</p>
+                </div>
+                <div class="case-card">
+                    <h4>第（2）问卡住什么</h4>
+                    <p>相位随便转，快波在窗里扫过的长度是窗口的 \(5\) 倍。第（2）问保证：窗放在哪里，里面都有一次余弦不低于 \(-\cos\theta\)。这里 \(\theta=\dfrac{5\pi}{6}\)，这个数就是 \(\dfrac{\sqrt{3}}{2}\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>为什么是 \(3\sqrt{3}\)</h4>
+                    <p>第（1）问已经算出这个数。任何相位的最高处都至少是它；\(\varphi=2k\pi\) 时最高处正好是它。比它小的 \(b\) 盖不住。\(6\) 是两列各自拉满，相位一对上就做不到。</p>
+                </div>
+            </div>
+            <p>出题人从 \(x=\dfrac{\pi}{6}\) 走出来：先让两个余弦绝对值相等，再让两个 \(5\) 把导数钉在这里，最后用一扇窗保住这个下限。解题顺着三问走回去。</p>
+            <div class="motto">换了函数，还是先问出题人从哪里开始设计。这道题先问：两个角加起来被钉在哪里。</div>
         </section>
 
         <section class="card paper-card">
@@ -624,6 +671,10 @@
                 maxA = waveBoard.create("point", [0, 5.2], { visible: false, fixed: true, withLabel: false });
                 maxB = waveBoard.create("point", [Math.PI * 2, 5.2], { visible: false, fixed: true, withLabel: false });
                 waveBoard.create("segment", [maxA, maxB], { strokeColor: "#b42318", strokeWidth: 1.6, dash: 2, highlight: false });
+                var floorY = 3 * Math.sqrt(3);
+                var floorA = waveBoard.create("point", [0, floorY], { visible: false, fixed: true, withLabel: false });
+                var floorB = waveBoard.create("point", [Math.PI * 2, floorY], { visible: false, fixed: true, withLabel: false });
+                waveBoard.create("segment", [floorA, floorB], { strokeColor: "#b42318", strokeWidth: 2.4, highlight: false });
                 pSlow = dot(waveBoard, "#1d4ed8", 1.6);
                 pFast = dot(waveBoard, "#c2410c", 1.6);
                 pSum = dot(waveBoard, "#166534", 2);
@@ -840,11 +891,11 @@
                 var diff = view.max - baseline;
                 var cmp;
                 if (Math.abs(diff) < 5e-4) {
-                    cmp = "当前相位 " + fmtDeg(phiDeg) + "°。所有时刻里的最高处约 " + fmt(view.max) + "。先记住它，再把相位拖开。";
+                    cmp = "红虚线落在红实线上，约 " + fmt(view.max) + "。把相位拖开，看虚线会不会落到实线下面。";
                 } else if (diff > 0) {
-                    cmp = "φ = 0° 的最高处约 " + fmt(baseline) + "。当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，比 0° 高了 " + fmt(diff) + "。";
+                    cmp = "红实线不动。当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，虚线抬高了 " + fmt(diff) + "。";
                 } else {
-                    cmp = "φ = 0° 的最高处约 " + fmt(baseline) + "。当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，比 0° 低了 " + fmt(-diff) + "。";
+                    cmp = "当前相位 " + fmtDeg(phiDeg) + "° 的最高处约 " + fmt(view.max) + "，读数比红实线低了 " + fmt(-diff) + "。先看刻度是不是没有对上红点。";
                 }
                 maxRead.textContent = cmp;
                 updateBoards(phiChanged);
@@ -929,7 +980,7 @@
             var lookHint = document.getElementById("lookHint");
             if (lookBtn && lookHint) {
                 lookBtn.addEventListener("click", function () {
-                    lookHint.textContent = "第一空：慢角多 1°，快角多 5°，转满一圈就是 5 圈。第二空按恢复初始，读红线在 0° 的高度。第三空再拖相位，看红线升不升。";
+                    lookHint.textContent = "第一空：慢角多 1°，快角多 5°，转满一圈就是 5 圈。第二空按恢复初始，读红实线的高度。第三空再拖相位，看红虚线会不会落到实线下面。点相位 180°，再读一次最高处。";
                 });
             }
 
