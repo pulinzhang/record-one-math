@@ -413,41 +413,26 @@
             </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">还原构造顺序</div>
-                <p>出题人先钉一个角，再写成 \(5\cos x-\cos 5x\)。慢角和快角加起来等于 \(\pi\)。这个角就是这道题的井冈山。</p>
-                <p>在 \(x=\dfrac{\pi}{6}\) 上，\(\cos x\) 与 \(-\cos 5x\) 同号，绝对值都是 \(\dfrac{\sqrt{3}}{2}\)。倍数和振幅用同一个 \(5\)，导数在这里是 \(0\)。高度是</p>
-                <div class="formula-block">$$5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
-                <p>换题时先问同一句：这次出题人从哪里开始设计的？这道题钉住的是这个角。</p>
+                <p>出题人先不定 \(5\)，先定互补：\(kx=\pi-x\)。于是 \(-\cos kx=\cos x\)，两项并成 \((k+1)\cos x\)。这一点是</p>
+                <div class="formula-block">$$x=\dfrac{\pi}{k+1},\qquad (k+1)\cos\dfrac{\pi}{k+1}.$$</div>
+                <p>振幅也写成 \(k\)，才有导数 \(k(\sin kx-\sin x)\)。互补时两个正弦相等，导数是 \(0\)。这道题的井冈山就是这个结构，不是先写下 \(5\cos x-\cos 5x\)。</p>
             </div>
             <div class="case-grid move-index">
                 <div class="case-card">
-                    <h4><span class="step-num">1</span>先钉死这个角</h4>
-                    <p>要 \(x+5x=\pi\)，就得 \(x=\dfrac{\pi}{6}\)。慢角 \(30^\circ\)，快角 \(150^\circ\)。\(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\)，\(-\cos\dfrac{5\pi}{6}=\dfrac{\sqrt{3}}{2}\)。</p>
+                    <h4><span class="step-num">1</span>先定互补</h4>
+                    <p>\(k\cos x-\cos kx\) 在 \(x=\dfrac{\pi}{k+1}\) 处合成 \((k+1)\cos\dfrac{\pi}{k+1}\)。慢角与快角加起来是 \(\pi\)。</p>
                 </div>
                 <div class="case-card">
-                    <h4><span class="step-num">2</span>让导数在这里是 0</h4>
-                    <p>振幅也取 \(5\)，才有 \(f'(x)=5(\sin 5x-\sin x)\)。化成 \(10\cos 3x\sin 2x\) 以后，\(\cos 3x=0\) 正好落在 \(x=\dfrac{\pi}{6}\)。这一点在 \(\left[0,\dfrac{\pi}{4}\right]\) 内部，就是这段的最高。</p>
+                    <h4><span class="step-num">2</span>再选 \(k=5\)</h4>
+                    <p>\(x=\dfrac{\pi}{6}=30^\circ\)，高度 \(6\cdot\dfrac{\sqrt{3}}{2}=3\sqrt{3}\)。这个角在 \(\left[0,\dfrac{\pi}{4}\right]\) 内部。\(k=3\) 得到 \(2\sqrt{2}\)，落在 \(45^\circ\)；\(k=2\) 得到 \(\dfrac{3}{2}\)，落在 \(60^\circ\)。</p>
                 </div>
                 <div class="case-card">
-                    <h4><span class="step-num">3</span>相位会挪，加一扇窗</h4>
-                    <p>不能死守 \(30^\circ\)。窗口放在 \(0\) 两边，半宽 \(\dfrac{\pi}{6}\)。慢波整段不低于 \(5\cdot\dfrac{\sqrt{3}}{2}\)，快波在拉长 \(5\) 倍的窗里至少有一次不低于 \(\dfrac{\sqrt{3}}{2}\)。加起来还是 \(3\sqrt{3}\)。</p>
+                    <h4><span class="step-num">3</span>最后加 \(\varphi\)</h4>
+                    <p>只留 \(\varphi=0\)，求导就结束。加上 \(\varphi\)，问的是一族函数的最小上界。\(\varphi=2m\pi\) 退回互补结构，最高处正好是 \(3\sqrt{3}\)。别的相位压不到它下面，靠第（2）问那一扇窗。</p>
                 </div>
             </div>
-            <div class="case-grid">
-                <div class="case-card">
-                    <h4>为什么是五倍</h4>
-                    <p>\(\dfrac{\pi}{6}\) 落在第（1）问的区间里面。又 \(\dfrac{1}{6}&lt;\dfrac{1}{5}\)，所以 \(5\cdot\dfrac{\pi}{6}&lt;\pi\)，第（2）问的半宽还在 \((0,\pi)\) 里。最高的那个半宽用得上。</p>
-                </div>
-                <div class="case-card">
-                    <h4>第（2）问卡住什么</h4>
-                    <p>相位随便转，快波在窗里扫过的长度是窗口的 \(5\) 倍。第（2）问保证窗里有一次 \(\cos y\leqslant\cos\theta\)。减号吸进相位以后，这就是余弦不低于 \(-\cos\theta\)。这里 \(\theta=\dfrac{5\pi}{6}\)，这个数就是 \(\dfrac{\sqrt{3}}{2}\)。</p>
-                </div>
-                <div class="case-card">
-                    <h4>为什么是 \(3\sqrt{3}\)</h4>
-                    <p>第（1）问已经算出这个数。任何相位的最高处都至少是它；\(\varphi=2k\pi\) 时最高处正好是它。比它小的 \(b\) 盖不住。\(6\) 是两列各自拉满，相位一对上就做不到。</p>
-                </div>
-            </div>
-            <p>出题人从 \(x=\dfrac{\pi}{6}\) 走出来：先让两个余弦绝对值相等，再让两个 \(5\) 把导数钉在这里，最后用一扇窗保住这个下限。解题顺着三问走回去。</p>
-            <div class="motto">换了函数，还是先问出题人从哪里开始设计。这道题先问：两个角加起来被钉在哪里。</div>
+            <p>见到 \(k\cos x-\cos(kx+\varphi)\)，先试 \(kx+\varphi=\pi-x\)，即 \(x=\dfrac{\pi-\varphi}{k+1}\)。这一点上两项同向，导数是 \(0\)。\(\varphi=0\) 时就是 \(x=\dfrac{\pi}{k+1}\)。这道题里，它给出最小上界。</p>
+            <div class="motto">换了函数，还是先问出题人从哪里开始设计。这道题先问：\(kx\) 和 \(x\) 是不是被钉成互补。</div>
         </section>
 
         <section class="card paper-card">
