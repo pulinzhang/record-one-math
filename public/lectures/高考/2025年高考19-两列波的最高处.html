@@ -138,8 +138,8 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)</td>
-                                <td data-label="白话">负号吸进相位：窗口放在哪里，里面都有一次余弦足够大</td>
-                                <td data-label="执行">令 \(t=y+\pi\)，改证 \(\cos t\geqslant-\cos\theta\)。闭窗口塞不进「余弦太小」的开弧</td>
+                                <td data-label="白话">窗口放在哪里，里面都有一次余弦不超过 \(\cos\theta\)</td>
+                                <td data-label="执行">取 \(k=-\left\lfloor\dfrac{a}{2\pi}\right\rfloor\)，中心归到 \([0,2\pi)\)。更高的开弧里任意两点相差不到 \(2\theta\)</td>
                             </tr>
                             <tr>
                                 <td data-label="原题说">存在 \(\varphi\)，使对所有 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant b\)</td>
@@ -274,7 +274,7 @@
         <section class="card" data-q="第（2）问">
             <div class="section-header">
                 <span class="step-num">2</span>
-                <h2>定长窗口里，余弦必有一次足够大</h2>
+                <h2>定长窗口里，余弦必有一次不高于 \(\cos\theta\)</h2>
             </div>
             <div class="ask">给定 \(\theta\in(0,\pi)\) 和 \(a\in\mathbb{R}\)，证明：存在 \(y\in[a-\theta,a+\theta]\)，使得 \(\cos y\leqslant\cos\theta\)。</div>
             <div class="mindset-box">
@@ -287,23 +287,25 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是 \(-\cos\alpha=\cos(\alpha+\pi)\)，再加窗口长度：负号吸进相位以后，「余弦太小」的开弧和窗口一样长，闭的塞不进开的。</p>
+                <p>暗号是周期 \(2\pi\) 和窗口长度 \(2\theta\)：中心先归到 \([0,2\pi)\)，比 \(\cos\theta\) 更高的开弧装不下两端相差 \(2\theta\) 的闭区间。</p>
             </div>
             <div class="solution-step">
-                <p>先记住结论：窗口放在哪里，里面都有一次余弦不超过 \(\cos\theta\)。下面的反证只说明一件事：闭窗口塞不进那段「余弦太小」的开弧。</p>
-                <p>原题要在 \([a-\theta,a+\theta]\) 里找出一个 \(y\)，使 \(\cos y\leqslant\cos\theta\)。</p>
-                <p>用 \(-\cos y=\cos(y+\pi)\)。两边乘 \(-1\)，不等号反过来：</p>
-                <div class="formula-block">$$\cos(y+\pi)\geqslant-\cos\theta.$$</div>
-                <p>令 \(t=y+\pi\)。\(y\) 在原窗口里，\(t\) 就在 \([a+\pi-\theta,a+\pi+\theta]\) 里。下面改证：这个新窗口里有一个 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。</p>
-                <p>余弦每 \(2\pi\) 重复一次。\(\theta\) 在 \(0\) 和 \(\pi\) 之间，窗口长度 \(2\theta\) 比 \(0\) 长，又不到一整圈。</p>
-                <p>用反证。假设新窗口里每一个 \(t\) 都有 \(\cos t&lt;-\cos\theta\)。</p>
-                <p>把 \(t\) 写成 \(t=(2k+1)\pi+\alpha\)，\(\alpha\in(-\pi,\pi]\)。\(\alpha\) 是 \(t\) 比这个奇数倍 \(\pi\) 多出来的角。奇数倍 \(\pi\) 再加 \(\alpha\)，余弦等于 \(-\cos\alpha\)。\(\alpha\) 换成正的，余弦不变，所以 \(\cos t=-\cos|\alpha|\)。</p>
-                <p>\(\cos t&lt;-\cos\theta\) 就是 \(\cos|\alpha|&gt;\cos\theta\)。余弦在 \([0,\pi]\) 上，角越大余弦越小，所以 \(|\alpha|&lt;\theta\)。</p>
-                <p>因此 \(t\) 只能落在奇数倍 \(\pi\) 左右的开区间里，两端不算，每一段长度是 \(2\theta\)：</p>
-                <div class="formula-block">$$t\in\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big).$$</div>
-                <p>相邻两段接不上，中间有空隙：\((2k+1)\pi+\theta&lt;(2k+3)\pi-\theta\)，因为 \(2\theta&lt;2\pi\)。</p>
-                <p>窗口连在一起，跨不过空隙，就只能整段掉进其中一段。可是窗口两端相差 \(2\theta\)，开区间里任意两点相差不到 \(2\theta\)，两端进不去。矛盾。</p>
-                <p>所以新窗口里必有一个 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。代回 \(y=t-\pi\)，就是原题。</p>
+                <p>余弦每 \(2\pi\) 转一圈。比 \(\cos\theta\) 更高的地方，是绕着 \(2m\pi\) 的一段开弧，里面任意两点相距不到 \(2\theta\)。窗口两端正好相距 \(2\theta\)，整段塞不进去，就一定有 \(\cos y\leqslant\cos\theta\)。</p>
+                <h3>先把中心归到 \([0,2\pi)\)</h3>
+                <p>\(\cos\) 以 \(2\pi\) 为周期。取整数 \(k=-\left\lfloor\dfrac{a}{2\pi}\right\rfloor\)，令 \(a_0=a+2k\pi\)，则 \(a_0\in[0,2\pi)\)。</p>
+                <p>若 \([a_0-\theta,a_0+\theta]\) 里有 \(y_0\) 使 \(\cos y_0\leqslant\cos\theta\)，令 \(y=y_0-2k\pi\)，就有 \(y\in[a-\theta,a+\theta]\)，且 \(\cos y=\cos y_0\)。所以只证中心落在 \([0,2\pi)\) 里的窗口。</p>
+                <h3>一个周期里，哪里比 \(\cos\theta\) 更高</h3>
+                <p>\(\cos\) 连续。在 \([0,\pi]\) 上严格递减，从 \(1\) 降到 \(-1\)；在 \([\pi,2\pi]\) 上严格递增，从 \(-1\) 升回 \(1\)。又 \(\cos(2\pi-\theta)=\cos\theta\)。</p>
+                <p>所以在 \([0,2\pi]\) 上，\(t\in[0,\theta)\) 时高于 \(\cos\theta\)，\(t=\theta\) 时相等，再往下就更低。升回来时，\(t=2\pi-\theta\) 重新相等，\(t\in(2\pi-\theta,2\pi]\) 时又高于 \(\cos\theta\)。</p>
+                <div class="formula-block">$$\cos t&gt;\cos\theta\iff t\in[0,\theta)\cup(2\pi-\theta,2\pi],\qquad t\in[0,2\pi].$$</div>
+                <p>对任意实数 \(t\)，取整数 \(m\)，使 \(s=t-2m\pi\in[0,2\pi)\)。于是 \(\cos t=\cos s\)。\(s\) 落在 \([0,\theta)\) 或 \((2\pi-\theta,2\pi)\) 时，\(t\) 就落在某一段 \((2m\pi-\theta,2m\pi+\theta)\) 里。反过来，落在这种开弧里的点，减去 \(2m\pi\) 后落在 \((-\theta,\theta)\)，余弦仍大于 \(\cos\theta\)。因此</p>
+                <div class="formula-block">$$\cos t&gt;\cos\theta\iff t\in\bigcup_{m\in\mathbb{Z}}(2m\pi-\theta,2m\pi+\theta).$$</div>
+                <p>\(0\) 的余弦是 \(1\)，比 \(\cos\theta\) 高，它在 \(m=0\) 的那段里。一个周期里看到的 \([0,\theta)\) 和 \((2\pi-\theta,2\pi)\)，是相邻两段开弧伸进来的两截。</p>
+                <h3>窗口两端相差 \(2\theta\)</h3>
+                <p>\(\theta\in(0,\pi)\)，所以 \(2\theta&lt;2\pi\)。相邻两段开弧接不上，中间隔着长度 \(2\pi-2\theta\) 的一段，那里 \(\cos t\leqslant\cos\theta\)。</p>
+                <p>记 \(I_0=[a_0-\theta,a_0+\theta]\)。它连在一起，两端相差 \(2\theta\)。中心在 \([0,2\pi)\) 里时，窗口仍可能伸出这个周期，所以和整段开弧比，不和半截比。</p>
+                <p>若 \(I_0\) 里每一个点都高于 \(\cos\theta\)，它跨不过中间那段，只能整段落进某一段 \((2m\pi-\theta,2m\pi+\theta)\)。这段开弧里任意两点相差不到 \(2\theta\)，两端相差 \(2\theta\) 的闭区间放不进去。</p>
+                <p>所以必有 \(y_0\in I_0\) 使 \(\cos y_0\leqslant\cos\theta\)。代回 \(y=y_0-2k\pi\)，就是原题。</p>
             </div>
         </section>
 
@@ -338,8 +340,9 @@
                 <div class="formula-block">$$\cos x\geqslant\cos a,\qquad 5\cos x\geqslant 5\cos a.$$</div>
                 <p>这是慢波在整段里的下界。\(5a&lt;\pi\) 留给下一步：快波把这段拉长 \(5\) 倍以后，还要用第（2）问。</p>
                 <h3>这里用第（2）问的结论</h3>
-                <p>令 \(t=5x+\varphi+\pi\)。\(x\) 从 \(-a\) 走到 \(a\) 时，\(t\) 从 \(\varphi+\pi-5a\) 走到 \(\varphi+\pi+5a\)。窗口中心是 \(\varphi+\pi\)，半宽是 \(\theta=5a\)，而 \(\theta\) 在 \(0\) 和 \(\pi\) 之间。</p>
-                <p>第（2）问说：这样的窗口里，一定有一个点，余弦不低于 \(-\cos\theta\)。所以存在一个 \(t\)，使 \(\cos t\geqslant-\cos 5a\)。它对应的时刻 \(x=\dfrac{t-\varphi-\pi}{5}\) 仍在 \(-a\) 和 \(a\) 之间，慢波仍不小于 \(5\cos a\)。</p>
+                <p>令 \(t=5x+\varphi+\pi\)，再令 \(y=t-\pi\)。\(x\) 从 \(-a\) 走到 \(a\) 时，\(y\) 从 \(\varphi-5a\) 走到 \(\varphi+5a\)。由 \(-\cos y=\cos(y+\pi)\)，</p>
+                <div class="formula-block">$$\cos t\geqslant-\cos 5a\iff\cos y\leqslant\cos 5a.$$</div>
+                <p>半宽 \(5a\) 在 \(0\) 和 \(\pi\) 之间。第（2）问用在中心 \(\varphi\)、半宽 \(5a\) 的窗口上，存在这样的 \(y\)。对应的 \(t=y+\pi\) 使 \(x=\dfrac{t-\varphi-\pi}{5}\) 仍在 \(-a\) 和 \(a\) 之间，慢波仍不小于 \(5\cos a\)，并且 \(\cos t\geqslant-\cos 5a\)。</p>
                 <p>两项的下界相加，右边不再含 \(\varphi\)：</p>
                 <div class="formula-block">$$5\cos x+\cos t\geqslant 5\cos a-\cos 5a.$$</div>
                 <p>记 \(F(a)=5\cos a-\cos 5a\)。把半宽 \(a\) 代进第（1）问的函数，就是它。不管相位是多少，总有一个时刻，合成值至少是 \(F(a)\)。</p>
@@ -436,7 +439,7 @@
                 </div>
                 <div class="case-card">
                     <h4>第（2）问卡住什么</h4>
-                    <p>相位随便转，快波在窗里扫过的长度是窗口的 \(5\) 倍。第（2）问保证：窗放在哪里，里面都有一次余弦不低于 \(-\cos\theta\)。这里 \(\theta=\dfrac{5\pi}{6}\)，这个数就是 \(\dfrac{\sqrt{3}}{2}\)。</p>
+                    <p>相位随便转，快波在窗里扫过的长度是窗口的 \(5\) 倍。第（2）问保证窗里有一次 \(\cos y\leqslant\cos\theta\)。减号吸进相位以后，这就是余弦不低于 \(-\cos\theta\)。这里 \(\theta=\dfrac{5\pi}{6}\)，这个数就是 \(\dfrac{\sqrt{3}}{2}\)。</p>
                 </div>
                 <div class="case-card">
                     <h4>为什么是 \(3\sqrt{3}\)</h4>
@@ -461,21 +464,25 @@
                 <div class="formula-block">$$f(0)=4,\qquad f\left(\dfrac{\pi}{4}\right)=\dfrac{5\sqrt{2}}{2}-\left(-\dfrac{\sqrt{2}}{2}\right)=3\sqrt{2}.$$</div>
                 <p>所以最大值为 \(3\sqrt{3}\)。</p>
 
-                <p><strong>（2）</strong> 设 \(\theta\in(0,\pi)\)，\(a\in\mathbb{R}\)。由 \(-\cos y=\cos(y+\pi)\)，</p>
-                <div class="formula-block">$$\cos y\leqslant\cos\theta\iff\cos(y+\pi)\geqslant-\cos\theta.$$</div>
-                <p>令 \(t=y+\pi\)，则 \(y\in[a-\theta,a+\theta]\) 等价于 \(t\in[a+\pi-\theta,a+\pi+\theta]\)。故原命题等价于：存在这样的 \(t\)，使 \(\cos t\geqslant-\cos\theta\)。</p>
-                <p>该窗口长度为 \(2\theta\in(0,2\pi)\)。写 \(t=(2k+1)\pi+\alpha\)，其中 \(k\in\mathbb{Z}\)，\(\alpha\in(-\pi,\pi]\)。则 \(\cos t=-\cos\alpha\)。余弦在 \([0,\pi]\) 上严格递减，且 \(\cos(-\alpha)=\cos\alpha\)，故</p>
-                <div class="formula-block">$$\cos t&lt;-\cos\theta\iff\cos\alpha&gt;\cos\theta\iff|\alpha|&lt;\theta,$$</div>
-                <div class="formula-block">$$\cos t&lt;-\cos\theta\iff t\in\bigcup_{k\in\mathbb{Z}}\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big).$$</div>
-                <p>由于 \(2\theta&lt;2\pi\)，这些开区间两两不相交。</p>
-                <p>若窗口中每个点都满足 \(\cos t&lt;-\cos\theta\)，则窗口含于上述开区间的并。窗口连通，又不能跨过空隙（空隙里 \(\cos t\geqslant-\cos\theta\)），故它含于某一个 \(\big((2k+1)\pi-\theta,(2k+1)\pi+\theta\big)\)。</p>
-                <p>可是窗口两端之差为 \(2\theta\)，而该开区间中任意两点之差小于 \(2\theta\)。矛盾。</p>
-                <p>因此存在 \(t\in[a+\pi-\theta,a+\pi+\theta]\)，使 \(\cos t\geqslant-\cos\theta\)。代回 \(y=t-\pi\)，即存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)。</p>
+                <p><strong>（2）</strong> 设 \(\theta\in(0,\pi)\)，\(a\in\mathbb{R}\)。\(\cos\) 以 \(2\pi\) 为周期。取整数 \(k=-\left\lfloor\dfrac{a}{2\pi}\right\rfloor\)，令 \(a_0=a+2k\pi\)，则 \(a_0\in[0,2\pi)\)。</p>
+                <p>若存在 \(y_0\in[a_0-\theta,a_0+\theta]\) 使 \(\cos y_0\leqslant\cos\theta\)，令 \(y=y_0-2k\pi\)，则 \(y\in[a-\theta,a+\theta]\)，且 \(\cos y=\cos y_0\leqslant\cos\theta\)。因此只需证明：对任意 \(a_0\in[0,2\pi)\)，存在 \(y_0\in[a_0-\theta,a_0+\theta]\)，使 \(\cos y_0\leqslant\cos\theta\)。</p>
+                <p>\(\cos\) 在 \([0,\pi]\) 上连续且严格递减，在 \([\pi,2\pi]\) 上连续且严格递增，且 \(\cos(2\pi-\theta)=\cos\theta\)。故当 \(t\in[0,2\pi]\) 时，</p>
+                <div class="formula-block">$$\cos t&gt;\cos\theta\iff t\in[0,\theta)\cup(2\pi-\theta,2\pi].$$</div>
+                <p>对任意 \(t\in\mathbb{R}\)，取整数 \(m\)，使 \(s=t-2m\pi\in[0,2\pi)\)，则 \(\cos t=\cos s\)。于是 \(\cos t&gt;\cos\theta\) 等价于 \(s\in[0,\theta)\cup(2\pi-\theta,2\pi)\)。</p>
+                <p>若 \(s\in[0,\theta)\)，则 \(t\in[2m\pi,2m\pi+\theta)\subset(2m\pi-\theta,2m\pi+\theta)\)。若 \(s\in(2\pi-\theta,2\pi)\)，则 \(t\in(2(m+1)\pi-\theta,2(m+1)\pi)\subset(2(m+1)\pi-\theta,2(m+1)\pi+\theta)\)。</p>
+                <p>反过来，若 \(t\in(2m\pi-\theta,2m\pi+\theta)\)，则 \(t-2m\pi\in(-\theta,\theta)\)。当 \(t-2m\pi\in[0,\theta)\) 时，已得 \(\cos t&gt;\cos\theta\)。当 \(t-2m\pi\in(-\theta,0)\) 时，\(t-2m\pi+2\pi\in(2\pi-\theta,2\pi)\)，故 \(\cos t=\cos(t-2m\pi+2\pi)&gt;\cos\theta\)。因此</p>
+                <div class="formula-block">$$\cos t&gt;\cos\theta\iff t\in\bigcup_{m\in\mathbb{Z}}(2m\pi-\theta,2m\pi+\theta).$$</div>
+                <p>由于 \(2\theta&lt;2\pi\)，这些开区间两两不相交，相邻两段之间的闭段长度为 \(2\pi-2\theta\)，其上 \(\cos t\leqslant\cos\theta\)。</p>
+                <p>记 \(I_0=[a_0-\theta,a_0+\theta]\)，其两端之差为 \(2\theta\)。\(I_0\) 可以超出 \([0,2\pi)\)。若 \(I_0\) 中每个点都满足 \(\cos t&gt;\cos\theta\)，则 \(I_0\) 含于上述开区间的并。\(I_0\) 连通，又不能跨过 \(\cos t\leqslant\cos\theta\) 的闭段，故它含于某一个 \((2m\pi-\theta,2m\pi+\theta)\)。</p>
+                <p>该开区间中任意两点之差小于 \(2\theta\)，而 \(I_0\) 的两端之差为 \(2\theta\)。矛盾。</p>
+                <p>因此存在 \(y_0\in I_0\)，使 \(\cos y_0\leqslant\cos\theta\)。代回 \(y=y_0-2k\pi\)，即存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)。</p>
 
                 <p><strong>（3）</strong> 先证 \(b\geqslant 3\sqrt{3}\)。设 \(\varphi\in\mathbb{R}\)。由 \(-\cos(5x+\varphi)=\cos(5x+\varphi+\pi)\)，</p>
                 <div class="formula-block">$$5\cos x-\cos(5x+\varphi)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
                 <p>当 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\) 时，\(\cos x\geqslant\dfrac{\sqrt{3}}{2}\)，且 \(t=5x+\varphi+\pi\) 走遍 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。该区间中心为 \(\varphi+\pi\)，半宽 \(\theta=\dfrac{5\pi}{6}\in(0,\pi)\)。</p>
-                <p>由（2）的等价形式，存在 \(t\) 属于这个闭区间，使 \(\cos t\geqslant-\cos\dfrac{5\pi}{6}=\dfrac{\sqrt{3}}{2}\)。令 \(x=\dfrac{t-\varphi-\pi}{5}\)，则 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)，且</p>
+                <p>令 \(y=t-\pi\)。则 \(t\) 属于这个闭区间等价于 \(y\in\left[\varphi-\dfrac{5\pi}{6},\varphi+\dfrac{5\pi}{6}\right]\)，且由 \(-\cos y=\cos(y+\pi)\)，</p>
+                <div class="formula-block">$$\cos t\geqslant-\cos\dfrac{5\pi}{6}\iff\cos y\leqslant\cos\dfrac{5\pi}{6}.$$</div>
+                <p>半宽 \(\dfrac{5\pi}{6}\in(0,\pi)\)。由（2），存在这样的 \(y\)，故存在这样的 \(t\)，使 \(\cos t\geqslant\dfrac{\sqrt{3}}{2}\)。令 \(x=\dfrac{t-\varphi-\pi}{5}\)，则 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)，且</p>
                 <div class="formula-block">$$5\cos x+\cos t\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
                 <p>所以对任意 \(\varphi\)，表达式在某处不小于 \(3\sqrt{3}\)。从而 \(b\geqslant 3\sqrt{3}\)。</p>
                 <p>再证 \(b=3\sqrt{3}\) 可以取到。令 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)，则 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是（1）中的 \(f(x)\)。</p>
