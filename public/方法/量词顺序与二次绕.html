@@ -305,6 +305,57 @@
                 <h2>二次绕：证下界时，存在变任意</h2>
             </div>
             <p>第一绕只写出了 \(b_{\min}=\min_{\varphi}\max_{x} f_{\varphi}(x)\)，还没说明它等于哪个数。要说明它等于 \(B\)，用两头夹住。上界仍写「存在一个 \(\varphi\)」。下界要写成「对任意 \(\varphi\)」。这一翻叫二次绕，用的是第 4 节的否定。</p>
+            <div class="mindset-box">
+                <div class="mindset-title">生活里</div>
+                <p>把相位 \(\varphi\) 想成一条春游路线。地点 \(x\) 是路上某一点，函数值就是那一点的海拔。</p>
+                <p>题目问：选一条路，要求<strong>全程海拔都不超过 \(b\)</strong>。这个 \(b\) 最小能是多少？</p>
+                <p><strong>上界：找一条路，交差。</strong><br>
+                找一条具体的路，它的最高点不超过 \(B\)。这条路合格，所以 \(b\) 最小不超过 \(B\)。</p>
+                <p><strong>下界：每条路都低不下去。</strong><br>
+                要证没有比 \(B\) 更矮的标准可行。这时不找路，而是证明：<strong>每一条路，都至少有一个地点，海拔 \(\geqslant B\)</strong>。<br>
+                一条路只要有一处顶到 \(B\)，它就没法全程低于 \(B\)，当不了更矮的标准。所以 \(b\) 最小不能低于 \(B\)。</p>
+                <p><strong>两头一夹。</strong><br>
+                【存在】一条路，最高点 \(\leqslant B\)；<br>
+                【任意】一条路，最高点都 \(\geqslant B\)。<br>
+                两头夹住，\(b\) 的最小值只能是 \(B\)。</p>
+                <p><strong>二次绕在哪。</strong><br>
+                上界拿一条路交差，下界检查每一条路。<br>
+                把「存在一条好路」翻成「每条路都低不下去」，这一翻，就是二次绕。</p>
+            </div>
+            <div class="canvas-wrap">
+                <svg viewBox="0 0 720 420" role="img" aria-label="示意图。蓝灰虚线是海拔 B。绿路是存在的一条，最高点不超过 B。橙路是任意的一条：右边最高点等于 B，中间最高点大于 B。">
+                    <rect width="720" height="420" fill="#f7fafc"/>
+                    <circle cx="78" cy="54" r="22" fill="#f6c445"/>
+                    <g stroke="#f6c445" stroke-width="3" stroke-linecap="round">
+                        <line x1="78" y1="22" x2="78" y2="12"/>
+                        <line x1="78" y1="86" x2="78" y2="96"/>
+                        <line x1="46" y1="54" x2="36" y2="54"/>
+                        <line x1="110" y1="54" x2="120" y2="54"/>
+                        <line x1="55" y1="31" x2="48" y2="24"/>
+                        <line x1="101" y1="77" x2="108" y2="84"/>
+                        <line x1="101" y1="31" x2="108" y2="24"/>
+                        <line x1="55" y1="77" x2="48" y2="84"/>
+                    </g>
+                    <ellipse cx="168" cy="58" rx="28" ry="16" fill="#fff"/>
+                    <ellipse cx="190" cy="64" rx="22" ry="14" fill="#fff"/>
+                    <ellipse cx="148" cy="66" rx="18" ry="12" fill="#fff"/>
+                    <path d="M210 332 C 280 332, 300 78, 360 78 C 420 78, 430 332, 510 332 Z" fill="#fde7c7" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M430 332 C 490 332, 510 168, 575 168 C 640 168, 650 332, 700 332 Z" fill="#ffe8cc" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M28 332 C 80 332, 100 168, 155 168 C 210 168, 220 332, 286 332 Z" fill="#d9f3e4" stroke="#166534" stroke-width="4" stroke-linejoin="round"/>
+                    <line x1="24" y1="168" x2="696" y2="168" stroke="#475569" stroke-width="3" stroke-dasharray="8 7"/>
+                    <text x="688" y="156" text-anchor="end" fill="#475569" font-size="28" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">B</text>
+                    <circle cx="155" cy="168" r="7" fill="#166534"/>
+                    <circle cx="360" cy="78" r="7" fill="#c2410c"/>
+                    <circle cx="575" cy="168" r="7" fill="#c2410c"/>
+                    <rect x="24" y="332" width="672" height="8" fill="#86efac"/>
+                    <text x="155" y="210" text-anchor="middle" fill="#166534" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 ≤ B</text>
+                    <text x="360" y="64" text-anchor="middle" fill="#c2410c" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 &gt; B</text>
+                    <text x="575" y="148" text-anchor="middle" fill="#c2410c" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 = B</text>
+                    <text x="155" y="378" text-anchor="middle" fill="#166534" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">存在：这一条交差</text>
+                    <text x="500" y="378" text-anchor="middle" fill="#c2410c" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">任意：每条都低不下去</text>
+                </svg>
+                <p class="cap">绿路是存在的一条，拿出来交差。橙路是任意的一条：最高点有等于 \(B\) 的，也有大于 \(B\) 的，合起来就是不低于 \(B\)。</p>
+            </div>
             <div class="case-grid">
                 <div class="case-card">
                     <h4>上界：仍是「存在」</h4>
