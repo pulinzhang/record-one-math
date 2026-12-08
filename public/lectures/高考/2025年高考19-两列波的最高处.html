@@ -105,6 +105,7 @@
                 <p>暗号是 \(\cos 5x\) 和「存在 \(\varphi\)，对所有 \(x\)」：5 倍把两个角锁在一起，存在相位是先挑一个起步，对所有 \(x\) 是挑定以后不许再改。</p>
             </div>
             <p>「存在 \(\varphi\)，对任意 \(x\)」是先挑一个相位，再要求所有时刻都过关。换成「对任意 \(x\)，存在 \(\varphi\)」，每个时刻可以另配一个相位。顺序一换，快波就能在需要的时刻单独拧到最合适，那是这道题的坑。</p>
+            <p>第（3）问分两头。上界是找一个相位，使最高处不超过某个数，这一头用第（1）问。下界是证明任何相位都下不去这个数：把「存在」翻成「任意」，这一步叫二次绕，用第（2）问。</p>
             <p>量词怎么读，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签，这道题留在原处。</p>
             <div class="case-grid">
                 <div class="case-card">
@@ -117,7 +118,7 @@
                 </div>
                 <div class="case-card">
                     <h4>考点三：相位里取最小</h4>
-                    <p>先找一个所有初相位都躲不开的高度。再看有没有一个相位，刚好把最高处盖在这个高度上。</p>
+                    <p>上界和原题同向，存在就取一个相位，用第（1）问。下界把存在翻成任意，用第（2）问。</p>
                 </div>
             </div>
             <div class="matryoshka-box translate-block">
@@ -145,8 +146,8 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">存在 \(\varphi\)，使对所有 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant b\)</td>
-                                <td data-label="白话">先找谁也躲不开的高度，再看有没有相位刚好盖住</td>
-                                <td data-label="执行">写成 \(5\cos x+\cos(5x+\varphi+\pi)\)。下界取 \(F(a)\) 的最高，再验证 \(\varphi=2k\pi\)</td>
+                                <td data-label="白话">存在就取一个相位盖住。不能再低时，存在翻成任意</td>
+                                <td data-label="执行">取 \(\varphi=0\)，用第（1）问。再对任意 \(\varphi\)，在 \(\left|x\right|\leqslant\dfrac{\pi}{6}\) 里用第（2）问</td>
                             </tr>
                         </tbody>
                     </table>
@@ -224,7 +225,7 @@
                 <p id="lookHint"></p>
                 <details class="hold-solution">
                     <summary>拖完再展开</summary>
-                    <p>红实线是 \(3\sqrt{3}\)。\(\varphi=0^\circ\) 时红虚线和它重合。相位拖开，虚线只会抬高。点「相位 \(180^\circ\)」，最高处升到 \(6\)：慢波取 \(5\)、快波取 \(1\)，两列在同一个时刻各自拉满。</p>
+                    <p>红实线是 \(3\sqrt{3}\)。\(\varphi=0^\circ\) 时红虚线和它重合。相位拖开，虚线只会抬高。点「相位 \(180^\circ\)」，最高处升到 \(6\)：在时刻 \(0\)，慢波取 \(5\)、快波取 \(1\)，两列同向拉满。</p>
                     <p>落不下去，是因为有一扇定长的窗。\(|x|\leqslant\dfrac{\pi}{6}\) 时，慢波整段不低于 \(5\cdot\dfrac{\sqrt{3}}{2}\)。快波把这段拉长 \(5\) 倍，窗里必有一次不低于 \(\dfrac{\sqrt{3}}{2}\)。快波的最大值是 \(1\)，这里用到的是 \(\dfrac{\sqrt{3}}{2}\)。这两下发生在同一个时刻，所以任何相位的最高处都至少是 \(3\sqrt{3}\)。\(\varphi=2k\pi\) 时最高处正好是它，\(b\) 的最小值就是这条实线。</p>
                 </details>
             </div>
@@ -293,7 +294,8 @@
                 <p>暗号是周期 \(2\pi\) 和窗口长度 \(2\theta\)：中心先归到 \([0,2\pi)\)，比 \(\cos\theta\) 更高的开弧装不下两端相差 \(2\theta\) 的闭区间。</p>
             </div>
             <div class="solution-step">
-                <p>余弦每 \(2\pi\) 转一圈。比 \(\cos\theta\) 更高的地方，是绕着 \(2m\pi\) 的一段开弧，里面任意两点相距不到 \(2\theta\)。窗口两端正好相距 \(2\theta\)，整段塞不进去，就一定有 \(\cos y\leqslant\cos\theta\)。</p>
+                <p>证明分三步。先把窗口中心平移到 \([0,2\pi)\)。再看一个周期里，比 \(\cos\theta\) 更高的点落在哪。最后说明窗口太长，塞不进那些更高的地方。</p>
+                <p>那些地方是绕着 \(2m\pi\) 的开弧，就是开区间 \((2m\pi-\theta,2m\pi+\theta)\)。开弧里任意两点相差严格小于 \(2\theta\)，窗口两端相差正好等于 \(2\theta\)，整段塞不进去，就一定有 \(\cos y\leqslant\cos\theta\)。</p>
                 <h3>先把中心归到 \([0,2\pi)\)</h3>
                 <p>\(\cos\) 以 \(2\pi\) 为周期。取整数 \(k=-\left\lfloor\dfrac{a}{2\pi}\right\rfloor\)，令 \(a_0=a+2k\pi\)，则 \(a_0\in[0,2\pi)\)。</p>
                 <p>若 \([a_0-\theta,a_0+\theta]\) 里有 \(y_0\) 使 \(\cos y_0\leqslant\cos\theta\)，令 \(y=y_0-2k\pi\)，就有 \(y\in[a-\theta,a+\theta]\)，且 \(\cos y=\cos y_0\)。所以只证中心落在 \([0,2\pi)\) 里的窗口。</p>
@@ -307,7 +309,7 @@
                 <h3>窗口两端相差 \(2\theta\)</h3>
                 <p>\(\theta\in(0,\pi)\)，所以 \(2\theta&lt;2\pi\)。相邻两段开弧接不上，中间隔着长度 \(2\pi-2\theta\) 的一段，那里 \(\cos t\leqslant\cos\theta\)。</p>
                 <p>记 \(I_0=[a_0-\theta,a_0+\theta]\)。它连在一起，两端相差 \(2\theta\)。中心在 \([0,2\pi)\) 里时，窗口仍可能伸出这个周期，所以和整段开弧比，不和半截比。</p>
-                <p>若 \(I_0\) 里每一个点都高于 \(\cos\theta\)，它跨不过中间那段，只能整段落进某一段 \((2m\pi-\theta,2m\pi+\theta)\)。这段开弧里任意两点相差不到 \(2\theta\)，两端相差 \(2\theta\) 的闭区间放不进去。</p>
+                <p>若 \(I_0\) 里每一个点都高于 \(\cos\theta\)，它跨不过中间那段，只能整段落进某一段 \((2m\pi-\theta,2m\pi+\theta)\)。开弧里任意两点相差严格小于 \(2\theta\)，闭区间两端相差等于 \(2\theta\)，所以放不进去。</p>
                 <p>所以必有 \(y_0\in I_0\) 使 \(\cos y_0\leqslant\cos\theta\)。代回 \(y=y_0-2k\pi\)，就是原题。</p>
             </div>
         </section>
@@ -321,6 +323,7 @@
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>允许先挑一个相位，挑定后每一个实数 \(x\) 都要不超过 \(b\)，求 \(b\) 的最小值。量词是先 \(\exists\varphi\)，后 \(\forall x\)。</p>
+                <p>上界和原题同向：存在就取一个相位，用第（1）问。下界把存在翻成任意，用第（2）问。这一翻是二次绕。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -328,48 +331,35 @@
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是同一个恒等式：减号吸进相位，两项都写成正向的余弦。再让这个下界尽量大。</p>
+                <p>暗号是「存在 \(\varphi\)」：先挑一个相位就能盖住。不能再低时，这句话要翻成「任意 \(\varphi\)」。</p>
             </div>
             <div class="solution-step">
-                <h3>先不盯着 \(b\)</h3>
-                <p>记 \(g_{\varphi}(x)=5\cos x-\cos(5x+\varphi)\)。它连续，又以 \(2\pi\) 为周期，所以每个相位都有一个最高处。</p>
-                <p>用同一个恒等式，把减号吸进相位：</p>
+                <h3>上界：取 \(\varphi=0\)，用第（1）问</h3>
+                <p>记 \(g_{\varphi}(x)=5\cos x-\cos(5x+\varphi)\)。原题是 \(\exists\varphi\ \forall x,\ g_{\varphi}(x)\leqslant b\)。存在就取一个相位。</p>
+                <p>取 \(\varphi=0\)。\(\varphi=2k\pi\)（\(k\in\mathbb{Z}\)）时，\(\cos(5x+\varphi)=\cos 5x\)，函数仍是 \(f(x)\)。</p>
+                <div class="formula-block">$$g_{0}(x)=5\cos x-\cos 5x=f(x).$$</div>
+                <p>第（1）问只给了 \(\left[0,\dfrac{\pi}{4}\right]\) 上的最大值。\(f(x+2\pi)=f(x)\)，\(f(-x)=f(x)\)，全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。这一段分成两截：\(\left[0,\dfrac{\pi}{4}\right]\) 用第（1）问，\(\left[\dfrac{\pi}{4},\pi\right]\) 用下面的估计。</p>
+                <p>在 \(\left[0,\dfrac{\pi}{4}\right]\) 上，第（1）问已经求出最大值是 \(3\sqrt{3}\)，在 \(x=\dfrac{\pi}{6}\) 处取到。</p>
+                <p>在 \(\left[\dfrac{\pi}{4},\pi\right]\) 上，\(\cos x\leqslant\dfrac{\sqrt{2}}{2}\)，\(-\cos 5x\leqslant 1\)，所以</p>
+                <div class="formula-block">$$f(x)\leqslant\dfrac{5\sqrt{2}}{2}+1.$$</div>
+                <p>比较 \(\dfrac{5\sqrt{2}}{2}+1\) 与 \(3\sqrt{3}\)，就是比较 \(5\sqrt{2}+2\) 与 \(6\sqrt{3}\)。\(\sqrt{2}&lt;\dfrac{3}{2}\)，所以 \((5\sqrt{2}+2)^{2}=54+20\sqrt{2}&lt;54+30=84&lt;108=(6\sqrt{3})^{2}\)。因此 \(\dfrac{5\sqrt{2}}{2}+1&lt;3\sqrt{3}\)。</p>
+                <p>这段比第（1）问的最大值更低。所以对任意实数 \(x\)，都有 \(f(x)\leqslant 3\sqrt{3}\)。等号在 \(x=\dfrac{\pi}{6}\) 取到。</p>
+                <div class="formula-block">$$\exists\varphi\ \forall x,\quad g_{\varphi}(x)\leqslant 3\sqrt{3}.$$</div>
+                <p>存在这样一个相位，罩住所有时刻。于是 \(b_{\min}\leqslant 3\sqrt{3}\)。</p>
+                <h3>下界：二次绕，用第（2）问</h3>
+                <p>要证不能再低，就是要证每一个相位都有一个时刻把高度顶到 \(3\sqrt{3}\)。原题的「存在一个好相位」翻成「任意相位都不够好」：</p>
+                <div class="formula-block">$$\forall\varphi\ \exists x,\quad g_{\varphi}(x)\geqslant 3\sqrt{3}.$$</div>
+                <p>固定任意 \(\varphi\)，把减号吸进相位：</p>
                 <div class="formula-block">$$g_{\varphi}(x)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
-                <p>两项都是正向的余弦。两列振幅是 5 和 1。若同一时刻慢波取到 5、快波取到 1，合成可以到 6；相位一对上，就做不到。允许调 \(\varphi\)，是想把最高处压低。先找一个高度，任何相位都压不到它下面。</p>
-                <p>原题写成 \(\exists\varphi\ \forall x,\ g_{\varphi}(x)\leqslant b\)。固定相位以后，先对时刻取最大；再在相位里把这个最大压到最低。这是第一绕：</p>
-                <div class="formula-block">$$b_{\min}=\min_{\varphi}\max_{x} g_{\varphi}(x).$$</div>
-                <h3>先只看 \(0\) 附近</h3>
-                <p>\(x\) 是时刻。相位 \(\varphi\) 只挪快波，挪不动 \(5\cos x\)。这一项在 \(x=0\) 最大，所以先不看所有时刻，只留下 \(0\) 左右的一小段。</p>
-                <p>\(a\) 是这段的半宽，先选定的一个正常数，不是第（2）问里的窗口中心。时刻只取 \(-a\leqslant x\leqslant a\)。</p>
-                <p>半宽要满足 \(0&lt;5a&lt;\pi\)。于是 \(a&lt;\dfrac{\pi}{5}&lt;\dfrac{\pi}{2}\)，\(a\) 不到直角。\(x\) 离开 \(0\) 不超过 \(a\)，所以</p>
-                <div class="formula-block">$$\cos x\geqslant\cos a,\qquad 5\cos x\geqslant 5\cos a.$$</div>
-                <p>这是慢波在整段里的下界。\(5a&lt;\pi\) 留给下一步：快波把这段拉长 \(5\) 倍以后，还要用第（2）问。</p>
-                <h3>这里用第（2）问的结论</h3>
-                <p>令 \(t=5x+\varphi+\pi\)，再令 \(y=t-\pi\)。\(x\) 从 \(-a\) 走到 \(a\) 时，\(y\) 从 \(\varphi-5a\) 走到 \(\varphi+5a\)。由 \(-\cos y=\cos(y+\pi)\)，</p>
-                <div class="formula-block">$$\cos t\geqslant-\cos 5a\iff\cos y\leqslant\cos 5a.$$</div>
-                <p>半宽 \(5a\) 在 \(0\) 和 \(\pi\) 之间。第（2）问用在中心 \(\varphi\)、半宽 \(5a\) 的窗口上，存在这样的 \(y\)。对应的 \(t=y+\pi\) 使 \(x=\dfrac{t-\varphi-\pi}{5}\) 仍在 \(-a\) 和 \(a\) 之间，慢波仍不小于 \(5\cos a\)，并且 \(\cos t\geqslant-\cos 5a\)。</p>
-                <p>两项的下界相加，右边不再含 \(\varphi\)：</p>
-                <div class="formula-block">$$5\cos x+\cos t\geqslant 5\cos a-\cos 5a.$$</div>
-                <p>记 \(F(a)=5\cos a-\cos 5a\)。把半宽 \(a\) 代进第（1）问的函数，就是它。不管相位是多少，总有一个时刻，合成值至少是 \(F(a)\)。</p>
-                <h3>把这个下界抬到最高</h3>
-                <p>能用第（2）问的半宽必须 \(a&lt;\dfrac{\pi}{5}\)。第（1）问里，\(F\) 在 \(\left[0,\dfrac{\pi}{6}\right]\) 上升，在 \(\left[\dfrac{\pi}{6},\dfrac{\pi}{4}\right]\) 下降。</p>
-                <p>\(\dfrac{1}{6}&lt;\dfrac{1}{5}\)，所以 \(\dfrac{\pi}{6}&lt;\dfrac{\pi}{5}\)。最高点还在允许的半宽里，而且就是这里的最高。</p>
-                <p>取 \(a=\dfrac{\pi}{6}\)。快角的窗口是 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。上面的下界变成</p>
-                <div class="formula-block">$$F\left(\dfrac{\pi}{6}\right)=5\cdot\dfrac{\sqrt{3}}{2}-\cos\dfrac{5\pi}{6}=5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
-                <p>所以每个相位都有一处不小于 \(3\sqrt{3}\)。能对所有 \(x\) 成立的 \(b\)，必须满足 \(b\geqslant 3\sqrt{3}\)。</p>
-                <div class="formula-block">$$\forall\varphi,\ \exists x,\quad g_{\varphi}(x)\geqslant 3\sqrt{3}.$$</div>
-                <p>原题写「存在一个好相位」。下界写成「任意相位都有一个时刻把高度顶上去」。存在变成任意，这是二次绕。比 \(3\sqrt{3}\) 小的数，对每一个相位都盖不住。</p>
-                <h3>\(\varphi=2k\pi\) 时处处不超过 \(3\sqrt{3}\)</h3>
-                <p>取 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)。此时 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是第（1）问的 \(f(x)\)。\(\varphi=0\) 是 \(k=0\) 的情形。</p>
-                <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)。全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。</p>
-                <p>由（1），\(f'(x)=10\cos 3x\sin 2x\)。在 \(\left[0,\pi\right]\) 上，\(f'=0\) 当 \(\sin 2x=0\) 或 \(\cos 3x=0\)，即</p>
-                <div class="formula-block">$$x=0,\ \dfrac{\pi}{6},\ \dfrac{\pi}{2},\ \dfrac{5\pi}{6},\ \pi.$$</div>
-                <div class="formula-block">$$f(0)=4,\quad f\left(\dfrac{\pi}{6}\right)=3\sqrt{3},\quad f\left(\dfrac{\pi}{2}\right)=0,\quad f(\pi)=-4.$$</div>
-                <div class="formula-block">$$f\left(\dfrac{5\pi}{6}\right)=5\cdot\left(-\dfrac{\sqrt{3}}{2}\right)-\cos\dfrac{25\pi}{6}=-\dfrac{5\sqrt{3}}{2}-\dfrac{\sqrt{3}}{2}=-3\sqrt{3}.$$</div>
-                <p>这里 \(\dfrac{25\pi}{6}=4\pi+\dfrac{\pi}{6}\)。五点里最大的是 \(3\sqrt{3}\)。</p>
-                <p>所以 \(\varphi=2k\pi\) 时，对任意实数 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant 3\sqrt{3}\)。等号在 \(x=\pm\dfrac{\pi}{6}+2m\pi\) 取到。</p>
-                <div class="formula-block">$$\exists\varphi,\ \forall x,\quad g_{\varphi}(x)\leqslant 3\sqrt{3}.$$</div>
-                <p>这一头和原题同向，仍是「存在一个相位，罩住所有时刻」。因此 \(b=3\sqrt{3}\) 做得到。上下夹住，最小值就是它。</p>
+                <p>只看窗口 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)。这里 \(\cos x\geqslant\cos\dfrac{\pi}{6}\)，慢波有下界</p>
+                <div class="formula-block">$$5\cos x\geqslant\dfrac{5\sqrt{3}}{2}.$$</div>
+                <p>令 \(t=5x+\varphi+\pi\)。\(x\) 跑过这个窗口时，\(t\) 跑遍 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。再令 \(y=t-\pi\)，则 \(y\) 跑遍 \(\left[\varphi-\dfrac{5\pi}{6},\varphi+\dfrac{5\pi}{6}\right]\)，半宽 \(\dfrac{5\pi}{6}\in(0,\pi)\)，并且</p>
+                <div class="formula-block">$$\cos t\geqslant\dfrac{\sqrt{3}}{2}\iff\cos y\leqslant\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt{3}}{2}.$$</div>
+                <p>第（2）问用在中心 \(\varphi\)、半宽 \(\dfrac{5\pi}{6}\) 上，存在这样的 \(y\)。对应的 \(x=\dfrac{y-\varphi}{5}\) 仍在窗口里，慢波仍不低于 \(\dfrac{5\sqrt{3}}{2}\)，并且 \(\cos t\geqslant\dfrac{\sqrt{3}}{2}\)。两项相加：</p>
+                <div class="formula-block">$$5\cos x+\cos t\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>所以对任意 \(\varphi\)，都存在 \(x\) 使 \(g_{\varphi}(x)\geqslant 3\sqrt{3}\)。若某个 \(b&lt;3\sqrt{3}\) 仍然可行，就存在一个 \(\varphi\)，使所有 \(x\) 都有 \(g_{\varphi}(x)\leqslant b&lt;3\sqrt{3}\)。这个 \(\varphi\) 上找不到不低于 \(3\sqrt{3}\) 的点，与上面那句矛盾。因此 \(b_{\min}\geqslant 3\sqrt{3}\)。</p>
+                <h3>两头是同一个数</h3>
+                <p>上界取 \(\varphi=0\)，第（1）问给出 \(b_{\min}\leqslant 3\sqrt{3}\)。下界做二次绕，第（2）问给出 \(b_{\min}\geqslant 3\sqrt{3}\)。所以 \(b_{\min}=3\sqrt{3}\)。</p>
             </div>
             <div class="link-note">
                 <p>量词顺序、第一绕和二次绕，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签。</p>
@@ -397,18 +387,18 @@
                 <article>
                     <div class="tag">（1）该找什么</div>
                     <strong>慢角与快角之和为 \(\pi\)</strong>
-                    <div class="give">半宽取 \(\dfrac{\pi}{6}\)，高度是 \(3\sqrt{3}\)</div>
+                    <div class="give">\(\varphi=0\) 时函数就是它，最高处是上界</div>
                 </article>
                 <div class="arrow">接着用</div>
                 <article>
                     <div class="tag">（2）为什么找得到</div>
-                    <strong>相位一变，窗口就挪开</strong>
-                    <div class="give">负号吸进相位，窗口里仍有余弦足够大的点</div>
+                    <strong>窗口放在哪里，里面都有一个躲不开的点</strong>
+                    <div class="give">下界在 \(\left|x\right|\leqslant\dfrac{\pi}{6}\) 里用这一问</div>
                 </article>
                 <div class="arrow">接着用</div>
                 <article>
                     <div class="tag">（3）接起来</div>
-                    <strong>两个正向的余弦一起把高度抬上去</strong>
+                    <strong>上界用第（1）问，下界用第（2）问</strong>
                     <div class="give">\(b\) 的最小值是 \(3\sqrt{3}\)</div>
                 </article>
             </div>
@@ -471,20 +461,20 @@
                 <p>该开区间中任意两点之差小于 \(2\theta\)，而 \(I_0\) 的两端之差为 \(2\theta\)。矛盾。</p>
                 <p>因此存在 \(y_0\in I_0\)，使 \(\cos y_0\leqslant\cos\theta\)。代回 \(y=y_0-2k\pi\)，即存在 \(y\in[a-\theta,a+\theta]\)，使 \(\cos y\leqslant\cos\theta\)。</p>
 
-                <p><strong>（3）</strong> 先证 \(b\geqslant 3\sqrt{3}\)。设 \(\varphi\in\mathbb{R}\)。由 \(-\cos(5x+\varphi)=\cos(5x+\varphi+\pi)\)，</p>
+                <p><strong>（3）</strong> 先证 \(3\sqrt{3}\) 可以取到。令 \(\varphi=0\)，则 \(5\cos x-\cos(5x+\varphi)=f(x)\)。\(\varphi=2k\pi\)（\(k\in\mathbb{Z}\)）时，\(\cos(5x+\varphi)=\cos 5x\)，函数仍为 \(f(x)\)。</p>
+                <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)，故 \(f\) 在 \(\mathbb{R}\) 上的最大值等于在 \(\left[0,\pi\right]\) 上的最大值。</p>
+                <p>当 \(x\in\left[0,\dfrac{\pi}{4}\right]\) 时，由（1），\(f(x)\leqslant 3\sqrt{3}\)。</p>
+                <p>当 \(x\in\left[\dfrac{\pi}{4},\pi\right]\) 时，\(\cos x\leqslant\dfrac{\sqrt{2}}{2}\)，\(-\cos 5x\leqslant 1\)，故 \(f(x)\leqslant\dfrac{5\sqrt{2}}{2}+1\)。</p>
+                <p>由于 \(\sqrt{2}&lt;\dfrac{3}{2}\)，</p>
+                <div class="formula-block">$$(5\sqrt{2}+2)^{2}=54+20\sqrt{2}&lt;54+30=84&lt;108=(6\sqrt{3})^{2},$$</div>
+                <p>故 \(\dfrac{5\sqrt{2}}{2}+1&lt;3\sqrt{3}\)。因此对任意 \(x\in\mathbb{R}\)，\(f(x)\leqslant 3\sqrt{3}\)，且在 \(x=\dfrac{\pi}{6}\) 处等号成立。所以存在 \(\varphi=0\)，使不等式对 \(b=3\sqrt{3}\) 恒成立，\(b\) 的最小值 \(\leqslant 3\sqrt{3}\)。</p>
+                <p>再证 \(b\) 的最小值 \(\geqslant 3\sqrt{3}\)。设 \(\varphi\in\mathbb{R}\)。由 \(-\cos(5x+\varphi)=\cos(5x+\varphi+\pi)\)，</p>
                 <div class="formula-block">$$5\cos x-\cos(5x+\varphi)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
-                <p>当 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\) 时，\(\cos x\geqslant\dfrac{\sqrt{3}}{2}\)，且 \(t=5x+\varphi+\pi\) 走遍 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。该区间中心为 \(\varphi+\pi\)，半宽 \(\theta=\dfrac{5\pi}{6}\in(0,\pi)\)。</p>
-                <p>令 \(y=t-\pi\)。则 \(t\) 属于这个闭区间等价于 \(y\in\left[\varphi-\dfrac{5\pi}{6},\varphi+\dfrac{5\pi}{6}\right]\)，且由 \(-\cos y=\cos(y+\pi)\)，</p>
-                <div class="formula-block">$$\cos t\geqslant-\cos\dfrac{5\pi}{6}\iff\cos y\leqslant\cos\dfrac{5\pi}{6}.$$</div>
-                <p>半宽 \(\dfrac{5\pi}{6}\in(0,\pi)\)。由（2），存在这样的 \(y\)，故存在这样的 \(t\)，使 \(\cos t\geqslant\dfrac{\sqrt{3}}{2}\)。令 \(x=\dfrac{t-\varphi-\pi}{5}\)，则 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)，且</p>
-                <div class="formula-block">$$5\cos x+\cos t\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
-                <p>所以对任意 \(\varphi\)，表达式在某处不小于 \(3\sqrt{3}\)。从而 \(b\geqslant 3\sqrt{3}\)。</p>
-                <p>再证 \(b=3\sqrt{3}\) 可以取到。令 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)，则 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是（1）中的 \(f(x)\)。</p>
-                <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)，故全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。由（1），\(f'(x)=10\cos 3x\sin 2x\)。在 \(\left[0,\pi\right]\) 上 \(f'=0\) 的点为</p>
-                <div class="formula-block">$$x=0,\ \dfrac{\pi}{6},\ \dfrac{\pi}{2},\ \dfrac{5\pi}{6},\ \pi.$$</div>
-                <div class="formula-block">$$f(0)=4,\quad f\left(\dfrac{\pi}{6}\right)=3\sqrt{3},\quad f\left(\dfrac{\pi}{2}\right)=0,\quad f(\pi)=-4,$$</div>
-                <div class="formula-block">$$f\left(\dfrac{5\pi}{6}\right)=-\dfrac{5\sqrt{3}}{2}-\cos\dfrac{25\pi}{6}=-\dfrac{5\sqrt{3}}{2}-\dfrac{\sqrt{3}}{2}=-3\sqrt{3}.$$</div>
-                <p>其中 \(\dfrac{25\pi}{6}=4\pi+\dfrac{\pi}{6}\)。因此 \(\varphi=2k\pi\) 时，对任意 \(x\in\mathbb{R}\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant 3\sqrt{3}\)，且在 \(x=\dfrac{\pi}{6}\) 处等号成立。</p>
+                <p>当 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\) 时，\(\cos x\geqslant\dfrac{\sqrt{3}}{2}\)，且 \(t=5x+\varphi+\pi\) 走遍 \(\left[\varphi+\dfrac{\pi}{6},\varphi+\dfrac{11\pi}{6}\right]\)。令 \(y=t-\pi\)，则 \(y\in\left[\varphi-\dfrac{5\pi}{6},\varphi+\dfrac{5\pi}{6}\right]\)，半宽 \(\dfrac{5\pi}{6}\in(0,\pi)\)，且</p>
+                <div class="formula-block">$$\cos t\geqslant\dfrac{\sqrt{3}}{2}\iff\cos y\leqslant\cos\dfrac{5\pi}{6}.$$</div>
+                <p>由（2），存在这样的 \(y\)。令 \(x=\dfrac{y-\varphi}{5}\)，则 \(x\in\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]\)，且</p>
+                <div class="formula-block">$$5\cos x-\cos(5x+\varphi)\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+                <p>所以对任意 \(\varphi\)，都存在 \(x\) 使表达式不小于 \(3\sqrt{3}\)。因此若它对所有 \(x\) 都不超过 \(b\)，必有 \(b\geqslant 3\sqrt{3}\)。</p>
                 <p>所以 \(b\) 的最小值是 \(3\sqrt{3}\)。</p>
             </div>
         </section>
@@ -675,7 +665,7 @@
                 var floorY = 3 * Math.sqrt(3);
                 var floorA = waveBoard.create("point", [0, floorY], { visible: false, fixed: true, withLabel: false });
                 var floorB = waveBoard.create("point", [Math.PI * 2, floorY], { visible: false, fixed: true, withLabel: false });
-                waveBoard.create("segment", [floorA, floorB], { strokeColor: "#b42318", strokeWidth: 2.4, highlight: false });
+                waveBoard.create("segment", [floorA, floorB], { strokeColor: "#b42318", strokeWidth: 3.4, highlight: false });
                 pSlow = dot(waveBoard, "#1d4ed8", 1.6);
                 pFast = dot(waveBoard, "#c2410c", 1.6);
                 pSum = dot(waveBoard, "#166534", 2);
