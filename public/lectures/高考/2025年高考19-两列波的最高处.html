@@ -104,6 +104,8 @@
                 <div class="mindset-title">如何与出题人对暗号？</div>
                 <p>暗号是 \(\cos 5x\) 和「存在 \(\varphi\)，对所有 \(x\)」：5 倍把两个角锁在一起，存在相位是先挑一个起步，对所有 \(x\) 是挑定以后不许再改。</p>
             </div>
+            <p>「存在 \(\varphi\)，对任意 \(x\)」是先挑一个相位，再要求所有时刻都过关。换成「对任意 \(x\)，存在 \(\varphi\)」，每个时刻可以另配一个相位。顺序一换，快波就能在需要的时刻单独拧到最合适，那是这道题的坑。</p>
+            <p>量词怎么读，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签，这道题留在原处。</p>
             <div class="case-grid">
                 <div class="case-card">
                     <h4>考点一：五倍角</h4>
@@ -280,6 +282,7 @@
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>第（3）问的初相位一变，就不能每次都停在 \(x=\dfrac{\pi}{6}\)。这一问保证：窗口放在哪里，里面都有一个躲不开的点。</p>
+                <p>「给定 \(a\)」是窗口先定。「存在 \(y\)」是这个窗口里至少有一个点。不是「先找一个 \(y\)，再要求所有窗口都用它」。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -317,7 +320,7 @@
             <div class="ask">设 \(b\in\mathbb{R}\)。若存在 \(\varphi\in\mathbb{R}\)，使得 \(5\cos x-\cos(5x+\varphi)\leqslant b\) 对任意 \(x\in\mathbb{R}\) 恒成立，求 \(b\) 的最小值。</div>
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>允许先挑一个相位，挑定后每一个实数 \(x\) 都要不超过 \(b\)，求 \(b\) 的最小值。</p>
+                <p>允许先挑一个相位，挑定后每一个实数 \(x\) 都要不超过 \(b\)，求 \(b\) 的最小值。量词是先 \(\exists\varphi\)，后 \(\forall x\)。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -333,6 +336,8 @@
                 <p>用同一个恒等式，把减号吸进相位：</p>
                 <div class="formula-block">$$g_{\varphi}(x)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
                 <p>两项都是正向的余弦。两列振幅是 5 和 1。若同一时刻慢波取到 5、快波取到 1，合成可以到 6；相位一对上，就做不到。允许调 \(\varphi\)，是想把最高处压低。先找一个高度，任何相位都压不到它下面。</p>
+                <p>原题写成 \(\exists\varphi\ \forall x,\ g_{\varphi}(x)\leqslant b\)。固定相位以后，先对时刻取最大；再在相位里把这个最大压到最低。这是第一绕：</p>
+                <div class="formula-block">$$b_{\min}=\min_{\varphi}\max_{x} g_{\varphi}(x).$$</div>
                 <h3>先只看 \(0\) 附近</h3>
                 <p>\(x\) 是时刻。相位 \(\varphi\) 只挪快波，挪不动 \(5\cos x\)。这一项在 \(x=0\) 最大，所以先不看所有时刻，只留下 \(0\) 左右的一小段。</p>
                 <p>\(a\) 是这段的半宽，先选定的一个正常数，不是第（2）问里的窗口中心。时刻只取 \(-a\leqslant x\leqslant a\)。</p>
@@ -353,6 +358,7 @@
                 <div class="formula-block">$$F\left(\dfrac{\pi}{6}\right)=5\cdot\dfrac{\sqrt{3}}{2}-\cos\dfrac{5\pi}{6}=5\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
                 <p>所以每个相位都有一处不小于 \(3\sqrt{3}\)。能对所有 \(x\) 成立的 \(b\)，必须满足 \(b\geqslant 3\sqrt{3}\)。</p>
                 <div class="formula-block">$$\forall\varphi,\ \exists x,\quad g_{\varphi}(x)\geqslant 3\sqrt{3}.$$</div>
+                <p>原题写「存在一个好相位」。下界写成「任意相位都有一个时刻把高度顶上去」。存在变成任意，这是二次绕。比 \(3\sqrt{3}\) 小的数，对每一个相位都盖不住。</p>
                 <h3>\(\varphi=2k\pi\) 时处处不超过 \(3\sqrt{3}\)</h3>
                 <p>取 \(\varphi=2k\pi\)，\(k\in\mathbb{Z}\)。此时 \(\cos(5x+\varphi+\pi)=\cos(5x+\pi)=-\cos 5x\)，表达式就是第（1）问的 \(f(x)\)。\(\varphi=0\) 是 \(k=0\) 的情形。</p>
                 <p>\(f(x+2\pi)=f(x)\)，且 \(f(-x)=f(x)\)。全体实数上的最大值等于 \(\left[0,\pi\right]\) 上的最大值。</p>
@@ -363,7 +369,10 @@
                 <p>这里 \(\dfrac{25\pi}{6}=4\pi+\dfrac{\pi}{6}\)。五点里最大的是 \(3\sqrt{3}\)。</p>
                 <p>所以 \(\varphi=2k\pi\) 时，对任意实数 \(x\) 都有 \(5\cos x-\cos(5x+\varphi)\leqslant 3\sqrt{3}\)。等号在 \(x=\pm\dfrac{\pi}{6}+2m\pi\) 取到。</p>
                 <div class="formula-block">$$\exists\varphi,\ \forall x,\quad g_{\varphi}(x)\leqslant 3\sqrt{3}.$$</div>
-                <p>因此 \(b=3\sqrt{3}\) 做得到。比它小的数，对每一个相位都盖不住。</p>
+                <p>这一头和原题同向，仍是「存在一个相位，罩住所有时刻」。因此 \(b=3\sqrt{3}\) 做得到。上下夹住，最小值就是它。</p>
+            </div>
+            <div class="link-note">
+                <p>量词顺序、第一绕和二次绕，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签。</p>
             </div>
             <div class="result-box">
                 <p>\(b\) 的最小值是 \(3\sqrt{3}\)，在 \(\varphi=2k\pi\)（\(k\in\mathbb{Z}\)）时取到。</p>

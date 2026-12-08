@@ -221,6 +221,45 @@ body.lecture .formula-block mjx-container[display="true"] {
     overflow: visible;
 }
 
+body.lecture .formula-block.sym {
+    background: #eef3f8;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    padding: 0.7rem 1rem 0.85rem;
+}
+
+body.lecture .sym-label {
+    font-weight: 700;
+    color: var(--primary);
+    margin: 1.05rem 0 0.15rem;
+    font-size: 1.02rem;
+}
+
+body.lecture .case-card .formula-block.sym {
+    margin: 0.45rem 0 0.1rem;
+    padding: 0.4rem 0.55rem 0.55rem;
+}
+
+@media screen {
+    body.lecture .formula-block.sym mjx-container[display="true"] {
+        font-size: 126%;
+    }
+
+    body.lecture .case-card .formula-block.sym mjx-container[display="true"] {
+        font-size: 112%;
+    }
+}
+
+@media screen and (max-width: 40rem) {
+    body.lecture .formula-block.sym {
+        padding: 0.45rem 0.45rem 0.55rem;
+    }
+
+    body.lecture .formula-block.sym mjx-container[display="true"] {
+        font-size: 108%;
+    }
+}
+
 body.lecture mjx-container[display="true"] {
     max-width: 100%;
     overflow-x: auto;
@@ -707,6 +746,137 @@ body.lecture .translate-table mjx-container svg {
         content: attr(data-label);
         display: block;
         margin-bottom: 0.3rem;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 0.86rem;
+        letter-spacing: 0.06em;
+    }
+}
+
+body.lecture .cmp-wrap {
+    margin: 0.85rem 0 1.05rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.lecture table.cmp {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    font-size: 1.02rem;
+    box-shadow: 0 6px 18px rgba(30, 75, 120, 0.12);
+}
+
+body.lecture table.cmp th,
+body.lecture table.cmp td {
+    border-right: 1px solid #c5d0dc;
+    border-bottom: 1px solid #c5d0dc;
+    padding: 0.72rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+body.lecture table.cmp th:last-child,
+body.lecture table.cmp td:last-child { border-right: none; }
+
+body.lecture table.cmp tbody tr:last-child th,
+body.lecture table.cmp tbody tr:last-child td { border-bottom: none; }
+
+body.lecture table.cmp thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: none;
+    border-right-color: rgba(255, 255, 255, 0.28);
+}
+
+body.lecture table.cmp td.is-label,
+body.lecture table.cmp tbody th {
+    background: #f4f7fa;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+body.lecture table.cmp td.is-sym {
+    background: var(--success-light);
+    color: #1a3d30;
+    font-weight: 700;
+}
+
+body.lecture table.cmp td.is-words {
+    background: #fff7e8;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+body.lecture table.cmp.cmp-matrix th,
+body.lecture table.cmp.cmp-matrix td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+body.lecture table.cmp mjx-container {
+    display: inline !important;
+    margin: 0 0.05em !important;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+body.lecture table.cmp mjx-container svg {
+    max-width: 100%;
+    height: auto;
+}
+
+@media screen {
+    body.lecture table.cmp.cmp-matrix mjx-container { font-size: 118%; }
+}
+
+@media (max-width: 40rem) {
+    body.lecture table.cmp:not(.cmp-matrix),
+    body.lecture table.cmp:not(.cmp-matrix) thead,
+    body.lecture table.cmp:not(.cmp-matrix) tbody,
+    body.lecture table.cmp:not(.cmp-matrix) tr,
+    body.lecture table.cmp:not(.cmp-matrix) th,
+    body.lecture table.cmp:not(.cmp-matrix) td {
+        display: block;
+        width: 100%;
+    }
+
+    body.lecture table.cmp:not(.cmp-matrix) {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    body.lecture table.cmp:not(.cmp-matrix) thead { display: none; }
+
+    body.lecture table.cmp:not(.cmp-matrix) tr {
+        border: 2px solid var(--primary);
+        border-radius: 10px;
+        margin-bottom: 0.85rem;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(30, 75, 120, 0.1);
+    }
+
+    body.lecture table.cmp:not(.cmp-matrix) td {
+        border: none;
+        border-top: 1px solid #c5d0dc;
+    }
+
+    body.lecture table.cmp:not(.cmp-matrix) td:first-child { border-top: none; }
+
+    body.lecture table.cmp:not(.cmp-matrix) td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.25rem;
         color: var(--primary);
         font-weight: 700;
         font-size: 0.86rem;
@@ -1783,7 +1953,10 @@ body.catalog .repo a:hover {
     body.lecture .canvas-wrap,
     body.lecture .translate-table,
     body.lecture .translate-table th,
-    body.lecture .translate-table td {
+    body.lecture .translate-table td,
+    body.lecture table.cmp,
+    body.lecture table.cmp th,
+    body.lecture table.cmp td {
         background: #fff !important;
         color: #111 !important;
         break-inside: avoid;
@@ -1792,11 +1965,15 @@ body.catalog .repo a:hover {
 
     body.lecture .translate-table,
     body.lecture .translate-table th,
-    body.lecture .translate-table td {
+    body.lecture .translate-table td,
+    body.lecture table.cmp,
+    body.lecture table.cmp th,
+    body.lecture table.cmp td {
         border-color: #111 !important;
     }
 
-    body.lecture .translate-table {
+    body.lecture .translate-table,
+    body.lecture table.cmp {
         border: 1.5px solid #111 !important;
     }
 
@@ -1860,6 +2037,14 @@ body.catalog .repo a:hover {
         break-inside: avoid;
         page-break-inside: avoid;
     }
+
+    body.lecture .formula-block.sym {
+        border: none !important;
+        border-left: 3px solid #111 !important;
+        background: #fff !important;
+    }
+
+    body.lecture .sym-label { color: #111 !important; }
 
     body.lecture .paper {
         background: #fff !important;
