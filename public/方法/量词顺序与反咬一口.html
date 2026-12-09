@@ -86,7 +86,7 @@
                 </div>
                 <div class="case-card">
                     <h4>存在：至少有一个</h4>
-                    <p>班主任说：「存在一个学生，穿了校服。」班里至少有一个人穿了。别以为全班都穿了，也可能全班就这一个人穿了。</p>
+                    <p>班主任说：「存在一个学生，穿了校服。」班里至少有一个人穿了。不保证全班都穿，可能全班就这一个人穿了。</p>
                     <div class="formula-block sym">$$\exists x,\ P(x)$$</div>
                     <p>读作「存在 \(x\)，使 \(P(x)\) 成立」。</p>
                 </div>
@@ -100,7 +100,7 @@
                 <h2>四句对照</h2>
             </div>
             <p><strong>怕冲破上限</strong> \(\leqslant b\)，就盯住<strong>最高点</strong>。<strong>怕跌破下限</strong> \(\geqslant b\)，就盯住<strong>最低点</strong>。</p>
-            <p>四句把这一眼写成式子。</p>
+            <p>四句把这一眼写成式子。最大、最小都要在所讨论的范围上取得到。高中常见的是闭区间上的连续函数。</p>
             <div class="cmp-wrap">
                 <table class="cmp">
                     <thead>
@@ -143,7 +143,8 @@
                 <h2>顺序不能换</h2>
             </div>
             <p>两个量词叠在一起，谁在外、谁在内，是两句不同的话。</p>
-            <div class="formula-block sym">$$\exists a\ \forall x,\ P(a,x)\ \neq\ \forall x\ \exists a,\ P(a,x)$$</div>
+            <p>以下变量都在非空集合中取值。</p>
+            <div class="formula-block sym">$$\exists a\ \forall x,\ P(a,x)\ \nLeftrightarrow\ \forall x\ \exists a,\ P(a,x)$$</div>
             <p>左边先选定 \(a\)，后面所有 \(x\) 共用这一个。右边每个 \(x\) 可以另配一个 \(a\)。</p>
             <div class="formula-block sym">$$\exists a\ \forall x,\ P(a,x)\ \implies\ \forall x\ \exists a,\ P(a,x)$$</div>
             <p>左边成立时，右边一定成立。右边成立时，左边不一定成立。所以左边强，右边弱。</p>
@@ -165,7 +166,7 @@
                         <tr>
                             <td class="is-label" data-label="对照">函数</td>
                             <td data-label="存在 a，对所有 x">有上界：\(\exists M\ \forall x,\ f(x)\leqslant M\)</td>
-                            <td data-label="对每个 x，存在一个 a">永远真：\(\forall x\ \exists M,\ f(x)\leqslant M\)。不说明有上界</td>
+                            <td data-label="对每个 x，存在一个 a">\(f(x)\) 是实数时永远真：\(\forall x\ \exists M,\ f(x)\leqslant M\)。不说明有上界</td>
                         </tr>
                     </tbody>
                 </table>
@@ -178,41 +179,33 @@
                 <span class="step-num">4</span>
                 <h2>反咬回去时，量词要换过来</h2>
             </div>
-            <p>把一句话反咬回去：量词换成另一个，结论再反过来。不等号跟着翻向。</p>
+            <p>把一句话反咬回去，就是对整句取否定。量词换成另一个，谓词取否定。不等号写在否定里面：</p>
+            <div class="formula-block sym">$$\neg\big(f(x)\leqslant b\big)\iff f(x)>b$$</div>
+            <div class="formula-block sym">$$\neg\big(f(x)\geqslant b\big)\iff f(x)<b$$</div>
             <div class="cmp-wrap">
                 <table class="cmp">
                     <thead>
                         <tr>
                             <th>原话</th>
-                            <th>反咬回去</th>
-                            <th>量词</th>
-                            <th>结论</th>
+                            <th>否定</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td data-label="原话">存在一个学生，穿了校服</td>
-                            <td data-label="反咬回去">对任意一个学生，都没穿校服</td>
-                            <td class="is-sym" data-label="量词">\(\exists\to\forall\)</td>
-                            <td data-label="结论">穿了 \(\to\) 没穿</td>
+                            <td data-label="原话">存在一把钥匙，能开这把锁</td>
+                            <td data-label="否定">任意一把钥匙，都开不了这把锁</td>
                         </tr>
                         <tr>
-                            <td data-label="原话">对任意一个学生，都穿了校服</td>
-                            <td data-label="反咬回去">存在一个学生，没穿校服</td>
-                            <td class="is-sym" data-label="量词">\(\forall\to\exists\)</td>
-                            <td data-label="结论">都穿 \(\to\) 没穿</td>
+                            <td data-label="原话">任意一把钥匙，都能开这把锁</td>
+                            <td data-label="否定">存在一把钥匙，开不了这把锁</td>
                         </tr>
                         <tr>
                             <td class="is-sym" data-label="原话">\(\exists x,\ P(x)\)</td>
-                            <td class="is-sym" data-label="反咬回去">\(\forall x,\ \neg P(x)\)</td>
-                            <td class="is-sym" data-label="量词">\(\exists\to\forall\)</td>
-                            <td class="is-sym" data-label="结论">\(P\to\neg P\)</td>
+                            <td class="is-sym" data-label="否定">\(\forall x,\ \neg P(x)\)</td>
                         </tr>
                         <tr>
                             <td class="is-sym" data-label="原话">\(\forall x,\ P(x)\)</td>
-                            <td class="is-sym" data-label="反咬回去">\(\exists x,\ \neg P(x)\)</td>
-                            <td class="is-sym" data-label="量词">\(\forall\to\exists\)</td>
-                            <td class="is-sym" data-label="结论">\(P\to\neg P\)</td>
+                            <td class="is-sym" data-label="否定">\(\exists x,\ \neg P(x)\)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -246,6 +239,7 @@
             <div class="formula-block sym">$$\exists \varphi,\ M(\varphi)\leqslant b \iff b\geqslant \min_{\varphi} M(\varphi)$$</div>
             <p>要的又是最小的 \(b\)，所以</p>
             <div class="formula-block sym">$$b_{\min}=\min_{\varphi} M(\varphi)=\min_{\varphi}\max_{x} f_{\varphi}(x)$$</div>
+            <p>允许的参数 \(\varphi\) 组成非空集合。对每个这样的 \(\varphi\)，函数关于 \(x\) 的最大值都要取得到。这些最大值又组成一个新函数 \(M(\varphi)\)，它还必须取得最小值。</p>
             <p>底牌是先对 \(x\) 取最大，再对 \(\varphi\) 取最小。</p>
             <div class="motto">先扒底牌：每个参数的最高点里，挑最矮的那个。</div>
         </section>
@@ -255,7 +249,7 @@
                 <span class="step-num">6</span>
                 <h2>反咬一口：证下界时，把原话怼回去</h2>
             </div>
-            <p>扒底牌写出了先最大、后最小，还没说它等于哪个数。上界找一条能交差的路。下界反咬一口，用的就是第 4 节这一下。</p>
+            <p>扒底牌写出了先最大、后最小，还没说它等于哪个数。上界找一条能交差的路。下界要证低不过 \(B\)。</p>
             <div class="mindset-box">
                 <div class="mindset-title">生活里</div>
                 <p>相位 \(\varphi\) 是一条春游路线。地点 \(x\) 是路上一点，函数值是海拔。</p>
@@ -264,9 +258,14 @@
             <div data-roads></div>
             <p><strong>上界：找一条路，交差。</strong>这条路的最高点不超过 \(B\)，所以 \(b\) 最小不超过 \(B\)。</p>
             <div class="formula-block sym">$$\exists \varphi,\ M(\varphi)\leqslant B$$</div>
-            <p><strong>下界：每条路都低不下去。</strong>每一条路都至少有一个地点，海拔 \(\geqslant B\)。这个地点就是那个 \(x\)：山尖蹭一下 \(B\)，或者半路冲到 \(B\) 以上，都是路过顶了一下。顶了这一下，这条路就没法全程压在 \(B\) 下面。</p>
+            <p><strong>下界：每条路都低不下去。</strong>第 4 节把 \(\leqslant\) 严格换成 \(>\)。证下界不是这一下。要证的是：换任何一条路，总有一处海拔至少到 \(B\)。山尖蹭一下 \(B\)，或者半路冲过 \(B\)，都算顶了一下。</p>
             <div class="formula-block sym">$$\forall \varphi\ \exists x,\ f_{\varphi}(x)\geqslant B$$</div>
-            <div class="motto">原话是「存在一条好路」。反咬一口，就成「每条路都顶一下，低不下去」。</div>
+            <p>任取一个可行的 \(b\)。可行就是存在一条路，全程不超过 \(b\)。</p>
+            <div class="formula-block sym">$$\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b$$</div>
+            <p>就取这条路。下界说它也有一处至少到 \(B\)。这一处同时满足两头：</p>
+            <div class="formula-block sym">$$B\leqslant f_{\varphi}(x)\leqslant b$$</div>
+            <p>所以 \(b\geqslant B\)。任何可行的 \(b\) 都不会低于 \(B\)。</p>
+            <div class="motto">下界是每条路都顶一下，低不过 \(B\)。</div>
         </section>
 
         <section class="card" data-q="连起来">
@@ -278,7 +277,7 @@
             <div class="case-grid move-index">
                 <div class="case-card">
                     <h4><span class="step-num">1</span>扒底牌</h4>
-                    <p>看到 \(\exists\varphi\ \forall x,\ \cdots\leqslant b\)，先扒底牌：每个 \(\varphi\) 先算最高，再挑最矮的那个。</p>
+                    <p>看到 \(\exists\varphi\ \forall x,\ f_{\varphi}(x)\leqslant b\)，先扒底牌：每个 \(\varphi\) 先算最高，再挑最矮的那个。</p>
                 </div>
                 <div class="case-card">
                     <h4><span class="step-num">2</span>上界</h4>
@@ -305,17 +304,12 @@
                             <tr>
                                 <td data-label="阶段">原题</td>
                                 <td data-label="大白话">存在一个好 \(\varphi\)，所有 \(x\) 都不超过 \(b\)</td>
-                                <td data-label="写法">\(\exists \varphi\ \forall x,\ f\leqslant b\)</td>
-                            </tr>
-                            <tr>
-                                <td data-label="阶段">先扒内层</td>
-                                <td data-label="大白话">固定 \(\varphi\)，\(b\) 至少到这个最高点</td>
-                                <td data-label="写法">\(b\geqslant \max_{x} f = M(\varphi)\)</td>
+                                <td data-label="写法">\(\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b\)</td>
                             </tr>
                             <tr>
                                 <td data-label="阶段">扒底牌</td>
-                                <td data-label="大白话">再挑使最高点最低的 \(\varphi\)</td>
-                                <td data-label="写法">\(b_{\min}=\min_{\varphi}\max_{x} f\)</td>
+                                <td data-label="大白话">每个 \(\varphi\) 先算最高，再挑最矮的那个</td>
+                                <td data-label="写法">\(b_{\min}=\min_{\varphi}\max_{x} f_{\varphi}(x)\)</td>
                             </tr>
                             <tr>
                                 <td data-label="阶段">上界</td>
@@ -325,7 +319,7 @@
                             <tr>
                                 <td data-label="阶段">反咬一口</td>
                                 <td data-label="大白话">任意 \(\varphi\) 都有一个 \(x\) 顶到 \(B\)</td>
-                                <td data-label="写法">\(\forall \varphi\ \exists x,\ f\geqslant B\)</td>
+                                <td data-label="写法">\(\forall \varphi\ \exists x,\ f_{\varphi}(x)\geqslant B\)</td>
                             </tr>
                             <tr>
                                 <td data-label="阶段">夹住</td>
