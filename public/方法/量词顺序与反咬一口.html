@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../css/site.css?v=16">
     <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
-    <title>量词顺序与二次绕 · 记一数学</title>
+    <title>量词顺序与反咬一口 · 记一数学</title>
     <script>
         window.MathJax = {
             tex: {
@@ -55,19 +55,19 @@
         </div>
         <div class="now-inner">
             <span class="now-label" id="nowLabel">方法</span>
-            <div class="now-text" id="nowText">对任意不超过，\(b\) 至少到最高点。证下界时，存在好参数要翻成任意都不够好。</div>
+            <div class="now-text" id="nowText">先扒底牌，看出先最大、后最小。再反咬一口，把「存在一个好参数」反咬成「任意都不够好」。</div>
         </div>
     </div>
     <div class="container">
         <header>
             <div class="section-kicker">方法</div>
-            <h1>量词顺序与二次绕</h1>
+            <h1>量词顺序与反咬一口</h1>
             <p>「对任意」「存在」是必修第一册第一章里的话。两个量词叠在一起，谁排在前面，意思就不同。</p>
-            <p>有一类题先把「存在一个参数，对所有 \(x\)」译成先最大、后最小。证明这个最小值不能再低时，再把「存在」翻成「对任意」。</p>
+            <p>有一类题先扒底牌。「存在一个参数，对所有 \(x\)」扒开，就是先最大、后最小。证明这个最小值不能再低时，再反咬一口，把「存在」写成「对任意」。</p>
             <div class="badge-group">
-                <span class="badge">四种翻译</span>
+                <span class="badge">扒底牌</span>
                 <span class="badge">量词顺序</span>
-                <span class="badge">二次绕</span>
+                <span class="badge">反咬一口</span>
             </div>
         </header>
 
@@ -94,10 +94,10 @@
             <div class="motto">\(\forall\) 是一个管所有。\(\exists\) 是至少一个。</div>
         </section>
 
-        <section class="card" data-q="四种翻译">
+        <section class="card" data-q="四句对照">
             <div class="section-header">
                 <span class="step-num">2</span>
-                <h2>四种单层翻译</h2>
+                <h2>四句对照</h2>
             </div>
             <p>恒成立、存在性，用的都是下面四句。这一页按最大、最小都取得到来写。</p>
             <div class="cmp-wrap">
@@ -267,15 +267,15 @@
             <div class="formula-block sym">$$\neg\big(\exists a\ \forall x,\ P(a,x)\big)\iff \forall a\ \exists x,\ \neg P(a,x)$$</div>
             <p>原话：存在一把钥匙，能打开所有的锁。</p>
             <p>否定：对任意一把钥匙，都存在一把锁，它打不开。</p>
-            <div class="motto">二次绕用的就是这一条。否定「存在一个好的」，得到「任意一个都不够好」。</div>
+            <div class="motto">反咬一口用的就是这一条。原话「存在一个好的」，反咬成「任意一个都不够好」。</div>
         </section>
 
-        <section class="card" data-q="第一绕">
+        <section class="card" data-q="扒底牌">
             <div class="section-header">
                 <span class="step-num">5</span>
-                <h2>第一绕：先最大，后最小</h2>
+                <h2>扒底牌：先最大，后最小</h2>
             </div>
-            <p>第一绕就是把第 2 节的翻译用两次：内层用第一种，外层用第二种。</p>
+            <p>原题写成 \(\exists \varphi\ \forall x\)，一层套一层。扒底牌就是剥两层：内层扒出最大，外层扒出最小。用的是第 2 节的前两句。</p>
             <div class="mindset-box">
                 <div class="mindset-title">题的形状</div>
                 <p>存在一个参数 \(\varphi\)，使得对任意 \(x\)，都有 \(f_{\varphi}(x)\leqslant b\)。问 \(b\) 最小能是多少？</p>
@@ -283,28 +283,28 @@
             <div class="formula-block sym">$$\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b$$</div>
             <p>外面是 \(\exists \varphi\)：允许先挑一个参数。里面是 \(\forall x\)：挑定以后，这个参数要罩住所有 \(x\)。</p>
 
-            <p class="sym-label">内层用第一种</p>
+            <p class="sym-label">先扒内层</p>
             <p>固定一个 \(\varphi\)。全体 \(x\) 都不超过 \(b\)，就是 \(b\) 至少到这个 \(\varphi\) 的最高点。最高点记作 \(M(\varphi)\)。</p>
             <div class="formula-block sym">$$\forall x,\ f_{\varphi}(x)\leqslant b \iff b\geqslant \max_{x} f_{\varphi}(x)=M(\varphi)$$</div>
 
-            <p class="sym-label">外层用第二种</p>
+            <p class="sym-label">再扒外层</p>
             <p>还允许挑 \(\varphi\)。存在一个 \(\varphi\) 使 \(M(\varphi)\leqslant b\)，就是 \(b\) 至少到这些最高点里最低的那个。</p>
             <div class="formula-block sym">$$\exists \varphi,\ M(\varphi)\leqslant b \iff b\geqslant \min_{\varphi} M(\varphi)$$</div>
             <p>要的又是最小的 \(b\)，所以</p>
             <div class="formula-block sym">$$b_{\min}=\min_{\varphi} M(\varphi)=\min_{\varphi}\max_{x} f_{\varphi}(x)$$</div>
-            <p>口诀是先对 \(x\) 取最大，再对 \(\varphi\) 取最小。内层的 \(\forall x\) 先翻成 \(\max\)，外层的 \(\exists \varphi\) 再翻成 \(\min\)。</p>
+            <p>底牌是先对 \(x\) 取最大，再对 \(\varphi\) 取最小。内层的 \(\forall x\) 扒成 \(\max\)，外层的 \(\exists \varphi\) 扒成 \(\min\)。</p>
             <div class="mindset-box">
-                <div class="mindset-title">第一绕</div>
-                <p>原题的 \(\exists \varphi\ \forall x\)，译成 \(\min_{\varphi}\max_{x}\)。允许挑一个最有利的参数，把这个参数下的全局最高点尽量压低。问最低能压到多少。</p>
+                <div class="mindset-title">扒底牌</div>
+                <p>原题的 \(\exists \varphi\ \forall x\)，底牌是 \(\min_{\varphi}\max_{x}\)。允许挑一个最有利的参数，把这个参数下的全局最高点尽量压低。问最低能压到多少。</p>
             </div>
         </section>
 
-        <section class="card" data-q="二次绕">
+        <section class="card" data-q="反咬一口">
             <div class="section-header">
                 <span class="step-num">6</span>
-                <h2>二次绕：证下界时，存在变任意</h2>
+                <h2>反咬一口：证下界时，把原话怼回去</h2>
             </div>
-            <p>第一绕只写出了 \(b_{\min}=\min_{\varphi}\max_{x} f_{\varphi}(x)\)，还没说明它等于哪个数。要说明它等于 \(B\)，用两头夹住。上界仍写「存在一个 \(\varphi\)」。下界要写成「对任意 \(\varphi\)」。这一翻叫二次绕，用的是第 4 节的否定。</p>
+            <p>扒底牌只写出了 \(b_{\min}=\min_{\varphi}\max_{x} f_{\varphi}(x)\)，还没说明它等于哪个数。要说明它等于 \(B\)，用两头夹住。上界仍写「存在一个 \(\varphi\)」。下界反咬一口：原话的「存在」，写成「对任意 \(\varphi\)」。用的是第 4 节的否定。</p>
             <div class="mindset-box">
                 <div class="mindset-title">生活里</div>
                 <p>把相位 \(\varphi\) 想成一条春游路线。地点 \(x\) 是路上某一点，函数值就是那一点的海拔。</p>
@@ -318,44 +318,11 @@
                 【存在】一条路，最高点 \(\leqslant B\)；<br>
                 【任意】一条路，最高点都 \(\geqslant B\)。<br>
                 两头夹住，\(b\) 的最小值只能是 \(B\)。</p>
-                <p><strong>二次绕在哪。</strong><br>
+                <p><strong>反咬在哪。</strong><br>
                 上界拿一条路交差，下界检查每一条路。<br>
-                把「存在一条好路」翻成「每条路都低不下去」，这一翻，就是二次绕。</p>
+                原话是「存在一条好路」。反咬一口，就成「每条路都低不下去」。</p>
             </div>
-            <div class="canvas-wrap">
-                <svg viewBox="0 0 720 420" role="img" aria-label="示意图。蓝灰虚线是海拔 B。绿路是存在的一条，最高点不超过 B。橙路是任意的一条：右边最高点等于 B，中间最高点大于 B。">
-                    <rect width="720" height="420" fill="#f7fafc"/>
-                    <circle cx="78" cy="54" r="22" fill="#f6c445"/>
-                    <g stroke="#f6c445" stroke-width="3" stroke-linecap="round">
-                        <line x1="78" y1="22" x2="78" y2="12"/>
-                        <line x1="78" y1="86" x2="78" y2="96"/>
-                        <line x1="46" y1="54" x2="36" y2="54"/>
-                        <line x1="110" y1="54" x2="120" y2="54"/>
-                        <line x1="55" y1="31" x2="48" y2="24"/>
-                        <line x1="101" y1="77" x2="108" y2="84"/>
-                        <line x1="101" y1="31" x2="108" y2="24"/>
-                        <line x1="55" y1="77" x2="48" y2="84"/>
-                    </g>
-                    <ellipse cx="168" cy="58" rx="28" ry="16" fill="#fff"/>
-                    <ellipse cx="190" cy="64" rx="22" ry="14" fill="#fff"/>
-                    <ellipse cx="148" cy="66" rx="18" ry="12" fill="#fff"/>
-                    <path d="M210 332 C 280 332, 300 78, 360 78 C 420 78, 430 332, 510 332 Z" fill="#fde7c7" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
-                    <path d="M430 332 C 490 332, 510 168, 575 168 C 640 168, 650 332, 700 332 Z" fill="#ffe8cc" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
-                    <path d="M28 332 C 80 332, 100 168, 155 168 C 210 168, 220 332, 286 332 Z" fill="#d9f3e4" stroke="#166534" stroke-width="4" stroke-linejoin="round"/>
-                    <line x1="24" y1="168" x2="696" y2="168" stroke="#475569" stroke-width="3" stroke-dasharray="8 7"/>
-                    <text x="688" y="156" text-anchor="end" fill="#475569" font-size="28" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">B</text>
-                    <circle cx="155" cy="168" r="7" fill="#166534"/>
-                    <circle cx="360" cy="78" r="7" fill="#c2410c"/>
-                    <circle cx="575" cy="168" r="7" fill="#c2410c"/>
-                    <rect x="24" y="332" width="672" height="8" fill="#86efac"/>
-                    <text x="155" y="210" text-anchor="middle" fill="#166534" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 ≤ B</text>
-                    <text x="360" y="64" text-anchor="middle" fill="#c2410c" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 &gt; B</text>
-                    <text x="575" y="148" text-anchor="middle" fill="#c2410c" font-size="22" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">最高点 = B</text>
-                    <text x="155" y="378" text-anchor="middle" fill="#166534" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">存在：这一条交差</text>
-                    <text x="500" y="378" text-anchor="middle" fill="#c2410c" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">任意：每条都低不下去</text>
-                </svg>
-                <p class="cap">绿路是存在的一条，拿出来交差。橙路是任意的一条：最高点有等于 \(B\) 的，也有大于 \(B\) 的，合起来就是不低于 \(B\)。</p>
-            </div>
+            <div data-roads></div>
             <div class="case-grid">
                 <div class="case-card">
                     <h4>上界：仍是「存在」</h4>
@@ -383,48 +350,48 @@
                 <span class="step-num">7</span>
                 <h2>连起来读一遍</h2>
             </div>
-            <p>先看两次绕各干什么，再顺着原题走一遍。</p>
+            <p>先扒底牌，看清题目在问谁。再反咬一口，把下界按住。顺着原题走一遍。</p>
             <div class="cmp-wrap">
                 <table class="cmp">
                     <thead>
                         <tr>
                             <th></th>
-                            <th>第一绕</th>
-                            <th>二次绕</th>
+                            <th>扒底牌</th>
+                            <th>反咬一口</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td class="is-label" data-label="对照">从哪到哪</td>
-                            <td data-label="第一绕">原题的量词，译成最值</td>
-                            <td data-label="二次绕">证下界时，把量词翻过来</td>
+                            <td data-label="扒底牌">两层量词扒开，底牌是先最大后最小</td>
+                            <td data-label="反咬一口">证下界时，把原话反咬回去</td>
                         </tr>
                         <tr>
                             <td class="is-label" data-label="对照">写法</td>
-                            <td class="is-sym" data-label="第一绕">\(\exists\varphi\ \forall x \to \min_{\varphi}\max_{x}\)</td>
-                            <td class="is-sym" data-label="二次绕">\(\exists\varphi \to \forall\varphi\ \exists x\)</td>
+                            <td class="is-sym" data-label="扒底牌">\(\exists\varphi\ \forall x \to \min_{\varphi}\max_{x}\)</td>
+                            <td class="is-sym" data-label="反咬一口">\(\exists\varphi \to \forall\varphi\ \exists x\)</td>
                         </tr>
                         <tr>
                             <td class="is-label" data-label="对照">依据</td>
-                            <td data-label="第一绕">第 2 节四种翻译</td>
-                            <td data-label="二次绕">第 4 节否定规则</td>
+                            <td data-label="扒底牌">第 2 节四句对照</td>
+                            <td data-label="反咬一口">第 4 节否定规则</td>
                         </tr>
                         <tr>
                             <td class="is-label" data-label="对照">大白话</td>
-                            <td class="is-words" data-label="第一绕">允许挑最有利的参数，压低最高点</td>
-                            <td class="is-words" data-label="二次绕">任意参数都不够好，每个都能顶上去</td>
+                            <td class="is-words" data-label="扒底牌">允许挑最有利的参数，压低最高点</td>
+                            <td class="is-words" data-label="反咬一口">任意参数都不够好，每个都能顶上去</td>
                         </tr>
                         <tr>
                             <td class="is-label" data-label="对照">用在哪</td>
-                            <td data-label="第一绕">翻译原题</td>
-                            <td data-label="二次绕">证下界</td>
+                            <td data-label="扒底牌">看清题目在问谁</td>
+                            <td data-label="反咬一口">证下界</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <div class="matryoshka-box translate-block">
                 <div class="matryoshka-title">全过程</div>
-                <p class="translate-lead">原题先译成最值，再分上下两头夹住。</p>
+                <p class="translate-lead">原题先扒出底牌，再分上下两头夹住。</p>
                 <div class="translate-wrap">
                     <table class="translate-table">
                         <thead>
@@ -441,12 +408,12 @@
                                 <td data-label="写法">\(\exists \varphi\ \forall x,\ f\leqslant b\)</td>
                             </tr>
                             <tr>
-                                <td data-label="阶段">内层 · 第一种</td>
+                                <td data-label="阶段">先扒内层</td>
                                 <td data-label="大白话">固定 \(\varphi\)，\(b\) 至少到这个最高点</td>
                                 <td data-label="写法">\(b\geqslant \max_{x} f = M(\varphi)\)</td>
                             </tr>
                             <tr>
-                                <td data-label="阶段">第一绕 · 第二种</td>
+                                <td data-label="阶段">扒底牌</td>
                                 <td data-label="大白话">再挑使最高点最低的 \(\varphi\)</td>
                                 <td data-label="写法">\(b_{\min}=\min_{\varphi}\max_{x} f\)</td>
                             </tr>
@@ -456,7 +423,7 @@
                                 <td data-label="写法">\(\exists \varphi,\ M(\varphi)\leqslant B\)</td>
                             </tr>
                             <tr>
-                                <td data-label="阶段">二次绕</td>
+                                <td data-label="阶段">反咬一口</td>
                                 <td data-label="大白话">任意 \(\varphi\) 都有一个 \(x\) 顶到 \(B\)</td>
                                 <td data-label="写法">\(\forall \varphi\ \exists x,\ f\geqslant B\)</td>
                             </tr>
@@ -469,9 +436,10 @@
                     </table>
                 </div>
             </div>
-            <div class="motto">量词顺序不能换：\(\exists\ \forall\) 是一个管所有，\(\forall\ \exists\) 是每个配一个。否定时量词互换。二次绕就是证下界时，把「存在好参数」翻成「任意参数都不够好」。</div>
+            <div class="motto">量词顺序不能换：\(\exists\ \forall\) 是一个管所有，\(\forall\ \exists\) 是每个配一个。否定时量词互换。先扒底牌，看清题目问的是先最大、后最小。再反咬一口，把「存在一个好参数」怼回去：任意参数都不够好，每个都能揪出一个 \(x\) 顶上去。</div>
         </section>
     </div>
+    <script src="../js/roads-figure.js?v=1"></script>
     <script src="../js/site.js?v=11"></script>
 </body>
 </html>

@@ -103,6 +103,13 @@
         [].slice.call(box.querySelectorAll("script, .interactive-panel")).forEach(function (node) {
             node.remove();
         });
+        if (window.RoadsFigure) {
+            [].slice.call(box.querySelectorAll("[data-roads]")).forEach(function (node) {
+                var holder = doc.createElement("div");
+                holder.innerHTML = window.RoadsFigure.html();
+                node.replaceWith.apply(node, [].slice.call(holder.childNodes));
+            });
+        }
         return "<article class=\"lecture-part\">" + box.innerHTML + "</article>";
     }
 

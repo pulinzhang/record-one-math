@@ -89,9 +89,14 @@
                 <h2>先看叠加，再看两个角锁在一起</h2>
             </div>
             <p>式子里有 \(\cos x\) 和 \(\cos 5x\)。5 让第二个角跑得是第一个的五倍。</p>
+            <p>试卷上没有电磁学的字。把它看成同一处的两列电磁波，或电路里的两个正弦电压，高中的算法一样：叠在一起，就是各自的电场（或电压）相加。慢的那列振幅是 5。快的那列振幅是 1，频率是慢的五倍，叫五次谐波，还带初相位 \(\varphi\)。减号表示快的这列先翻到反方向再相加。翻向就是相位加上 \(\pi\)：\(-\cos\alpha=\cos(\alpha+\pi)\)。\(x\) 是时刻。初相位只定一次，定了以后快波跟着走，不能每个时刻再单独拧。</p>
+            <p>5 和 5 是同一个数。慢角是 \(x\)，快角是 \(5x\)。两角凑成 \(180^\circ\) 的时刻一眼就有：\(x+5x=\pi\)，即 \(x=\dfrac{\pi}{6}\)。快角这时是 \(150^\circ\)，\(\cos 5x=-\cos x\)。减号把快波翻回同一边，两列在这一时刻同向叠上。余弦是 \(\dfrac{\sqrt{3}}{2}\)，总电场是</p>
+            <div class="formula-block">$$(5+1)\cdot\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
+            <p>两列一起拉满是 \(5+1=6\)，要等初相位把两边同时送到满幅。上面这一下余弦停在 \(\dfrac{\sqrt{3}}{2}\)，高度就是 \(3\sqrt{3}\)。</p>
+            <p>初相位只改快波的起步。起步定了，快波跟着时刻走，两个角仍按 5 倍锁着。慢波还高的那一段里，快波总有一次摆到同一边。换任何初相位，最高处都不低于 \(3\sqrt{3}\)，有的相位还会更高。</p>
+            <p>看见这一下，三问都只是把它写下来。第（1）问算出 \(3\sqrt{3}\)。第（2）问说明那一段窗口里快波躲不开。第（3）问就是换起步，最高处仍不低于这条线。</p>
             <p>第（3）问把第二个角的起步改成 \(\varphi\)。\(\varphi\) 也写成 \(\phi\)，是希腊字母 Phi 的小写，读作「fai」，表示快波的起始位置。\(5x+\varphi=5\left(x+\dfrac{\varphi}{5}\right)\)。相对 \(\cos 5x\)，\(\varphi&gt;0\) 时图像向左平移 \(\dfrac{\varphi}{5}\)，\(\varphi&lt;0\) 时向右平移 \(\dfrac{|\varphi|}{5}\)。</p>
             <p>第（2）问的 \(\theta\) 读作「西塔」。窗口是 \([a-\theta,a+\theta]\)，所以 \(\theta\) 是窗口的半宽。</p>
-            <p>试卷上没有电磁学的字。把它看成同一处的两列电磁波，或电路里的两个正弦电压，高中的算法一样：叠在一起，就是各自的电场（或电压）相加。慢的那列振幅是 5。快的那列振幅是 1，频率是慢的五倍，叫五次谐波，还带初相位 \(\varphi\)。减号表示快的这列先翻到反方向再相加。翻向就是相位加上 \(\pi\)：\(-\cos\alpha=\cos(\alpha+\pi)\)。\(x\) 是时刻。初相位只定一次，定了以后快波跟着走，不能每个时刻再单独拧。</p>
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>三问是一道题，不能拆开单独做。第（1）问告诉该找什么，第（2）问告诉为什么一定找得到，第（3）问把两者接上。</p>
@@ -105,8 +110,8 @@
                 <p>暗号是 \(\cos 5x\) 和「存在 \(\varphi\)，对所有 \(x\)」：5 倍把两个角锁在一起，存在相位是先挑一个起步，对所有 \(x\) 是挑定以后不许再改。</p>
             </div>
             <p>「存在 \(\varphi\)，对任意 \(x\)」是先挑一个相位，再要求所有时刻都过关。换成「对任意 \(x\)，存在 \(\varphi\)」，每个时刻可以另配一个相位。顺序一换，快波就能在需要的时刻单独拧到最合适，那是这道题的坑。</p>
-            <p>第（3）问分两头。上界是找一个相位，使最高处不超过某个数，这一头用第（1）问。下界是证明任何相位都下不去这个数：把「存在」翻成「任意」，这一步叫二次绕，用第（2）问。</p>
-            <p>量词怎么读，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签，这道题留在原处。</p>
+            <p>第（3）问分两头。上界是找一个相位，使最高处不超过某个数，这一头用第（1）问。下界要证任何相位都下不去这个数。原话是「存在一个好相位」，反咬一口，就成「任意相位都能揪出一个时刻顶上去」。这一口用第（2）问。</p>
+            <p>量词怎么读，写在 <a href="../../方法/量词顺序与反咬一口.html" target="_blank" rel="noopener noreferrer">量词顺序与反咬一口</a>。点开是新页签，这道题留在原处。</p>
             <div class="case-grid">
                 <div class="case-card">
                     <h4>考点一：五倍角</h4>
@@ -323,7 +328,7 @@
             <div class="mindset-box">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>允许先挑一个相位，挑定后每一个实数 \(x\) 都要不超过 \(b\)，求 \(b\) 的最小值。量词是先 \(\exists\varphi\)，后 \(\forall x\)。</p>
-                <p>上界和原题同向：存在就取一个相位，用第（1）问。下界把存在翻成任意，用第（2）问。这一翻是二次绕。</p>
+                <p>上界和原题同向：存在就取一个相位，用第（1）问。下界反咬一口：原话的「存在一个好相位」，变成「任意相位都能揪出一个时刻顶上去」，用第（2）问。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -333,6 +338,8 @@
                 <div class="mindset-title">如何与出题人对暗号？</div>
                 <p>暗号是「存在 \(\varphi\)」：先挑一个相位就能盖住。不能再低时，这句话要翻成「任意 \(\varphi\)」。</p>
             </div>
+            <p>相位是一条路，总电场是海拔。上界找一条绿路交差，下界看每一条橙路。</p>
+            <div data-roads></div>
             <div class="solution-step">
                 <h3>上界：取 \(\varphi=0\)，用第（1）问</h3>
                 <p>记 \(g_{\varphi}(x)=5\cos x-\cos(5x+\varphi)\)。原题是 \(\exists\varphi\ \forall x,\ g_{\varphi}(x)\leqslant b\)。存在就取一个相位。</p>
@@ -346,8 +353,8 @@
                 <p>这段比第（1）问的最大值更低。所以对任意实数 \(x\)，都有 \(f(x)\leqslant 3\sqrt{3}\)。等号在 \(x=\dfrac{\pi}{6}\) 取到。</p>
                 <div class="formula-block">$$\exists\varphi\ \forall x,\quad g_{\varphi}(x)\leqslant 3\sqrt{3}.$$</div>
                 <p>存在这样一个相位，罩住所有时刻。于是 \(b_{\min}\leqslant 3\sqrt{3}\)。</p>
-                <h3>下界：二次绕，用第（2）问</h3>
-                <p>要证不能再低，就是要证每一个相位都有一个时刻把高度顶到 \(3\sqrt{3}\)。原题的「存在一个好相位」翻成「任意相位都不够好」：</p>
+                <h3>下界：反咬一口，用第（2）问</h3>
+                <p>要证不能再低，就把原话反咬一口：每一个相位都有一个时刻把高度顶到 \(3\sqrt{3}\)。</p>
                 <div class="formula-block">$$\forall\varphi\ \exists x,\quad g_{\varphi}(x)\geqslant 3\sqrt{3}.$$</div>
                 <p>固定任意 \(\varphi\)，把减号吸进相位：</p>
                 <div class="formula-block">$$g_{\varphi}(x)=5\cos x+\cos(5x+\varphi+\pi).$$</div>
@@ -359,10 +366,10 @@
                 <div class="formula-block">$$5\cos x+\cos t\geqslant\dfrac{5\sqrt{3}}{2}+\dfrac{\sqrt{3}}{2}=3\sqrt{3}.$$</div>
                 <p>所以对任意 \(\varphi\)，都存在 \(x\) 使 \(g_{\varphi}(x)\geqslant 3\sqrt{3}\)。若某个 \(b&lt;3\sqrt{3}\) 仍然可行，就存在一个 \(\varphi\)，使所有 \(x\) 都有 \(g_{\varphi}(x)\leqslant b&lt;3\sqrt{3}\)。这个 \(\varphi\) 上找不到不低于 \(3\sqrt{3}\) 的点，与上面那句矛盾。因此 \(b_{\min}\geqslant 3\sqrt{3}\)。</p>
                 <h3>两头是同一个数</h3>
-                <p>上界取 \(\varphi=0\)，第（1）问给出 \(b_{\min}\leqslant 3\sqrt{3}\)。下界做二次绕，第（2）问给出 \(b_{\min}\geqslant 3\sqrt{3}\)。所以 \(b_{\min}=3\sqrt{3}\)。</p>
+                <p>上界取 \(\varphi=0\)，第（1）问给出 \(b_{\min}\leqslant 3\sqrt{3}\)。下界反咬一口，第（2）问给出 \(b_{\min}\geqslant 3\sqrt{3}\)。所以 \(b_{\min}=3\sqrt{3}\)。</p>
             </div>
             <div class="link-note">
-                <p>量词顺序、第一绕和二次绕，写在 <a href="../../方法/量词顺序与二次绕.html" target="_blank" rel="noopener noreferrer">量词顺序与二次绕</a>。点开是新页签。</p>
+                <p>量词顺序、扒底牌和反咬一口，写在 <a href="../../方法/量词顺序与反咬一口.html" target="_blank" rel="noopener noreferrer">量词顺序与反咬一口</a>。点开是新页签。</p>
             </div>
             <div class="result-box">
                 <p>\(b\) 的最小值是 \(3\sqrt{3}\)，在 \(\varphi=2k\pi\)（\(k\in\mathbb{Z}\)）时取到。</p>
@@ -1016,6 +1023,7 @@
             start.then(function () { current = null; render(); }).catch(function () { render(); });
         })();
     </script>
+    <script src="../../js/roads-figure.js?v=1"></script>
     <script src="../../js/site.js?v=11"></script>
 </body>
 </html>
