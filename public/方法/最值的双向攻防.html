@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../css/site.css?v=16">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
+    <title>最值的双向攻防 · 记一数学</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印</button>
+            <a class="home-link" href="../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">方法</span>
+            <div class="now-text" id="nowText">压低最高点，是先最大后最小。抬高最低点，是先最小后最大。两类分开写。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">方法</div>
+            <h1>Max-Min / Min-Max：最值问题的双向攻防</h1>
+            <p>先对 \(x\) 取最大、再对 \(\varphi\) 取最小，写成 \(\min_{\varphi}\max_{x}\)。先对 \(x\) 取最小、再对 \(\varphi\) 取最大，写成 \(\max_{\varphi}\min_{x}\)。</p>
+            <p>一类把最高海拔压到最低。一类把最低海拔抬到最高。两类分开写，不套同一句口号。</p>
+            <div class="badge-group">
+                <span class="badge">先最大后最小</span>
+                <span class="badge">先最小后最大</span>
+            </div>
+        </header>
+
+        <section class="card" data-q="两类分开">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>两类题，分开写</h2>
+            </div>
+            <p>相位 \(\varphi\) 是一条路。地点 \(x\) 是路上一点，函数值是海拔。两类都是：先选定一条路，再看这条路上的所有点。</p>
+            <p>\(\varphi\) 和 \(x\) 都在非空集合中取值。每个 \(\varphi\) 关于 \(x\) 的最大或最小，都要在所讨论的范围上取得到。取出来的那些值，还要再取得最小或最大。高中常见的是闭区间上的连续函数。</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>压低最高点</h4>
+                    <p>存在一条路，全程海拔都不超过 \(b\)。问 \(b\) 最小能是多少。</p>
+                    <div class="formula-block sym">$$\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b$$</div>
+                </div>
+                <div class="case-card">
+                    <h4>抬高最低点</h4>
+                    <p>存在一条路，全程海拔都不低于 \(b\)。问 \(b\) 最大能是多少。</p>
+                    <div class="formula-block sym">$$\exists \varphi\ \forall x,\ f_{\varphi}(x)\geqslant b$$</div>
+                </div>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">不等号一换，盯的点就换</div>
+                <p>内层都是「对任意 \(x\)」。不超过，盯这条路的最高点。不低于，盯这条路的最低点。不能把压低最高点的式子用到抬高最低点上。</p>
+            </div>
+        </section>
+
+        <section class="card" data-q="压低最高点">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>压低最高点：先最大，后最小</h2>
+            </div>
+            <p>这一节只写 \(\leqslant b\)。要的是最小的 \(b\)。</p>
+
+            <p class="sym-label">先扒内层</p>
+            <p>固定一条路 \(\varphi\)。全程不超过 \(b\)，就是 \(b\) 至少到这条路的最高点。最高点记作 \(M(\varphi)\)。它要取得到。</p>
+            <div class="formula-block sym">$$\forall x,\ f_{\varphi}(x)\leqslant b \iff b\geqslant \max_{x} f_{\varphi}(x)=M(\varphi)$$</div>
+
+            <p class="sym-label">再扒外层</p>
+            <p>还允许挑路。存在一条路，最高点不超过 \(b\)，就是 \(b\) 至少到这些最高点里最低的那个。这些最高点组成新函数 \(M(\varphi)\)，它还要取得最小值。允许的 \(\varphi\) 组成非空集合。</p>
+            <div class="formula-block sym">$$\exists \varphi,\ M(\varphi)\leqslant b \iff b\geqslant \min_{\varphi} M(\varphi)$$</div>
+            <p>最小的可行 \(b\) 就是这个最低的最高点。</p>
+            <div class="formula-block sym">$$b_{\min}=\min_{\varphi} M(\varphi)=\min_{\varphi}\max_{x} f_{\varphi}(x)$$</div>
+
+            <p class="sym-label">上界：找出一条路</p>
+            <p>找出一条路，最高点不超过 \(B\)。这条路全程不超过 \(B\)，所以 \(B\) 可行。要的是最小的 \(b\)，它就不会高于 \(B\)。</p>
+            <div class="formula-block sym">$$\exists \varphi,\ M(\varphi)\leqslant B \implies b_{\min}\leqslant B$$</div>
+
+            <p class="sym-label">下界：每条路都顶到 \(B\)</p>
+            <p>把「全程不超过 \(B\)」整句否定，得到的是某处严格高于 \(B\)。证这个最小值的下界不是这一下。要证的是：换任何一条路，总有一处海拔至少到 \(B\)。山尖等于 \(B\)，或者某处高于 \(B\)，都算顶到。</p>
+            <div class="formula-block sym">$$\forall \varphi\ \exists x,\ f_{\varphi}(x)\geqslant B$$</div>
+            <p>任取一个可行的 \(b\)。可行就是存在一条路，全程不超过 \(b\)。</p>
+            <div class="formula-block sym">$$\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b$$</div>
+            <p>就取这条路。下界说它也有一处至少到 \(B\)。这一处同时满足两头：</p>
+            <div class="formula-block sym">$$B\leqslant f_{\varphi}(x)\leqslant b$$</div>
+            <p>所以 \(b\geqslant B\)。任何可行的 \(b\) 都不低于 \(B\)，于是 \(b_{\min}\geqslant B\)。</p>
+            <p>上界和下界是同一个 \(B\) 时，</p>
+            <div class="formula-block sym">$$b_{\min}=B$$</div>
+            <div class="motto">每个参数的最高点里，挑最矮的那个。</div>
+        </section>
+
+        <section class="card" data-q="抬高最低点">
+            <div class="section-header">
+                <span class="step-num">3</span>
+                <h2>抬高最低点：先最小，后最大</h2>
+            </div>
+            <p>这一节只写 \(\geqslant b\)。问法换成：全程都不低于 \(b\)，这个 \(b\) 最大能是多少。要的是最大的 \(b\)。</p>
+            <p>每个 \(\varphi\) 先取得关于 \(x\) 的最小值，记作 \(m(\varphi)\)。这些最小值再取得最大值。允许的 \(\varphi\) 仍是非空集合。</p>
+            <div class="formula-block sym">$$\forall x,\ f_{\varphi}(x)\geqslant b \iff b\leqslant \min_{x} f_{\varphi}(x)=m(\varphi)$$</div>
+            <div class="formula-block sym">$$\exists \varphi,\ m(\varphi)\geqslant b \iff b\leqslant \max_{\varphi} m(\varphi)$$</div>
+            <div class="formula-block sym">$$b_{\max}=\max_{\varphi} m(\varphi)=\max_{\varphi}\min_{x} f_{\varphi}(x)$$</div>
+            <p>找出一条路，最低点不低于 \(B\)。\(B\) 可行，所以这个最大值至少到 \(B\)。</p>
+            <div class="formula-block sym">$$\exists \varphi,\ m(\varphi)\geqslant B \implies b_{\max}\geqslant B$$</div>
+            <p>把「全程不低于 \(B\)」整句否定，得到的是某处严格低于 \(B\)。证这个最大值的上界不是这一下。要证的是每条路都有一处至多到 \(B\)。最低点等于 \(B\)，或某处低于 \(B\)，都算。</p>
+            <div class="formula-block sym">$$\forall \varphi\ \exists x,\ f_{\varphi}(x)\leqslant B$$</div>
+            <p>任取可行的 \(b\)，取出那条全程不低于 \(b\) 的路。它仍有一处 \(f_{\varphi}(x)\leqslant B\)，于是 \(b\leqslant f_{\varphi}(x)\leqslant B\)。所以 \(b\leqslant B\)，\(b_{\max}\leqslant B\)。</p>
+            <p>两头是同一个 \(B\) 时，\(b_{\max}=B\)。</p>
+            <div class="motto">每个参数的最低点里，挑最高的那个。</div>
+        </section>
+
+        <section class="card" data-q="并排记住">
+            <div class="section-header">
+                <span class="step-num">4</span>
+                <h2>记的时候再并排</h2>
+            </div>
+            <p>推导已经分开写完。下面只留两行结果。</p>
+            <div class="cmp-wrap">
+                <table class="cmp">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>压低最高点</th>
+                            <th>抬高最低点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="is-label" data-label="对照">原题</td>
+                            <td class="is-sym" data-label="压低最高点">\(\exists \varphi\ \forall x,\ f_{\varphi}(x)\leqslant b\)</td>
+                            <td class="is-sym" data-label="抬高最低点">\(\exists \varphi\ \forall x,\ f_{\varphi}(x)\geqslant b\)</td>
+                        </tr>
+                        <tr>
+                            <td class="is-label" data-label="对照">底牌</td>
+                            <td class="is-sym" data-label="压低最高点">\(b_{\min}=\min_{\varphi}\max_{x} f_{\varphi}(x)\)</td>
+                            <td class="is-sym" data-label="抬高最低点">\(b_{\max}=\max_{\varphi}\min_{x} f_{\varphi}(x)\)</td>
+                        </tr>
+                        <tr>
+                            <td class="is-label" data-label="对照">交差</td>
+                            <td class="is-sym" data-label="压低最高点">\(\exists \varphi,\ M(\varphi)\leqslant B\)</td>
+                            <td class="is-sym" data-label="抬高最低点">\(\exists \varphi,\ m(\varphi)\geqslant B\)</td>
+                        </tr>
+                        <tr>
+                            <td class="is-label" data-label="对照">按住</td>
+                            <td class="is-sym" data-label="压低最高点">\(\forall \varphi\ \exists x,\ f_{\varphi}(x)\geqslant B\)</td>
+                            <td class="is-sym" data-label="抬高最低点">\(\forall \varphi\ \exists x,\ f_{\varphi}(x)\leqslant B\)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>量词怎么换、否定怎么写，有兴趣就看看 <a href="量词顺序与反咬一口.html">量词顺序与反咬一口</a>。</p>
+            <div class="motto">先最大后最小，是把最高点压低。先最小后最大，是把最低点抬高。</div>
+        </section>
+    </div>
+    <script src="../js/site.js?v=11"></script>
+</body>
+</html>
