@@ -32,7 +32,7 @@
         + '<text x="155" y="378" text-anchor="middle" fill="#166534" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">存在：这一条交差</text>'
         + '<text x="500" y="378" text-anchor="middle" fill="#c2410c" font-size="24" font-weight="700" font-family="Microsoft YaHei, PingFang SC, sans-serif">任意：每条都低不下去</text>'
         + '</svg>'
-        + '<p class="cap">绿路是存在的一条，拿出来交差。橙路是任意的一条：最高点有等于 \\(B\\) 的，也有大于 \\(B\\) 的，合起来就是不低于 \\(B\\)。</p>'
+        + '<p class="cap">绿路是存在的一条，拿出来交差。橙路是任意的一条：山尖蹭一下 \\(B\\)，或者半路冲过 \\(B\\)，都是路过顶了一下。这一下就让这条路没法全程压在 \\(B\\) 下面。</p>'
         + '</div>';
 
     function mount() {
