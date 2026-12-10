@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高一数学练习：函数与代数的同构</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+    (function () {
+      var sources = [
+        '../../vendor/tex-svg.js?v=1',
+        'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+        'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+      ];
+      function load(i) {
+        if (i >= sources.length) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = sources[i];
+        s.onload = function () {
+          if (!window.MathJax || !window.MathJax.version) load(i + 1);
+        };
+        s.onerror = function () { load(i + 1); };
+        document.head.appendChild(s);
+      }
+      load(0);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 600; color: #0f172a; }
+    .prop-list { margin: 10px 0 18px; padding-left: 22px; }
+    .prop-list li { margin-bottom: 6px; }
+    .problem-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 18px;
+    }
+    .problem-box .label {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .board-wrapper {
+      margin: 22px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #jxgbox {
+      width: min(100%, 740px);
+      aspect-ratio: 370 / 230;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    #factbox {
+      width: min(100%, 560px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .fact-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 4px 0 0;
+    }
+    .fact-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 16px 4px;
+      border-top: 3px solid #0f766e;
+    }
+    .fact-item.exp { border-top-color: #c2410c; }
+    .fact-item p {
+      margin: 0 0 8px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .fact-item .mjx-container[display="true"] { margin: 0.1em 0 0.25em !important; }
+    .board-caption {
+      width: min(100%, 740px);
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .legend {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .legend li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.55;
+    }
+    .swatch {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 0;
+      margin-top: 0.7em;
+      border-top-width: 3px;
+      border-top-style: dashed;
+    }
+    .swatch.green { border-top-color: #0f766e; }
+    .swatch.purple { border-top-color: #7c3aed; }
+    .swatch.orange { border-top-color: #c2410c; }
+    .explore-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+    }
+    .explore-panel.show { display: block; }
+    .explore-lead { margin: 0 0 10px; font-weight: 700; }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    #tValDisplay {
+      flex: 0 0 auto;
+      min-width: 7.5em;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--accent);
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    .readout-item {
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccfbf1;
+      line-height: 1.45;
+    }
+    .readout-item.wide { grid-column: 1 / -1; }
+    .readout-item strong { font-variant-numeric: tabular-nums; }
+    .checkbox-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    details {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2px 0;
+    }
+    details summary:hover { color: var(--primary); }
+    details .content {
+      margin-top: 12px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-color);
+      color: #334155;
+    }
+    .content p { margin: 0 0 0.75em; }
+    .content .mjx-container[display="true"] { margin: 0.15em 0 0.85em !important; }
+    .content .subhead { margin: 1.35em 0 0.4em; }
+    .note-box p:last-child { margin-bottom: 0; }
+    .problem-box p { margin: 0 0 0.35em; }
+    .problem-box .mjx-container[display="true"] { margin: 0.2em 0 0.7em !important; }
+    .step {
+      margin: 16px 0;
+      padding: 12px 14px 4px;
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+    .step-title { font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+    .subhead { font-weight: 700; color: #0f172a; margin: 0 0 6px; }
+    .note-box {
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+    .back-home { color: var(--text-muted); font-size: 0.9rem; text-decoration: none; }
+    .back-home:hover { color: var(--primary); }
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 48px; }
+      .card { padding: 18px 14px; }
+      h1 { font-size: 1.28rem; }
+      .readout-grid { grid-template-columns: 1fr; }
+      .fact-pair { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar, .explore-panel, .no-print { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .step { background: transparent; padding: 0; }
+      #jxgbox { border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar no-print">
+      <span class="badge">高一练习 · 函数与代数的同构</span>
+      <div class="btn-group">
+        <a class="back-home" href="../../assistant.html">返回练习目录</a>
+        <button id="btnToggleExplore" type="button">看 \(y=h\)</button>
+        <button type="button" onclick="window.print()">打印纸质讲义</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>高一数学练习：函数与代数的同构</h1>
+      <p>已知函数</p>
+      $$f(x) = x(1 - \ln x)$$
+      <p>$\ln x$ 是以 $e \approx 2.718$ 为底的对数。图像如下。</p>
+      <ol class="prop-list">
+        <li>定义域为 $(0, +\infty)$；</li>
+        <li>函数在区间 $(0, 1)$ 上单调递增，在区间 $(1, +\infty)$ 上单调递减；</li>
+        <li>函数图像经过 $(1, 1)$ 和 $(e, 0)$ 两点，且当 $x \to 0^+$ 时，$f(x) \to 0$。</li>
+      </ol>
+
+      <div class="board-wrapper">
+        <div id="jxgbox"></div>
+        <div class="board-caption">
+          <ul class="legend">
+            <li><span class="swatch green"></span><span>绿线 $y=x$，曲线在上方。</span></li>
+            <li><span class="swatch purple"></span><span>紫线连接 $(1,1)$ 与 $(e,0)$，曲线在上方。</span></li>
+            <li><span class="swatch orange"></span><span>橙线 $y=2-x$，与 $y=x$ 关于 $x=1$ 对称。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="explore-panel no-print" id="explorePanel">
+        <div class="slider-row">
+          <span id="tValDisplay">h = 0.55</span>
+          <input type="range" id="tSlider" min="0.05" max="0.95" step="0.01" value="0.55" />
+        </div>
+        <div class="readout-grid">
+          <div class="readout-item">$x_1 \approx$ <strong id="valX1">-</strong></div>
+          <div class="readout-item">$x_2 \approx$ <strong id="valX2">-</strong></div>
+          <div class="readout-item">$x_1+x_2 \approx$ <strong id="valSum" style="color:#0f766e;">-</strong></div>
+        </div>
+      </div>
+
+      <div class="problem-box">
+        <span class="label">【问题】</span>
+        <p>设两个不相等的正数 $a$、$b$ 满足</p>
+        $$b\ln a - a\ln b = a - b$$
+        <p>求证</p>
+        $$2 < \frac{1}{a} + \frac{1}{b} < e$$
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <h2>提示与解析</h2>
+
+      <details>
+        <summary>提示</summary>
+        <div class="content">
+          <p>点「看 $y=h$」。水平线和曲线有两个交点，左边 $x_1$，右边 $x_2$。</p>
+          <p>要证的和就是 $x_1+x_2$。右边这段往下走，高度高的点更靠左。</p>
+        </div>
+      </details>
+
+      <details id="solutionDetails">
+        <summary>解析</summary>
+        <div class="content">
+          <div class="step">
+            <div class="step-title">1. 条件写成 $f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)$</div>
+            <p>已知</p>
+            $$b\ln a-a\ln b=a-b$$
+            <p>两边除以正数 $ab$：</p>
+            $$\frac{\ln a}{a}-\frac{\ln b}{b}=\frac{1}{b}-\frac{1}{a}$$
+            <p>两边加上 $\dfrac{\ln b}{b}+\dfrac{1}{a}$：</p>
+            $$\frac{1+\ln a}{a}=\frac{1+\ln b}{b}$$
+            <p>$\ln\dfrac{1}{a}=-\ln a$，所以 $1+\ln a=1-\ln\dfrac{1}{a}$。左边就是</p>
+            $$\frac{1}{a}\!\left(1-\ln\frac{1}{a}\right)=f\!\left(\frac{1}{a}\right)$$
+            <p>右边同样是 $f\!\left(\dfrac{1}{b}\right)$。因此</p>
+            $$f\!\left(\frac{1}{a}\right)=f\!\left(\frac{1}{b}\right)$$
+          </div>
+          <div class="step">
+            <div class="step-title">2. 在图上标出这两个点</div>
+            <p>记 $x_1=\dfrac{1}{a}$，$x_2=\dfrac{1}{b}$，设 $x_1&lt;x_2$。上面就是 $f(x_1)=f(x_2)$。</p>
+            <p>这个相同的高度记为 $h$，水平线是 $y=h$。</p>
+            <p>看图：曲线先升到 $(1,1)$，再降到 $(e,0)$。$0$ 和 $1$ 之间的高度，上升碰一次，下降碰一次。所以</p>
+            $$0&lt;x_1&lt;1&lt;x_2&lt;e,\qquad 0&lt;h&lt;1$$
+            <p>要证的就是 $2&lt;x_1+x_2&lt;e$。</p>
+          </div>
+          <div class="step">
+            <div class="step-title">3. 右边在下降，比高度</div>
+            <p>$x_2$ 在下降的那一段。高度更高的点更靠左。</p>
+            <p>$2-x_1$ 是 $x_1$ 关于 $1$ 的对称点，在 $1$ 和 $2$ 之间。橙线 $y=2-x$ 就是这条对称。</p>
+            <p>对称点处若比 $h$ 高，它就在 $x_2$ 左边，于是 $x_2&gt;2-x_1$，和大于 $2$。所以大于 $2$，就是要证</p>
+            $$f(2-x_1)&gt;h$$
+            <p>$e-x_1$ 也在 $1$ 和 $e$ 之间（因为 $e&gt;2$，$x_1$ 在 $0$ 和 $1$ 之间）。</p>
+            <p>它若比 $h$ 低，就在 $x_2$ 右边，于是 $x_2&lt;e-x_1$，和小于 $e$。所以小于 $e$，就是要证</p>
+            $$f(e-x_1)&lt;h$$
+          </div>
+          <div class="step">
+            <div class="step-title">4. 证明 $x_1+x_2&lt;e$</div>
+            <p>把 $x_1$ 写成 $x$，$0&lt;x&lt;1$。先看左边，再看 $e-x$ 处。</p>
+            <p>$x&lt;1$，所以 $\ln x&lt;\ln 1=0$，于是 $1-\ln x&gt;1$，</p>
+            $$f(x)=x(1-\ln x)&gt;x$$
+            <p>图上就是曲线在绿线 $y=x$ 的上方。</p>
+            <p>再看 $e-x$。因为 $\ln e=1$，</p>
+            $$1-\ln(e-x)=\ln e-\ln(e-x)=\ln\frac{e}{e-x}$$
+            <p>所以</p>
+            $$f(e-x)=(e-x)\ln\frac{e}{e-x}$$
+            <p>$\dfrac{e}{e-x}&gt;1$。小知识用在这个数上：</p>
+            $$\ln\frac{e}{e-x}&lt;\frac{e}{e-x}-1=\frac{x}{e-x}$$
+            <p>两边乘正数 $e-x$：</p>
+            $$f(e-x)&lt;x$$
+            <p>因此 $f(x)&gt;x&gt;f(e-x)$。取 $x=x_1$，得到 $f(e-x_1)&lt;h$。</p>
+            <p>$e-x_1$ 在下降段上，高度比 $h$ 低，所以在 $x_2$ 右边：$x_1+x_2&lt;e$。</p>
+          </div>
+          <div class="note-box">
+            <p>所以 $\dfrac{1}{a}+\dfrac{1}{b}&lt;e$。</p>
+            <p>大于 $2$ 还差一句：对称点的高度比 $h$ 高，也就是 $f(2-x_1)&gt;h$。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>小知识</h2>
+      <p>这两条记在同一张图上。曲线和直线只碰一次，其余地方曲线一直在直线的同一侧。</p>
+      <div class="fact-pair">
+        <div class="fact-item exp">
+          $$e^x \ge x+1$$
+          <p>在直线 $y=x+1$ 上方。<br>只在 $(0,1)$ 碰到。</p>
+        </div>
+        <div class="fact-item">
+          $$\ln x \le x-1$$
+          <p>在直线 $y=x-1$ 下方。<br>只在 $(1,0)$ 碰到。</p>
+        </div>
+      </div>
+      <div class="board-wrapper">
+        <div id="factbox"></div>
+      </div>
+      <p>橙的一条和绿的一条关于直线 $y=x$ 对称，是同一个不等式。等号只在碰到的那一点取到。</p>
+      <p>$x\neq 0$ 时 $e^x&gt;x+1$；$x\neq 1$ 时 $\ln x&lt;x-1$。</p>
+      <p>把 $x$ 换成 $1+t$，就是 $\ln(1+t)&lt;t$。</p>
+    </div>
+  </div>
+
+  <script src="../../js/jsxgraphcore.js?v=1"></script>
+  <script>
+    var E = Math.E;
+    var board = null;
+    var exploreActive = false;
+    var currentT = 0.55;
+    var roots = [0.2, 2];
+    var horizLine, horizLabel, ptLeft, ptRight, ptLineL, ptSym, ptChord, ptBound, ptOnCurve, segBound, segL, segR;
+
+    function f(x) {
+      if (x <= 0) return 0;
+      return x * (1 - Math.log(x));
+    }
+
+    function solveRoots(t) {
+      var lo1 = 1e-7, hi1 = 1, i, mid;
+      for (i = 0; i < 60; i++) {
+        mid = 0.5 * (lo1 + hi1);
+        if (f(mid) < t) lo1 = mid;
+        else hi1 = mid;
+      }
+      var lo2 = 1, hi2 = E;
+      for (i = 0; i < 60; i++) {
+        mid = 0.5 * (lo2 + hi2);
+        if (f(mid) > t) lo2 = mid;
+        else hi2 = mid;
+      }
+      return [0.5 * (lo1 + hi1), 0.5 * (lo2 + hi2)];
+    }
+
+    function refreshRoots() {
+      roots = solveRoots(currentT);
+    }
+
+    function initBoard() {
+      if (!window.JXG) {
+        var box = document.getElementById('jxgbox');
+        if (box) box.textContent = '图像未能载入。';
+        return;
+      }
+      JXG.Options.text.useMathJax = true;
+      refreshRoots();
+      board = JXG.JSXGraph.initBoard('jxgbox', {
+        boundingbox: [-0.35, 1.90, 3.35, -0.40],
+        keepAspectRatio: true,
+        axis: true,
+        grid: false,
+        showCopyright: false,
+        showNavigation: false,
+        showInfobox: false,
+        zoom: { enabled: false },
+        pan: { enabled: false },
+        defaultAxes: {
+          x: {
+            name: '$x$',
+            withLabel: true,
+            label: { position: 'rt', offset: [-12, 14] }
+          },
+          y: {
+            name: '$y$',
+            withLabel: true,
+            label: { position: 'rt', offset: [12, -8] }
+          }
+        }
+      });
+
+      var xLo = 0.004, xHi = 3.25, nSamp = 900, xSamples = [], si;
+      for (si = 0; si <= nSamp; si++) xSamples.push(xLo + (xHi - xLo) * si / nSamp);
+      xSamples.push(1, E);
+      xSamples.sort(function (a, b) { return a - b; });
+      board.create('curve', [
+        xSamples,
+        xSamples.map(function (x) { return f(x); })
+      ], {
+        strokeColor: '#2563eb',
+        strokeWidth: 2.6,
+        highlight: false
+      });
+
+      board.create('point', [0, 0], {
+        size: 3.5,
+        fillColor: '#ffffff',
+        strokeColor: '#2563eb',
+        strokeWidth: 2,
+        name: '$O$',
+        fixed: true,
+        highlight: false,
+        label: { offset: [-16, -14] }
+      });
+
+      board.create('segment', [[1, 0], [1, 1]], {
+        strokeColor: '#94a3b8', strokeWidth: 1, dash: 2, fixed: true, highlight: false
+      });
+      board.create('segment', [[0, 1], [1, 1]], {
+        strokeColor: '#94a3b8', strokeWidth: 1, dash: 2, fixed: true, highlight: false
+      });
+      board.create('point', [1, 1], {
+        size: 3.5,
+        fillColor: '#2563eb',
+        strokeColor: '#2563eb',
+        name: '$(1, 1)$',
+        fixed: true,
+        highlight: false,
+        label: { offset: [6, 10] }
+      });
+      board.create('point', [E, 0], {
+        size: 3.5,
+        fillColor: '#2563eb',
+        strokeColor: '#2563eb',
+        name: '$(e, 0)$',
+        fixed: true,
+        highlight: false,
+        label: { offset: [6, 10] }
+      });
+
+      board.create('functiongraph', [function (x) { return x; }, 0, 1], {
+        strokeColor: '#0f766e', strokeWidth: 2, dash: 2, highlight: false
+      });
+      board.create('text', [0.55, 0.55, '$y=x$'], {
+        fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+        anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+      });
+
+      board.create('functiongraph', [function (x) { return (E - x) / (E - 1); }, 1, E], {
+        strokeColor: '#7c3aed', strokeWidth: 2.2, dash: 2, highlight: false
+      });
+      board.create('text', [2.2, (E - 2.2) / (E - 1), '$y=\\dfrac{e-x}{e-1}$'], {
+        fontSize: 15, strokeColor: '#6d28d9', fixed: true, highlight: false,
+        anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+      });
+
+      board.create('functiongraph', [function (x) { return 2 - x; }, 1, 2], {
+        strokeColor: '#c2410c', strokeWidth: 2.2, dash: 2, highlight: false
+      });
+      board.create('text', [1.75, 0.25, '$y=2-x$'], {
+        fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+        anchorX: 'right', anchorY: 'top', cssStyle: 'font-weight:700'
+      });
+
+      horizLine = board.create('segment', [
+        [function () { return 0; }, function () { return currentT; }],
+        [function () { return 3.25; }, function () { return currentT; }]
+      ], {
+        strokeColor: '#dc2626',
+        strokeWidth: 1.6,
+        visible: false,
+        fixed: true,
+        highlight: false
+      });
+      horizLabel = board.create('text', [
+        function () { return 3.05; },
+        function () { return currentT; },
+        '$y=h$'
+      ], {
+        fontSize: 15, strokeColor: '#dc2626', fixed: true, highlight: false,
+        anchorX: 'right', anchorY: 'bottom', visible: false, cssStyle: 'font-weight:700'
+      });
+
+      ptLeft = board.create('point', [
+        function () { return roots[0]; },
+        function () { return currentT; }
+      ], {
+        size: 3.5, fillColor: '#dc2626', strokeColor: '#dc2626',
+        name: '$x_1$', visible: false, fixed: true, highlight: false,
+        label: { offset: [-16, 10] }
+      });
+      ptRight = board.create('point', [
+        function () { return roots[1]; },
+        function () { return currentT; }
+      ], {
+        size: 3.5, fillColor: '#dc2626', strokeColor: '#dc2626',
+        name: '$x_2$', visible: false, fixed: true, highlight: false,
+        label: { offset: [6, 10] }
+      });
+      segL = board.create('segment', [
+        [function () { return roots[0]; }, 0],
+        ptLeft
+      ], { strokeColor: '#fca5a5', strokeWidth: 1, dash: 2, visible: false, fixed: true, highlight: false });
+      segR = board.create('segment', [
+        [function () { return roots[1]; }, 0],
+        ptRight
+      ], { strokeColor: '#fca5a5', strokeWidth: 1, dash: 2, visible: false, fixed: true, highlight: false });
+
+      ptLineL = board.create('point', [
+        function () { return currentT; },
+        function () { return currentT; }
+      ], {
+        size: 3, fillColor: '#0f766e', strokeColor: '#0f766e',
+        name: '', visible: false, fixed: true, highlight: false
+      });
+      ptSym = board.create('point', [
+        function () { return 2 - currentT; },
+        function () { return currentT; }
+      ], {
+        size: 3, fillColor: '#c2410c', strokeColor: '#c2410c',
+        name: '', visible: false, fixed: true, highlight: false
+      });
+      ptChord = board.create('point', [
+        function () { return E - (E - 1) * currentT; },
+        function () { return currentT; }
+      ], {
+        size: 3, fillColor: '#7c3aed', strokeColor: '#7c3aed',
+        name: '', visible: false, fixed: true, highlight: false
+      });
+      ptBound = board.create('point', [
+        function () { return E - roots[0]; },
+        function () { return currentT; }
+      ], {
+        size: 3, fillColor: '#334155', strokeColor: '#334155',
+        name: '$e-x_1$', visible: false, fixed: true, highlight: false,
+        label: { offset: [8, -14] }
+      });
+      ptOnCurve = board.create('point', [
+        function () { return E - roots[0]; },
+        function () { return f(E - roots[0]); }
+      ], {
+        size: 3, fillColor: '#2563eb', strokeColor: '#2563eb',
+        name: '', visible: false, fixed: true, highlight: false
+      });
+      segBound = board.create('segment', [
+        [function () { return E - roots[0]; }, 0],
+        ptBound
+      ], { strokeColor: '#94a3b8', strokeWidth: 1, dash: 2, visible: false, fixed: true, highlight: false });
+
+      updateReadout();
+    }
+
+    function updateReadout() {
+      refreshRoots();
+      document.getElementById('tValDisplay').textContent = 'h = ' + currentT.toFixed(2);
+      document.getElementById('valX1').textContent = roots[0].toFixed(3);
+      document.getElementById('valX2').textContent = roots[1].toFixed(3);
+      document.getElementById('valSum').textContent = (roots[0] + roots[1]).toFixed(3);
+    }
+
+    function updateT(val) {
+      currentT = parseFloat(val);
+      updateReadout();
+      if (board) board.update();
+    }
+
+    function setExploreVisibility(show) {
+      exploreActive = show;
+      var panel = document.getElementById('explorePanel');
+      var btn = document.getElementById('btnToggleExplore');
+      if (show) {
+        panel.classList.add('show');
+        btn.classList.add('active');
+        btn.textContent = '收起 y = h';
+      } else {
+        panel.classList.remove('show');
+        btn.classList.remove('active');
+        btn.textContent = '看 y = h';
+      }
+      [horizLine, horizLabel, ptLeft, ptRight, segL, segR, ptLineL, ptSym, ptChord, ptBound, ptOnCurve, segBound].forEach(function (el) {
+        if (el) el.setAttribute({ visible: show });
+      });
+      if (board) board.update();
+    }
+
+    document.getElementById('btnToggleExplore').addEventListener('click', function () {
+      setExploreVisibility(!exploreActive);
+    });
+    document.getElementById('tSlider').addEventListener('input', function () {
+      updateT(this.value);
+    });
+    function sampleGraph(lo, hi, n, knots, fn) {
+      var xs = [], i;
+      for (i = 0; i <= n; i++) xs.push(lo + (hi - lo) * i / n);
+      knots.forEach(function (x) { xs.push(x); });
+      xs.sort(function (a, b) { return a - b; });
+      return [xs, xs.map(fn)];
+    }
+
+    function initFactBoard() {
+      var box = document.getElementById('factbox');
+      if (!box || !window.JXG) return;
+      var fact = JXG.JSXGraph.initBoard('factbox', {
+        boundingbox: [-1.9, 3.4, 3.4, -1.9],
+        keepAspectRatio: true,
+        axis: true,
+        grid: false,
+        showCopyright: false,
+        showNavigation: false,
+        showInfobox: false,
+        zoom: { enabled: false },
+        pan: { enabled: false },
+        defaultAxes: {
+          x: { name: '$x$', withLabel: true, label: { position: 'rt', offset: [-12, 14] } },
+          y: { name: '$y$', withLabel: true, label: { position: 'rt', offset: [12, -8] } }
+        }
+      });
+      var lnData = sampleGraph(0.28, 3.05, 400, [1], function (x) { return Math.log(x); });
+      var expData = sampleGraph(-1.55, 1.15, 400, [0], function (x) { return Math.exp(x); });
+      fact.create('curve', lnData, { strokeColor: '#0f766e', strokeWidth: 2.6, highlight: false });
+      fact.create('curve', expData, { strokeColor: '#c2410c', strokeWidth: 2.6, highlight: false });
+      fact.create('functiongraph', [function (x) { return x - 1; }, 0.4, 2.05], {
+        strokeColor: '#0f766e', strokeWidth: 2, dash: 2, highlight: false
+      });
+      fact.create('functiongraph', [function (x) { return x + 1; }, -1.45, 1.55], {
+        strokeColor: '#c2410c', strokeWidth: 2, dash: 2, highlight: false
+      });
+      fact.create('functiongraph', [function (x) { return x; }, -1.3, 2.3], {
+        strokeColor: '#94a3b8', strokeWidth: 1.4, dash: 2, highlight: false
+      });
+      fact.create('point', [1, 0], {
+        size: 3.5, fillColor: '#0f766e', strokeColor: '#0f766e',
+        name: '$(1,0)$', fixed: true, highlight: false, label: { offset: [14, -26] }
+      });
+      fact.create('point', [0, 1], {
+        size: 3.5, fillColor: '#c2410c', strokeColor: '#c2410c',
+        name: '$(0,1)$', fixed: true, highlight: false, label: { offset: [-50, 22] }
+      });
+      fact.create('text', [2.55, 0.48, '$y=\\ln x$'], {
+        fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+        anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+      });
+      fact.create('text', [2.16, 1.22, '$y=x-1$'], {
+        fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+        anchorX: 'left', anchorY: 'middle', cssStyle: 'font-weight:700'
+      });
+      fact.create('text', [-1.62, 0.58, '$y=e^x$'], {
+        fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+        anchorX: 'left', anchorY: 'middle', cssStyle: 'font-weight:700'
+      });
+      fact.create('text', [0.95, 1.28, '$y=x+1$'], {
+        fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+        anchorX: 'middle', anchorY: 'middle', cssStyle: 'font-weight:700'
+      });
+      fact.create('text', [2.28, 2.78, '$y=x$'], {
+        fontSize: 14, strokeColor: '#64748b', fixed: true, highlight: false,
+        anchorX: 'left', anchorY: 'bottom', cssStyle: 'font-weight:700'
+      });
+    }
+
+    initBoard();
+    initFactBoard();
+  </script>
+</body>
+</html>
