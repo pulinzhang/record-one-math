@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>函数与代数的同构 · 脱掉马甲，穿上裙子</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">已知 $f(x)=x(1-\ln x)$。设两个不相等的正数 $a$、$b$ 满足 $b\ln a-a\ln b=a-b$，求证 $2&lt;\dfrac{1}{a}+\dfrac{1}{b}&lt;e$。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">函数与代数的同构</div>
+            <h1>脱掉马甲，穿上裙子</h1>
+            <p>条件除以 \(ab\)，写成 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)。\(a,b&gt;0\) 且 \(a\neq b\)，所以 \(x_1,x_2&gt;0\) 且 \(x_1\neq x_2\)。下降段上比高度，就比出两个交点的左右。计算后再看和 \(x_1+x_2\)。</p>
+            <p>先脱掉代数马甲，认出 \(f(x_1)=f(x_2)\)。再自己穿上 \(2-x_1\) 和 \(e-x_1\)。</p>
+            <div class="badge-group">
+                <span class="badge">同构</span>
+                <span class="badge">极值点偏移</span>
+                <span class="badge">对数直线</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：高一专题</span></div>
+            <div class="problem-content">
+                <p>已知函数</p>
+                <div class="formula-block">$$f(x)=x(1-\ln x),\qquad x&gt;0.$$</div>
+                <p>\(\ln x\) 是以 \(e\approx 2.718\) 为底的对数。增减、端点、直线的上下，都画在下面的已知图上：\(f\) 在 \((0,1)\) 上单调递增，在 \((1,+\infty)\) 上单调递减；\(f(1)=1\)，\(f(e)=0\)；当 \(x\) 靠近 \(0\) 时，\(f(x)\) 靠近 \(0\)。</p>
+                <p>设两个不相等的正数 \(a\)、\(b\) 满足</p>
+                <div class="formula-block">$$b\ln a-a\ln b=a-b.$$</div>
+                <p>求证</p>
+                <div class="formula-block">$$2&lt;\frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
+                <p>下面两张图是已知。先升后降、谁在直线哪一侧，都从图上读，不用再证。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="已知">
+            <div class="section-header">
+                <span class="step-num">知</span>
+                <h2>已知：先看这两张图</h2>
+            </div>
+            <p><strong>图 1.</strong> \(y=f(x)\)。拖动 \(h\)，水平线始终和曲线一样高地交两次。</p>
+            <div class="interactive-panel">
+                <div class="interactive-title">拖一拖。两个点一直一样高。</div>
+                <div class="slider-control">
+                    <label for="hSlider"><strong>\(h\)：</strong></label>
+                    <input type="range" id="hSlider" min="0.05" max="0.95" step="0.01" value="0.55">
+                    <span id="hReadout">h = 0.55</span>
+                </div>
+                <div class="canvas-wrap">
+                    <div id="jxgbox" class="jxgbox" role="img" aria-label="已知：函数 f 的图像，绿线 y 等于 x，紫线连接 (1,1) 与 (e,0)，橙线 y 等于 2 减 x"></div>
+                </div>
+                <div class="status-readout" id="hStatus"></div>
+            </div>
+            <p>绿线 \(y=x\)：在 \((0,1)\) 上曲线在上方，所以这里 \(f(x)&gt;x\)。紫线连接 \((1,1)\) 与 \((e,0)\)，曲线在上方。橙线 \(y=2-x\) 只把数 \(2-x\) 画出来，看它落在哪一段。曲线先升到 \((1,1)\)，再降到 \((e,0)\)；\(x\) 靠近 \(0\) 时，\(f(x)\) 靠近 \(0\)。</p>
+            <p><strong>图 2.</strong> 对数和指数，各贴着一条直线。只碰一次，其余一直在同一侧。</p>
+            <div class="formula-block">$$e^{x}\ge x+1,\qquad \ln x\le x-1.$$</div>
+            <div class="canvas-wrap">
+                <div id="factbox" class="jxgbox" role="img" aria-label="已知：对数曲线在直线 y 等于 x 减 1 的下方，指数曲线在直线 y 等于 x 加 1 的上方"></div>
+            </div>
+            <p>\(x\neq 1\) 时 \(\ln x&lt;x-1\)；\(x\neq 0\) 时 \(e^{x}&gt;x+1\)。两条关于 \(y=x\) 对称，是同一个不等式。把 \(x\) 换成 \(1+t\)，就是 \(\ln(1+t)&lt;t\)。</p>
+            <div class="motto">图是已知。后面只用，不再证图。</div>
+        </section>
+
+        <section class="card" data-nav="先看思路">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>两个变量，会不会是同一个函数？</h2>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>条件是对数和正数缠在一起，所求是 \(\dfrac{1}{a}+\dfrac{1}{b}\) 夹在 \(2\) 和 \(e\) 之间。先看它能不能写成同一个函数的两个函数值。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>两个高度都大于同一个数时，这个数切不开谁高。大于 \(2\) 不要提前写成已经证完。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是这条双变量等式。先找共同函数，写成 \(F(a)=F(b)\)。它招呼的是：同构。</p>
+            </div>
+
+            <div class="mindset-box">
+                <div class="mindset-title">破案了：两个变量，原来是同一个函数</div>
+                <p>先别急着算。试着把它变成</p>
+                <div class="formula-block">$$F(a)=F(b).$$</div>
+                <p>本题</p>
+                <div class="formula-block">$$F(t)=\frac{1+\ln t}{t}=f\!\left(\frac{1}{t}\right),\qquad t&gt;0.$$</div>
+                <p>所以 \(F(a)=F(b)\) 就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。</p>
+                <p>不是两个变量各自为战。同一个函数分别吃进 \(a\) 和 \(b\)，得到同一个结果。</p>
+                <p>图还是画 \(f\)。接着看图像，看增减，找交点。\(a\) 和 \(b\) 现出原形，是横轴上的 \(\dfrac{1}{a}\) 和 \(\dfrac{1}{b}\)。</p>
+            </div>
+            <div class="motto">马甲扒掉了。能把两个人的事，看成一个函数的事。</div>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：同构</h4>
+                    <p>条件写成 \(F(a)=F(b)\)，也就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。后面只看这两个横坐标。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：极值点偏移</h4>
+                    <p>自己给自变量穿上裙子 \(y=C-x\)。本题就是 \(2-x_1\) 和 \(e-x_1\)。控制好新范围，让它进入下降段，就可以和 \(x_2\) 比函数值。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：对数直线</h4>
+                    <p>\(\ln u\le u-1\) 只在 \(u=1\) 取等。小于 \(e\) 用它一次，用在大于 \(1\) 的那个数上。</p>
+                </div>
+            </div>
+
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">\(b\ln a-a\ln b=a-b\)</td>
+                                <td data-label="白话">不是 \(a\)、\(b\) 各自为战，是同一个函数分别吃进它们</td>
+                                <td data-label="执行">记 \(F(t)=\dfrac{1+\ln t}{t}\)，得到 \(F(a)=F(b)\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(\dfrac{1}{a}+\dfrac{1}{b}\)</td>
+                                <td data-label="白话">水平线和曲线两个交点的横坐标之和</td>
+                                <td data-label="执行">令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，看 \(x_1+x_2\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">和小于 \(e\)</td>
+                                <td data-label="白话">穿上裙子 \(e-x_1\)，新范围进入下降段</td>
+                                <td data-label="执行">证 \(f(e-x_1)&lt;h\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">和大于 \(2\)</td>
+                                <td data-label="白话">穿上裙子 \(2-x_1\)，新范围进入下降段</td>
+                                <td data-label="执行">要证 \(f(2-x_1)&gt;h\)。这一句还没证完</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">双变量等式，先找共同函数。</div>
+        </section>
+
+        <section class="card" data-q="求证">
+            <div class="section-header">
+                <span class="step-num">证</span>
+                <h2>求证：和夹在 \(2\) 与 \(e\) 之间</h2>
+            </div>
+            <div class="ask">设两个不相等的正数 \(a\)、\(b\) 满足 \(b\ln a-a\ln b=a-b\)，求证 \(2&lt;\dfrac{1}{a}+\dfrac{1}{b}&lt;e\)。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>已知是一条等式，所求是一个和的两边。等式先变成两个函数值相等，和再变成两个横坐标相加。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>\(x\) 在 \(0\) 和 \(1\) 之间时 \(\ln x&lt;0\)，所以 \(f(x)&gt;x\)。把这一句写成 \(f(x)&lt;x\)，绿线的上下就反了。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是自己穿上 \(2-x_1\) 和 \(e-x_1\)。它招呼的是：极值点偏移。</p>
+            </div>
+
+            <p>增减、绿线、对数直线，都用上面的已知图。</p>
+
+            <div class="solution-step">
+                <p><strong>1.</strong> 除以 \(ab\)，是为了凑出 \(f\)。已知</p>
+                <div class="formula-block">$$b\ln a-a\ln b=a-b.$$</div>
+                <p>除以正数 \(ab\)：</p>
+                <div class="formula-block">$$\frac{\ln a}{a}-\frac{\ln b}{b}=\frac{1}{b}-\frac{1}{a}.$$</div>
+                <p>两边加上 \(\dfrac{\ln b}{b}+\dfrac{1}{a}\)：</p>
+                <div class="formula-block">$$\frac{1+\ln a}{a}=\frac{1+\ln b}{b}.$$</div>
+                <p>\(\ln\dfrac{1}{a}=-\ln a\)，所以 \(1+\ln a=1-\ln\dfrac{1}{a}\)。左边就是</p>
+                <div class="formula-block">$$\frac{1}{a}\!\left(1-\ln\frac{1}{a}\right)=f\!\left(\frac{1}{a}\right).$$</div>
+                <p>右边同样是 \(f\!\left(\dfrac{1}{b}\right)\)。记 \(F(t)=\dfrac{1+\ln t}{t}\)（\(t&gt;0\)），则 \(F(t)=f\!\left(\dfrac{1}{t}\right)\)。因此</p>
+                <div class="formula-block">$$F(a)=F(b),\qquad f\!\left(\frac{1}{a}\right)=f\!\left(\frac{1}{b}\right).$$</div>
+                <div class="motto">同一个函数。吃进 \(a\)，也吃进 \(b\)。</div>
+            </div>
+            <div class="solution-step">
+                <p><strong>2.</strong> 记 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，设 \(x_1&lt;x_2\)。上一步就是 \(f(x_1)=f(x_2)\)。这个相同的高度记为 \(h\)，水平线是 \(y=h\)。</p>
+                <p>由已知图：曲线先升到 \((1,1)\)，再降到 \((e,0)\)。\(0\) 和 \(1\) 之间的高度，上升碰一次，下降碰一次。所以</p>
+                <div class="formula-block">$$0&lt;x_1&lt;1&lt;x_2&lt;e,\qquad 0&lt;h&lt;1.$$</div>
+                <p>要证的就是 \(2&lt;x_1+x_2&lt;e\)。</p>
+                <div class="motto">一样高。左边一个，右边一个。</div>
+            </div>
+            <div class="solution-step">
+                <p><strong>3.</strong> 由已知图，下降段是 \((1,e)\)。这段上，谁高谁靠左。\(x_2\) 已经在这段里。</p>
+                <p>自己给 \(x_1\) 穿上裙子。只换常数 \(C\)：</p>
+                <div class="formula-block">$$y=C-x_1.$$</div>
+                <p>\(C=2\)。要找的数就是</p>
+                <div class="formula-block">$$y=2-x_1.$$</div>
+                <p>看新范围。由 \(0&lt;x_1&lt;1\)，</p>
+                <div class="formula-block">$$1&lt;y&lt;2.$$</div>
+                <p>又 \(2&lt;e\)，所以新范围进了 \((1,e)\)。它和 \(x_2\) 可以比。\(x_1\) 在上升段，不拿它直接比。</p>
+                <p>\(f\) 在这里递减，所以</p>
+                <div class="formula-block">$$f(2-x_1)&gt;h \iff x_2&gt;2-x_1.$$</div>
+                <p>大于 \(2\)，就是要证左边。</p>
+                <p>同一个式子，\(C\) 换成 \(e\)：</p>
+                <div class="formula-block">$$y=e-x_1.$$</div>
+                <p>由 \(0&lt;x_1&lt;1\) 且 \(e&gt;2\)，</p>
+                <div class="formula-block">$$1&lt;e-1&lt;y&lt;e.$$</div>
+                <p>新范围也进了 \((1,e)\)。于是</p>
+                <div class="formula-block">$$f(e-x_1)&lt;h \iff x_2&lt;e-x_1.$$</div>
+                <p>小于 \(e\)，就是要证左边。</p>
+                <div class="motto">裙子穿上了：\(2-x_1\) 和 \(e-x_1\)。这句黑话叫：极值点偏移。</div>
+            </div>
+            <div class="solution-step">
+                <p><strong>4.</strong> 由已知图，\(0&lt;x&lt;1\) 时曲线在绿线 \(y=x\) 的上方，所以</p>
+                <div class="formula-block">$$f(x)&gt;x.$$</div>
+            </div>
+            <div class="solution-step">
+                <p><strong>5.</strong> 把 \(x_1\) 写成 \(x\)。上一步已经有 \(f(x)&gt;x\)。再看 \(e-x\)。因为 \(\ln e=1\)，</p>
+                <div class="formula-block">$$1-\ln(e-x)=\ln e-\ln(e-x)=\ln\frac{e}{e-x},$$</div>
+                <p>所以</p>
+                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
+                <p>令 \(u=\dfrac{e}{e-x}\)。因为 \(0&lt;x&lt;1\)，这个 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)：</p>
+                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{e}{e-x}-1=\frac{x}{e-x}.$$</div>
+                <p>两边乘正数 \(e-x\)：</p>
+                <div class="formula-block">$$f(e-x)&lt;x.$$</div>
+                <p>因此 \(f(x)&gt;x&gt;f(e-x)\)。取 \(x=x_1\)，得到 \(f(e-x_1)&lt;h\)。\(e-x_1\) 在下降段上，高度比 \(h\) 低，所以在 \(x_2\) 右边。于是</p>
+                <div class="formula-block">$$x_1+x_2&lt;e,\qquad \frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
+                <div class="motto">小于 \(e\)，拿到了。</div>
+            </div>
+            <div class="solution-step">
+                <p><strong>6.</strong> 大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。设 \(0&lt;x&lt;1\)，令 \(t=1-x\)，则 \(0&lt;t&lt;1\)，\(2-x=1+t\)。由已知图，把 \(x\) 换成 \(1+t\)，得 \(\ln(1+t)&lt;t\)，于是</p>
+                <div class="formula-block">$$f(1+t)=(1+t)\big(1-\ln(1+t)\big)&gt;(1+t)(1-t)=1-t^{2}.$$</div>
+                <p>由 \(\ln(1-t)&lt;-t\)，</p>
+                <div class="formula-block">$$f(1-t)=(1-t)\big(1-\ln(1-t)\big)&gt;(1-t)(1+t)=1-t^{2}.$$</div>
+                <p>\(f(2-x)\) 和 \(f(x)\) 都大于 \(1-t^{2}\)。这条线在两个高度下面。</p>
+                <div class="motto">切不开。大于 \(2\) 就留着这一句：\(f(2-x_1)&gt;h\)。</div>
+            </div>
+            <div class="result-box">
+                小于 \(e\) 已经到手。大于 \(2\) 还差 \(f(2-x_1)&gt;h\)。
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>脱掉马甲，穿上裙子</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">同构</div>
+                    <strong>\(F(a)=F(b)\)</strong>
+                    <div class="give">同一个函数，两个输入</div>
+                </article>
+                <div class="arrow">接着用</div>
+                <article>
+                    <div class="tag">极值点偏移</div>
+                    <strong>\(2-x_1\)，\(e-x_1\)</strong>
+                    <div class="give">自己穿上的裙子</div>
+                </article>
+                <div class="arrow">接着用</div>
+                <article>
+                    <div class="tag">小知识</div>
+                    <strong>\(f(x)&gt;x&gt;f(e-x)\)</strong>
+                    <div class="give">小于 \(e\) 证完；大于 \(2\) 还差一句</div>
+                </article>
+            </div>
+            <div class="motto">小于 \(e\)，对数直线拿到了。大于 \(2\)，留着 \(f(2-x_1)&gt;h\)。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">下面按试卷来写。步骤留全，不写想法。大于 \(2\) 只写到已经证到的那一句。</p>
+            <div class="paper">
+                <p>由 \(a,b&gt;0\)，两边除以 \(ab\)：</p>
+                <div class="formula-block">$$\frac{\ln a}{a}-\frac{\ln b}{b}=\frac{1}{b}-\frac{1}{a}.$$</div>
+                <p>移项得</p>
+                <div class="formula-block">$$\frac{1+\ln a}{a}=\frac{1+\ln b}{b}.$$</div>
+                <p>记 \(F(t)=\dfrac{1+\ln t}{t}\)（\(t&gt;0\)），则 \(F(a)=F(b)\)。又 \(F(t)=f\!\left(\dfrac{1}{t}\right)\)，因为 \(\ln\dfrac{1}{t}=-\ln t\)。故</p>
+                <div class="formula-block">$$f\!\left(\frac{1}{a}\right)=f\!\left(\frac{1}{b}\right).$$</div>
+                <p>记 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，不妨设 \(x_1&lt;x_2\)，并记 \(h=f(x_1)=f(x_2)\)。</p>
+                <p>由已知图，\(f\) 在 \((0,1)\) 上单调递增，在 \((1,+\infty)\) 上单调递减，\(f(1)=1\)，\(f(e)=0\)，且 \(x\) 靠近 \(0\) 时 \(f(x)\) 靠近 \(0\)。故</p>
+                <div class="formula-block">$$0&lt;x_1&lt;1&lt;x_2&lt;e,\qquad 0&lt;h&lt;1.$$</div>
+                <p>所求即 \(2&lt;x_1+x_2&lt;e\)。</p>
+                <p>令 \(y=C-x_1\)。取 \(C=2\)，由 \(0&lt;x_1&lt;1\) 得 \(1&lt;2-x_1&lt;2\)。又 \(e&gt;2\)，故 \(2-x_1\in(1,e)\)。取 \(C=e\)，得 \(e-1&lt;e-x_1&lt;e\)；又 \(e&gt;2\)，故 \(e-1&gt;1\)，从而 \(e-x_1\in(1,e)\)。两种取法的新范围都进入下降段 \((1,e)\)，故可与 \(x_2\) 比较函数值。</p>
+                <p>\(x_2\) 与 \(e-x_1\) 都在 \((1,e)\) 上，\(f\) 在此单调递减。故 \(x_2&lt;e-x_1\) 当且仅当 \(f(e-x_1)&lt;f(x_2)=h\)。</p>
+                <p>设 \(0&lt;x&lt;1\)。由已知图，曲线在绿线 \(y=x\) 上方，故</p>
+                <div class="formula-block">$$f(x)&gt;x.$$</div>
+                <p>又 \(\ln e=1\)，所以</p>
+                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
+                <p>令 \(u=\dfrac{e}{e-x}\)。则 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)，故</p>
+                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{x}{e-x}.$$</div>
+                <p>两边乘正数 \(e-x\)，得 \(f(e-x)&lt;x\)。因此 \(f(x)&gt;x&gt;f(e-x)\)。取 \(x=x_1\)，得 \(f(e-x_1)&lt;h\)，故 \(x_2&lt;e-x_1\)，即</p>
+                <div class="formula-block">$$\frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
+                <p>\(x_2\) 与 \(2-x_1\) 都在 \((1,e)\) 上。故 \(x_2&gt;2-x_1\) 当且仅当 \(f(2-x_1)&gt;h\)。</p>
+                <p>设 \(0&lt;x&lt;1\)，令 \(t=1-x\in(0,1)\)。由已知图，\(\ln(1+t)&lt;t\)，\(\ln(1-t)&lt;-t\)，故</p>
+                <div class="formula-block">$$f(1+t)&gt;1-t^{2},\qquad f(1-t)&gt;1-t^{2}.$$</div>
+                <p>两个函数值都大于 \(1-t^{2}\)，不能由此得到 \(f(1+t)&gt;f(1-t)\)。因此 \(x_1+x_2&gt;2\) 尚未由此证出。</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="../../js/jsxgraphcore.js?v=1"></script>
+    <script>
+        var E = Math.E;
+        var board = null;
+        var currentT = 0.55;
+        var roots = [0.2, 2];
+
+        function f(x) {
+            if (x <= 0) return 0;
+            return x * (1 - Math.log(x));
+        }
+
+        function solveRoots(t) {
+            var lo1 = 1e-7, hi1 = 1, i, mid;
+            for (i = 0; i < 60; i++) {
+                mid = 0.5 * (lo1 + hi1);
+                if (f(mid) < t) lo1 = mid;
+                else hi1 = mid;
+            }
+            var lo2 = 1, hi2 = E;
+            for (i = 0; i < 60; i++) {
+                mid = 0.5 * (lo2 + hi2);
+                if (f(mid) > t) lo2 = mid;
+                else hi2 = mid;
+            }
+            return [0.5 * (lo1 + hi1), 0.5 * (lo2 + hi2)];
+        }
+
+        function sampleGraph(lo, hi, n, knots, fn) {
+            var xs = [], i;
+            for (i = 0; i <= n; i++) xs.push(lo + (hi - lo) * i / n);
+            knots.forEach(function (x) { xs.push(x); });
+            xs.sort(function (a, b) { return a - b; });
+            return [xs, xs.map(fn)];
+        }
+
+        function updateReadout() {
+            roots = solveRoots(currentT);
+            var hRead = document.getElementById('hReadout');
+            var status = document.getElementById('hStatus');
+            if (hRead) hRead.textContent = 'h = ' + currentT.toFixed(2);
+            if (status) {
+                status.textContent = 'x1 ≈ ' + roots[0].toFixed(3)
+                    + '，x2 ≈ ' + roots[1].toFixed(3)
+                    + '，x1 + x2 ≈ ' + (roots[0] + roots[1]).toFixed(3);
+            }
+            if (board) board.update();
+        }
+
+        function initBoard() {
+            var box = document.getElementById('jxgbox');
+            if (!box) return;
+            if (!window.JXG) {
+                box.textContent = '图像未能载入。';
+                return;
+            }
+            JXG.Options.text.useMathJax = true;
+            roots = solveRoots(currentT);
+            board = JXG.JSXGraph.initBoard('jxgbox', {
+                boundingbox: [-0.35, 1.90, 3.35, -0.40],
+                keepAspectRatio: true,
+                axis: true,
+                grid: false,
+                showCopyright: false,
+                showNavigation: false,
+                showInfobox: false,
+                zoom: { enabled: false },
+                pan: { enabled: false },
+                defaultAxes: {
+                    x: { name: '$x$', withLabel: true, label: { position: 'rt', offset: [-12, 14] } },
+                    y: { name: '$y$', withLabel: true, label: { position: 'rt', offset: [12, -8] } }
+                }
+            });
+
+            var xLo = 0.004, xHi = 3.25, nSamp = 900, xSamples = [], si;
+            for (si = 0; si <= nSamp; si++) xSamples.push(xLo + (xHi - xLo) * si / nSamp);
+            xSamples.push(1, E);
+            xSamples.sort(function (a, b) { return a - b; });
+            board.create('curve', [xSamples, xSamples.map(function (x) { return f(x); })], {
+                strokeColor: '#2563eb', strokeWidth: 2.6, highlight: false
+            });
+            board.create('point', [1, 1], {
+                size: 3.5, fillColor: '#2563eb', strokeColor: '#2563eb',
+                name: '$(1,1)$', fixed: true, highlight: false, label: { offset: [6, 10] }
+            });
+            board.create('point', [E, 0], {
+                size: 3.5, fillColor: '#2563eb', strokeColor: '#2563eb',
+                name: '$(e,0)$', fixed: true, highlight: false, label: { offset: [6, 10] }
+            });
+            board.create('functiongraph', [function (x) { return x; }, 0, 1], {
+                strokeColor: '#0f766e', strokeWidth: 2, dash: 2, highlight: false
+            });
+            board.create('text', [0.55, 0.55, '$y=x$'], {
+                fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+                anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+            board.create('functiongraph', [function (x) { return (E - x) / (E - 1); }, 1, E], {
+                strokeColor: '#7c3aed', strokeWidth: 2.2, dash: 2, highlight: false
+            });
+            board.create('text', [2.2, (E - 2.2) / (E - 1), '$y=\\dfrac{e-x}{e-1}$'], {
+                fontSize: 15, strokeColor: '#6d28d9', fixed: true, highlight: false,
+                anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+            board.create('functiongraph', [function (x) { return 2 - x; }, 1, 2], {
+                strokeColor: '#c2410c', strokeWidth: 2.2, dash: 2, highlight: false
+            });
+            board.create('text', [1.75, 0.25, '$y=2-x$'], {
+                fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+                anchorX: 'right', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+            board.create('segment', [
+                [function () { return 0; }, function () { return currentT; }],
+                [function () { return 3.25; }, function () { return currentT; }]
+            ], { strokeColor: '#dc2626', strokeWidth: 1.6, fixed: true, highlight: false });
+            board.create('text', [
+                function () { return 3.05; },
+                function () { return currentT; },
+                '$y=h$'
+            ], {
+                fontSize: 15, strokeColor: '#dc2626', fixed: true, highlight: false,
+                anchorX: 'right', anchorY: 'bottom', cssStyle: 'font-weight:700'
+            });
+            board.create('point', [
+                function () { return roots[0]; },
+                function () { return currentT; }
+            ], {
+                size: 3.5, fillColor: '#dc2626', strokeColor: '#dc2626',
+                name: '$x_1$', fixed: true, highlight: false, label: { offset: [-16, 10] }
+            });
+            board.create('point', [
+                function () { return roots[1]; },
+                function () { return currentT; }
+            ], {
+                size: 3.5, fillColor: '#dc2626', strokeColor: '#dc2626',
+                name: '$x_2$', fixed: true, highlight: false, label: { offset: [6, 10] }
+            });
+            board.create('point', [
+                function () { return E - roots[0]; },
+                function () { return currentT; }
+            ], {
+                size: 3, fillColor: '#334155', strokeColor: '#334155',
+                name: '$e-x_1$', fixed: true, highlight: false, label: { offset: [8, -14] }
+            });
+            board.create('point', [
+                function () { return E - roots[0]; },
+                function () { return f(E - roots[0]); }
+            ], {
+                size: 3, fillColor: '#2563eb', strokeColor: '#2563eb',
+                name: '', fixed: true, highlight: false
+            });
+            board.create('point', [
+                function () { return 2 - roots[0]; },
+                function () { return f(2 - roots[0]); }
+            ], {
+                size: 3, fillColor: '#c2410c', strokeColor: '#c2410c',
+                name: '$2-x_1$', fixed: true, highlight: false, label: { offset: [6, 8] }
+            });
+            updateReadout();
+        }
+
+        function initFactBoard() {
+            var box = document.getElementById('factbox');
+            if (!box) return;
+            if (!window.JXG) {
+                box.textContent = '图像未能载入。';
+                return;
+            }
+            var fact = JXG.JSXGraph.initBoard('factbox', {
+                boundingbox: [-1.9, 3.4, 3.4, -1.9],
+                keepAspectRatio: true,
+                axis: true,
+                grid: false,
+                showCopyright: false,
+                showNavigation: false,
+                showInfobox: false,
+                zoom: { enabled: false },
+                pan: { enabled: false }
+            });
+            fact.create('curve', sampleGraph(0.28, 3.05, 400, [1], function (x) { return Math.log(x); }), {
+                strokeColor: '#0f766e', strokeWidth: 2.6, highlight: false
+            });
+            fact.create('curve', sampleGraph(-1.55, 1.15, 400, [0], function (x) { return Math.exp(x); }), {
+                strokeColor: '#c2410c', strokeWidth: 2.6, highlight: false
+            });
+            fact.create('functiongraph', [function (x) { return x - 1; }, 0.4, 2.05], {
+                strokeColor: '#0f766e', strokeWidth: 2, dash: 2, highlight: false
+            });
+            fact.create('functiongraph', [function (x) { return x + 1; }, -1.45, 1.55], {
+                strokeColor: '#c2410c', strokeWidth: 2, dash: 2, highlight: false
+            });
+            fact.create('functiongraph', [function (x) { return x; }, -1.3, 2.3], {
+                strokeColor: '#94a3b8', strokeWidth: 1.4, dash: 2, highlight: false
+            });
+            fact.create('point', [1, 0], {
+                size: 3.5, fillColor: '#0f766e', strokeColor: '#0f766e',
+                name: '$(1,0)$', fixed: true, highlight: false, label: { offset: [8, -16] }
+            });
+            fact.create('point', [0, 1], {
+                size: 3.5, fillColor: '#c2410c', strokeColor: '#c2410c',
+                name: '$(0,1)$', fixed: true, highlight: false, label: { offset: [8, 8] }
+            });
+            fact.create('text', [2.35, Math.log(2.35), '$y=\\ln x$'], {
+                fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+                anchorX: 'middle', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+            fact.create('text', [1.85, 0.85, '$y=x-1$'], {
+                fontSize: 15, strokeColor: '#0f766e', fixed: true, highlight: false,
+                anchorX: 'middle', anchorY: 'bottom', cssStyle: 'font-weight:700'
+            });
+            fact.create('text', [-1.15, Math.exp(-1.15), '$y=e^x$'], {
+                fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+                anchorX: 'middle', anchorY: 'bottom', cssStyle: 'font-weight:700'
+            });
+            fact.create('text', [1.2, 2.2, '$y=x+1$'], {
+                fontSize: 15, strokeColor: '#c2410c', fixed: true, highlight: false,
+                anchorX: 'right', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+            fact.create('text', [2.05, 2.05, '$y=x$'], {
+                fontSize: 14, strokeColor: '#64748b', fixed: true, highlight: false,
+                anchorX: 'left', anchorY: 'top', cssStyle: 'font-weight:700'
+            });
+        }
+
+        var slider = document.getElementById('hSlider');
+        if (slider) {
+            slider.addEventListener('input', function () {
+                currentT = parseFloat(slider.value);
+                updateReadout();
+            });
+        }
+        initBoard();
+        initFactBoard();
+    </script>
+    <script src="../../js/site.js?v=11"></script>
+</body>
+</html>
