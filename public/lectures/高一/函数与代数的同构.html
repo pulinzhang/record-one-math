@@ -93,7 +93,7 @@
             </div>
             <p><strong>图 1.</strong> \(y=f(x)\)。拖动 \(h\)，水平线始终和曲线一样高地交两次。</p>
             <div class="interactive-panel">
-                <div class="interactive-title">拖一拖。两个点一直一样高。</div>
+                <div class="interactive-title">水平线 \(y=h\) 与曲线交于两点。</div>
                 <div class="slider-control">
                     <label for="hSlider"><strong>\(h\)：</strong></label>
                     <input type="range" id="hSlider" min="0.05" max="0.95" step="0.01" value="0.55">
@@ -133,16 +133,15 @@
             </div>
 
             <div class="mindset-box">
-                <div class="mindset-title">破案了：两个变量，原来是同一个函数</div>
-                <p>先别急着算。试着把它变成</p>
+                <div class="mindset-title">同构</div>
+                <p>把条件写成</p>
                 <div class="formula-block">$$F(a)=F(b).$$</div>
                 <p>本题</p>
                 <div class="formula-block">$$F(t)=\frac{1+\ln t}{t}=f\!\left(\frac{1}{t}\right),\qquad t&gt;0.$$</div>
-                <p>所以 \(F(a)=F(b)\) 就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。</p>
-                <p>不是两个变量各自为战。同一个函数分别吃进 \(a\) 和 \(b\)，得到同一个结果。</p>
-                <p>图还是画 \(f\)。接着看图像，看增减，找交点。\(a\) 和 \(b\) 现出原形，是横轴上的 \(\dfrac{1}{a}\) 和 \(\dfrac{1}{b}\)。</p>
+                <p>所以 \(F(a)=F(b)\) 就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。\(a\)、\(b\) 是这一个函数的两个自变量，函数值相同。</p>
+                <p>图上画的是 \(f\)。两个横坐标是 \(\dfrac{1}{a}\) 和 \(\dfrac{1}{b}\)。</p>
             </div>
-            <div class="motto">马甲扒掉了。能把两个人的事，看成一个函数的事。</div>
+            <div class="motto">条件写成 \(F(a)=F(b)\)。后面比较的是这两个横坐标。</div>
 
             <div class="case-grid">
                 <div class="case-card">
@@ -174,7 +173,7 @@
                         <tbody>
                             <tr>
                                 <td data-label="原题说">\(b\ln a-a\ln b=a-b\)</td>
-                                <td data-label="白话">不是 \(a\)、\(b\) 各自为战，是同一个函数分别吃进它们</td>
+                                <td data-label="白话">\(a\)、\(b\) 是同一个函数的两个自变量</td>
                                 <td data-label="执行">记 \(F(t)=\dfrac{1+\ln t}{t}\)，得到 \(F(a)=F(b)\)</td>
                             </tr>
                             <tr>
@@ -231,7 +230,7 @@
                 <div class="formula-block">$$\frac{1}{a}\!\left(1-\ln\frac{1}{a}\right)=f\!\left(\frac{1}{a}\right).$$</div>
                 <p>右边同样是 \(f\!\left(\dfrac{1}{b}\right)\)。记 \(F(t)=\dfrac{1+\ln t}{t}\)（\(t&gt;0\)），则 \(F(t)=f\!\left(\dfrac{1}{t}\right)\)。因此</p>
                 <div class="formula-block">$$F(a)=F(b),\qquad f\!\left(\frac{1}{a}\right)=f\!\left(\frac{1}{b}\right).$$</div>
-                <div class="motto">同一个函数。吃进 \(a\)，也吃进 \(b\)。</div>
+                <div class="motto">两个函数值相等。后面只看横坐标。</div>
             </div>
             <div class="solution-step">
                 <p><strong>2.</strong> 记 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，设 \(x_1&lt;x_2\)。上一步就是 \(f(x_1)=f(x_2)\)。这个相同的高度记为 \(h\)，水平线是 \(y=h\)。</p>
@@ -276,7 +275,7 @@
                 <div class="formula-block">$$f(e-x)&lt;x.$$</div>
                 <p>因此 \(f(x)&gt;x&gt;f(e-x)\)。取 \(x=x_1\)，得到 \(f(e-x_1)&lt;h\)。\(e-x_1\) 在下降段上，高度比 \(h\) 低，所以在 \(x_2\) 右边。于是</p>
                 <div class="formula-block">$$x_1+x_2&lt;e,\qquad \frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
-                <div class="motto">小于 \(e\)，拿到了。</div>
+                <div class="motto">于是 \(\dfrac{1}{a}+\dfrac{1}{b}&lt;e\)。</div>
             </div>
             <div class="solution-step">
                 <p><strong>6.</strong> 大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。设 \(0&lt;x&lt;1\)，令 \(t=1-x\)，则 \(0&lt;t&lt;1\)，\(2-x=1+t\)。由已知图，把 \(x\) 换成 \(1+t\)，得 \(\ln(1+t)&lt;t\)，于是</p>
@@ -284,10 +283,10 @@
                 <p>由 \(\ln(1-t)&lt;-t\)，</p>
                 <div class="formula-block">$$f(1-t)=(1-t)\big(1-\ln(1-t)\big)&gt;(1-t)(1+t)=1-t^{2}.$$</div>
                 <p>\(f(2-x)\) 和 \(f(x)\) 都大于 \(1-t^{2}\)。这条线在两个高度下面。</p>
-                <div class="motto">切不开。大于 \(2\) 就留着这一句：\(f(2-x_1)&gt;h\)。</div>
+                <div class="motto">\(1-t^{2}\) 在两个高度下面，得不出 \(f(2-x_1)&gt;h\)。</div>
             </div>
             <div class="result-box">
-                小于 \(e\) 已经到手。大于 \(2\) 还差 \(f(2-x_1)&gt;h\)。
+                小于 \(e\) 已经证完。大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。
             </div>
         </section>
 
@@ -315,7 +314,7 @@
                     <div class="give">小于 \(e\) 证完；大于 \(2\) 还差一句</div>
                 </article>
             </div>
-            <div class="motto">小于 \(e\)，对数直线拿到了。大于 \(2\)，留着 \(f(2-x_1)&gt;h\)。</div>
+            <div class="motto">小于 \(e\) 用对数直线证完。大于 \(2\) 留着 \(f(2-x_1)&gt;h\)。</div>
         </section>
 
         <section class="card paper-card">
