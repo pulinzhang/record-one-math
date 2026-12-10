@@ -63,8 +63,8 @@
         <header>
             <div class="section-kicker">函数与代数的同构</div>
             <h1>脱掉马甲，穿上裙子</h1>
-            <p>条件除以 \(ab\)，写成 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)。\(a,b&gt;0\) 且 \(a\neq b\)，所以 \(x_1,x_2&gt;0\) 且 \(x_1\neq x_2\)。下降段上比高度，就比出两个交点的左右。计算后再看和 \(x_1+x_2\)。</p>
-            <p>先脱掉代数马甲，认出 \(f(x_1)=f(x_2)\)。再自己穿上 \(2-x_1\) 和 \(e-x_1\)。</p>
+            <p>条件除以 \(ab\)，写成 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)。在下降段上比高度，就得到和 \(x_1+x_2\) 的两边。</p>
+            <p>听起来吓人，拆开是三下。双变量等式，先找共同函数 \(f(x_1)=f(x_2)\)。目标和里的数，造 \(C-x\)。不要只看能不能凑出目标，还要看造完后的取值范围。尽量让它落在比较对象所在的同一个单调区间，这样才能用单调性，把函数值比较转化为自变量比较。</p>
             <div class="badge-group">
                 <span class="badge">同构</span>
                 <span class="badge">极值点偏移</span>
@@ -82,7 +82,6 @@
                 <div class="formula-block">$$b\ln a-a\ln b=a-b.$$</div>
                 <p>求证</p>
                 <div class="formula-block">$$2&lt;\frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
-                <p>下面两张图是已知。先升后降、谁在直线哪一侧，都从图上读，不用再证。</p>
             </div>
         </section>
 
@@ -91,7 +90,7 @@
                 <span class="step-num">知</span>
                 <h2>已知：先看这两张图</h2>
             </div>
-            <p><strong>图 1.</strong> \(y=f(x)\)。拖动 \(h\)，水平线始终和曲线一样高地交两次。</p>
+            <p><strong>图 1.</strong> \(y=f(x)\)。拖动 \(h\)。</p>
             <div class="interactive-panel">
                 <div class="interactive-title">水平线 \(y=h\) 与曲线交于两点。</div>
                 <div class="slider-control">
@@ -104,13 +103,13 @@
                 </div>
                 <div class="status-readout" id="hStatus"></div>
             </div>
-            <p>绿线 \(y=x\)：在 \((0,1)\) 上曲线在上方，所以这里 \(f(x)&gt;x\)。紫线连接 \((1,1)\) 与 \((e,0)\)，曲线在上方。橙线 \(y=2-x\) 只把数 \(2-x\) 画出来，看它落在哪一段。曲线先升到 \((1,1)\)，再降到 \((e,0)\)；\(x\) 靠近 \(0\) 时，\(f(x)\) 靠近 \(0\)。</p>
-            <p><strong>图 2.</strong> 对数和指数，各贴着一条直线。只碰一次，其余一直在同一侧。</p>
+            <p>绿线 \(y=x\)：在 \((0,1)\) 上曲线在上方，所以这里 \(f(x)&gt;x\)。橙线标出数 \(2-x\) 落在哪一段。</p>
+            <p><strong>图 2.</strong> 对数和指数，各贴着一条直线。</p>
             <div class="formula-block">$$e^{x}\ge x+1,\qquad \ln x\le x-1.$$</div>
             <div class="canvas-wrap">
                 <div id="factbox" class="jxgbox" role="img" aria-label="已知：对数曲线在直线 y 等于 x 减 1 的下方，指数曲线在直线 y 等于 x 加 1 的上方"></div>
             </div>
-            <p>\(x\neq 1\) 时 \(\ln x&lt;x-1\)；\(x\neq 0\) 时 \(e^{x}&gt;x+1\)。两条关于 \(y=x\) 对称，是同一个不等式。把 \(x\) 换成 \(1+t\)，就是 \(\ln(1+t)&lt;t\)。</p>
+            <p>\(x\neq 1\) 时 \(\ln x&lt;x-1\)；\(x\neq 0\) 时 \(e^{x}&gt;x+1\)。把 \(x\) 换成 \(1+t\)，就是 \(\ln(1+t)&lt;t\)。</p>
             <div class="motto">图是已知。后面只用，不再证图。</div>
         </section>
 
@@ -121,7 +120,7 @@
             </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>条件是对数和正数缠在一起，所求是 \(\dfrac{1}{a}+\dfrac{1}{b}\) 夹在 \(2\) 和 \(e\) 之间。先看它能不能写成同一个函数的两个函数值。</p>
+                <p>条件是一条对数等式，所求是 \(\dfrac{1}{a}+\dfrac{1}{b}\) 夹在 \(2\) 和 \(e\) 之间。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
@@ -134,23 +133,21 @@
 
             <div class="mindset-box">
                 <div class="mindset-title">同构</div>
-                <p>把条件写成</p>
-                <div class="formula-block">$$F(a)=F(b).$$</div>
-                <p>本题</p>
+                <p>双变量等式，先看能不能理解为同一个函数在两个自变量处取得相同的函数值。高中做题时优先这样找。不是每条双变量等式都一定能写成这样。</p>
+                <p>本题先写成</p>
                 <div class="formula-block">$$F(t)=\frac{1+\ln t}{t}=f\!\left(\frac{1}{t}\right),\qquad t&gt;0.$$</div>
-                <p>所以 \(F(a)=F(b)\) 就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。\(a\)、\(b\) 是这一个函数的两个自变量，函数值相同。</p>
-                <p>图上画的是 \(f\)。两个横坐标是 \(\dfrac{1}{a}\) 和 \(\dfrac{1}{b}\)。</p>
+                <p>得到 \(F(a)=F(b)\)。令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，就是</p>
+                <div class="formula-block">$$\boxed{f(x_1)=f(x_2)}.$$</div>
             </div>
-            <div class="motto">条件写成 \(F(a)=F(b)\)。后面比较的是这两个横坐标。</div>
 
             <div class="case-grid">
                 <div class="case-card">
                     <h4>考点一：同构</h4>
-                    <p>条件写成 \(F(a)=F(b)\)，也就是 \(f\!\left(\dfrac{1}{a}\right)=f\!\left(\dfrac{1}{b}\right)\)。后面只看这两个横坐标。</p>
+                    <p>\(f(x_1)=f(x_2)\)。后面只看这两个横坐标。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点二：极值点偏移</h4>
-                    <p>自己给自变量穿上裙子 \(y=C-x\)。本题就是 \(2-x_1\) 和 \(e-x_1\)。控制好新范围，让它进入下降段，就可以和 \(x_2\) 比函数值。</p>
+                    <p>就是造一个 \(C-x\)。不要只看能不能凑出目标，还要看造完后的取值范围。尽量让它落在比较对象所在的同一个单调区间，这样才能用单调性，把函数值比较转化为自变量比较。本题比较的是 \(x_2\)，它在下降段 \((1,e)\)。\(2-x_1\)、\(e-x_1\) 都落在这段里。名字听起来吓人，其实就是这么回事。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点三：对数直线</h4>
@@ -182,20 +179,20 @@
                                 <td data-label="执行">令 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，看 \(x_1+x_2\)</td>
                             </tr>
                             <tr>
-                                <td data-label="原题说">和小于 \(e\)</td>
-                                <td data-label="白话">穿上裙子 \(e-x_1\)，新范围进入下降段</td>
-                                <td data-label="执行">证 \(f(e-x_1)&lt;h\)</td>
+                                <td data-label="原题说">和大于 \(2\)</td>
+                                <td data-label="白话">新数 \(2-x_1\) 进入下降段</td>
+                                <td data-label="执行">先证 \(f(2-x_1)&gt;h\)。这一句还没证完</td>
                             </tr>
                             <tr>
-                                <td data-label="原题说">和大于 \(2\)</td>
-                                <td data-label="白话">穿上裙子 \(2-x_1\)，新范围进入下降段</td>
-                                <td data-label="执行">要证 \(f(2-x_1)&gt;h\)。这一句还没证完</td>
+                                <td data-label="原题说">和小于 \(e\)</td>
+                                <td data-label="白话">新数 \(e-x_1\) 进入下降段</td>
+                                <td data-label="执行">再证 \(f(e-x_1)&lt;h\)</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="motto">双变量等式，先找共同函数。</div>
+            <div class="motto">两个变量，不妨先从一个函数的角度去看。</div>
         </section>
 
         <section class="card" data-q="求证">
@@ -230,91 +227,188 @@
                 <div class="formula-block">$$\frac{1}{a}\!\left(1-\ln\frac{1}{a}\right)=f\!\left(\frac{1}{a}\right).$$</div>
                 <p>右边同样是 \(f\!\left(\dfrac{1}{b}\right)\)。记 \(F(t)=\dfrac{1+\ln t}{t}\)（\(t&gt;0\)），则 \(F(t)=f\!\left(\dfrac{1}{t}\right)\)。因此</p>
                 <div class="formula-block">$$F(a)=F(b),\qquad f\!\left(\frac{1}{a}\right)=f\!\left(\frac{1}{b}\right).$$</div>
-                <div class="motto">两个函数值相等。后面只看横坐标。</div>
             </div>
             <div class="solution-step">
                 <p><strong>2.</strong> 记 \(x_1=\dfrac{1}{a}\)，\(x_2=\dfrac{1}{b}\)，设 \(x_1&lt;x_2\)。上一步就是 \(f(x_1)=f(x_2)\)。这个相同的高度记为 \(h\)，水平线是 \(y=h\)。</p>
-                <p>由已知图：曲线先升到 \((1,1)\)，再降到 \((e,0)\)。\(0\) 和 \(1\) 之间的高度，上升碰一次，下降碰一次。所以</p>
+                <p>由已知图：\(0\) 和 \(1\) 之间的高度，上升碰一次，下降碰一次。所以</p>
                 <div class="formula-block">$$0&lt;x_1&lt;1&lt;x_2&lt;e,\qquad 0&lt;h&lt;1.$$</div>
                 <p>要证的就是 \(2&lt;x_1+x_2&lt;e\)。</p>
                 <div class="motto">一样高。左边一个，右边一个。</div>
             </div>
             <div class="solution-step">
-                <p><strong>3.</strong> 由已知图，下降段是 \((1,e)\)。这段上，谁高谁靠左。\(x_2\) 已经在这段里。</p>
-                <p>自己给 \(x_1\) 穿上裙子。只换常数 \(C\)：</p>
-                <div class="formula-block">$$y=C-x_1.$$</div>
-                <p>\(C=2\)。要找的数就是</p>
-                <div class="formula-block">$$y=2-x_1.$$</div>
-                <p>看新范围。由 \(0&lt;x_1&lt;1\)，</p>
-                <div class="formula-block">$$1&lt;y&lt;2.$$</div>
-                <p>又 \(2&lt;e\)，所以新范围进了 \((1,e)\)。它和 \(x_2\) 可以比。\(x_1\) 在上升段，不拿它直接比。</p>
-                <p>\(f\) 在这里递减，所以</p>
+                <p><strong>3.</strong> 由已知图，先看递增段 \((0,1)\)：\(f\) 在这里递增，函数值越大，横坐标就越大。\(x_1\) 在这段里。</p>
+                <p>再看下降段 \((1,e)\)：\(f\) 在这里递减，函数值越大，横坐标就越小。\(x_2\) 在这段里。</p>
+                <p>造 \(C-x_1\) 时，不要只看能不能凑出 \(2\) 和 \(e\)。还要看造完后的取值范围，尽量让它落在比较对象 \(x_2\) 所在的下降段。落进去了，才能用单调性。</p>
+                <p>\(C=2\) 时，新数是 \(2-x_1\)。由 \(0&lt;x_1&lt;1\)，</p>
+                <div class="formula-block">$$1&lt;2-x_1&lt;2.$$</div>
+                <p>又 \(2&lt;e\)，所以 \(2-x_1\) 进了 \((1,e)\)，可以和 \(x_2\) 比。\(f\) 在这里递减，所以</p>
                 <div class="formula-block">$$f(2-x_1)&gt;h \iff x_2&gt;2-x_1.$$</div>
                 <p>大于 \(2\)，就是要证左边。</p>
-                <p>同一个式子，\(C\) 换成 \(e\)：</p>
-                <div class="formula-block">$$y=e-x_1.$$</div>
-                <p>由 \(0&lt;x_1&lt;1\) 且 \(e&gt;2\)，</p>
-                <div class="formula-block">$$1&lt;e-1&lt;y&lt;e.$$</div>
-                <p>新范围也进了 \((1,e)\)。于是</p>
+                <p>\(C=e\) 时，新数是 \(e-x_1\)。由 \(0&lt;x_1&lt;1\) 且 \(e&gt;2\)，</p>
+                <div class="formula-block">$$1&lt;e-1&lt;e-x_1&lt;e.$$</div>
+                <p>它也进了 \((1,e)\)。于是</p>
                 <div class="formula-block">$$f(e-x_1)&lt;h \iff x_2&lt;e-x_1.$$</div>
-                <p>小于 \(e\)，就是要证左边。</p>
-                <div class="motto">裙子穿上了：\(2-x_1\) 和 \(e-x_1\)。这句黑话叫：极值点偏移。</div>
+                <p>小于 \(e\)，就是要证左边。先证大于 \(2\)，再证小于 \(e\)。</p>
+                <div class="motto">不只凑目标。造完看范围，进了同一个单调区间，函数值高低就变成横坐标左右。</div>
             </div>
             <div class="solution-step">
-                <p><strong>4.</strong> 由已知图，\(0&lt;x&lt;1\) 时曲线在绿线 \(y=x\) 的上方，所以</p>
-                <div class="formula-block">$$f(x)&gt;x.$$</div>
-            </div>
-            <div class="solution-step">
-                <p><strong>5.</strong> 把 \(x_1\) 写成 \(x\)。上一步已经有 \(f(x)&gt;x\)。再看 \(e-x\)。因为 \(\ln e=1\)，</p>
-                <div class="formula-block">$$1-\ln(e-x)=\ln e-\ln(e-x)=\ln\frac{e}{e-x},$$</div>
-                <p>所以</p>
-                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
-                <p>令 \(u=\dfrac{e}{e-x}\)。因为 \(0&lt;x&lt;1\)，这个 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)：</p>
-                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{e}{e-x}-1=\frac{x}{e-x}.$$</div>
-                <p>两边乘正数 \(e-x\)：</p>
-                <div class="formula-block">$$f(e-x)&lt;x.$$</div>
-                <p>因此 \(f(x)&gt;x&gt;f(e-x)\)。取 \(x=x_1\)，得到 \(f(e-x_1)&lt;h\)。\(e-x_1\) 在下降段上，高度比 \(h\) 低，所以在 \(x_2\) 右边。于是</p>
-                <div class="formula-block">$$x_1+x_2&lt;e,\qquad \frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
-                <div class="motto">于是 \(\dfrac{1}{a}+\dfrac{1}{b}&lt;e\)。</div>
-            </div>
-            <div class="solution-step">
-                <p><strong>6.</strong> 大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。设 \(0&lt;x&lt;1\)，令 \(t=1-x\)，则 \(0&lt;t&lt;1\)，\(2-x=1+t\)。由已知图，把 \(x\) 换成 \(1+t\)，得 \(\ln(1+t)&lt;t\)，于是</p>
+                <p><strong>4.</strong> 先证大于 \(2\)，就是 \(f(2-x_1)&gt;h\)。设 \(0&lt;x&lt;1\)，令 \(t=1-x\)，则 \(0&lt;t&lt;1\)，\(2-x=1+t\)。由已知图，把 \(x\) 换成 \(1+t\)，得 \(\ln(1+t)&lt;t\)，于是</p>
                 <div class="formula-block">$$f(1+t)=(1+t)\big(1-\ln(1+t)\big)&gt;(1+t)(1-t)=1-t^{2}.$$</div>
                 <p>由 \(\ln(1-t)&lt;-t\)，</p>
                 <div class="formula-block">$$f(1-t)=(1-t)\big(1-\ln(1-t)\big)&gt;(1-t)(1+t)=1-t^{2}.$$</div>
-                <p>\(f(2-x)\) 和 \(f(x)\) 都大于 \(1-t^{2}\)。这条线在两个高度下面。</p>
                 <div class="motto">\(1-t^{2}\) 在两个高度下面，得不出 \(f(2-x_1)&gt;h\)。</div>
             </div>
+            <div class="solution-step">
+                <p><strong>5.</strong> 再证小于 \(e\)，就是 \(f(e-x_1)&lt;h\)。先对 \(0&lt;x&lt;1\) 证明 \(f(e-x)&lt;x\)。按定义，</p>
+                <div class="formula-block">$$f(e-x)=(e-x)\big(1-\ln(e-x)\big).$$</div>
+                <p>因为 \(\ln e=1\)，</p>
+                <div class="formula-block">$$1-\ln(e-x)=\ln e-\ln(e-x)=\ln\frac{e}{e-x},$$</div>
+                <p>所以</p>
+                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
+                <p>令 \(u=\dfrac{e}{e-x}\)。由 \(0&lt;x&lt;1\) 得 \(e-1&lt;e-x&lt;e\)，分母为正，分子更大，所以 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)：</p>
+                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{e}{e-x}-1.$$</div>
+                <p>右边通分：</p>
+                <div class="formula-block">$$\frac{e}{e-x}-1=\frac{e-(e-x)}{e-x}=\frac{x}{e-x}.$$</div>
+                <p>两边乘正数 \(e-x\)：</p>
+                <div class="formula-block">$$f(e-x)&lt;x.$$</div>
+                <p>由已知图，\(0&lt;x&lt;1\) 时曲线在绿线上方，\(f(x)&gt;x\)。接上：</p>
+                <div class="formula-block">$$f(e-x)&lt;x&lt;f(x).$$</div>
+                <p>取 \(x=x_1\)。\(h=f(x_1)\)，所以</p>
+                <div class="formula-block">$$f(e-x_1)&lt;x_1&lt;h.$$</div>
+                <p>\(e-x_1\) 与 \(x_2\) 都在 \((1,e)\) 上。\(f(e-x_1)\) 比 \(h\) 小，横坐标就比 \(x_2\) 大。因此 \(x_2&lt;e-x_1\)，</p>
+                <div class="formula-block">$$x_1+x_2&lt;e,\qquad \frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
+                <div class="motto">小于 \(e\)，证完。</div>
+            </div>
             <div class="result-box">
-                小于 \(e\) 已经证完。大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。
+                大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。小于 \(e\) 已经证完。
             </div>
         </section>
 
         <section class="card">
             <div class="section-header">
                 <span class="step-num">连</span>
-                <h2>脱掉马甲，穿上裙子</h2>
+                <h2>拆开就是三下</h2>
             </div>
             <div class="handoff">
                 <article>
-                    <div class="tag">同构</div>
-                    <strong>\(F(a)=F(b)\)</strong>
-                    <div class="give">同一个函数，两个输入</div>
+                    <div class="tag">双变量等式</div>
+                    <strong>\(f(x_1)=f(x_2)\)</strong>
+                    <div class="give">先找共同函数</div>
                 </article>
                 <div class="arrow">接着用</div>
                 <article>
-                    <div class="tag">极值点偏移</div>
+                    <div class="tag">目标和里的数</div>
                     <strong>\(2-x_1\)，\(e-x_1\)</strong>
-                    <div class="give">自己穿上的裙子</div>
+                    <div class="give">造 \(C-x\)，先看范围</div>
                 </article>
                 <div class="arrow">接着用</div>
                 <article>
-                    <div class="tag">小知识</div>
-                    <strong>\(f(x)&gt;x&gt;f(e-x)\)</strong>
-                    <div class="give">小于 \(e\) 证完；大于 \(2\) 还差一句</div>
+                    <div class="tag">同一个单调区间</div>
+                    <strong>进了 \(x_2\) 的下降段</strong>
+                    <div class="give">函数值高低变成横坐标左右</div>
                 </article>
             </div>
-            <div class="motto">小于 \(e\) 用对数直线证完。大于 \(2\) 留着 \(f(2-x_1)&gt;h\)。</div>
+            <div class="motto">名字听起来吓人，其实就是这么回事。大于 \(2\) 还停在 \(f(2-x_1)&gt;h\)。小于 \(e\) 已经证完。</div>
+        </section>
+
+        <section class="card" data-nav="工具">
+            <div class="section-header">
+                <span class="step-num">具</span>
+                <h2>一道题，一套工具箱</h2>
+            </div>
+            <p>这道题的价值，不止最后那个和。经验不是用来背的，是要加工成工具的。反复拆，是五层。</p>
+            <div class="route">
+                <article>
+                    <div class="tag">第一层 · 代数变形</div>
+                    <strong>双变量关系转函数关系</strong>
+                    <p>一条等式，整理成同一个函数值相等。</p>
+                    <div class="formula-block">$$f(x_1)=f(x_2).$$</div>
+                </article>
+                <div class="down">接着拆</div>
+                <article>
+                    <div class="tag">第二层 · 函数图像</div>
+                    <strong>一样高，可能分在最高点两侧</strong>
+                    <p>由已知图，\((0,1)\) 递增，\((1,e)\) 上递减。相同函数值的两个横坐标，可能一个在左边，一个在右边。</p>
+                </article>
+                <div class="down">接着拆</div>
+                <article>
+                    <div class="tag">第三层 · 目标反推</div>
+                    <strong>根据目标反向构造</strong>
+                    <p>不直接硬算和，拆成两个比较。</p>
+                    <div class="formula-block">$$x_1+x_2&gt;2 \iff x_2&gt;2-x_1.$$</div>
+                    <div class="formula-block">$$x_1+x_2&lt;e \iff x_2&lt;e-x_1.$$</div>
+                </article>
+                <div class="down">接着拆</div>
+                <article>
+                    <div class="tag">第四层 · 构造与范围</div>
+                    <strong>用范围控制构造结果</strong>
+                    <p>造出来还不算完。新数要进比较对象所在的同一个单调区间，才能用单调性：横坐标谁大谁小，转成函数值谁高谁低。本题两个新数都进了下降段 \((1,e)\)。</p>
+                </article>
+                <div class="down">接着拆</div>
+                <article>
+                    <div class="tag">第五层 · 不等式工具</div>
+                    <strong>再证函数值谁高谁低</strong>
+                    <p>要证 \(x_2&gt;2-x_1\)，就是要证 \(f(2-x_1)&gt;h\)。这一句还可以换方法，还没证完。要证 \(x_2&lt;e-x_1\)，就是要证 \(f(e-x_1)&lt;h\)。这一句已经证完。</p>
+                </article>
+            </div>
+            <p>下次目标里再出现 \(x_1+x_2\)，第三层和第四层按这四步检查。</p>
+            <div class="route">
+                <article>
+                    <div class="tag">1 · 看目标</div>
+                    <strong>目标和里有 \(x_1+x_2\)</strong>
+                    <p>改写成 \(x_2\) 和 \(C-x_1\) 谁大谁小。</p>
+                </article>
+                <div class="down">接着</div>
+                <article>
+                    <div class="tag">2 · 做构造</div>
+                    <strong>造出 \(C-x_1\)</strong>
+                </article>
+                <div class="down">接着</div>
+                <article>
+                    <div class="tag">3 · 看范围</div>
+                    <strong>\(C-x_1\) 和 \(x_2\) 是否同一段</strong>
+                    <p>尽量让新数落进比较对象 \(x_2\) 所在的单调区间。没进同一段，单调性就用不成。</p>
+                </article>
+                <div class="down">接着</div>
+                <article>
+                    <div class="tag">4 · 用单调性</div>
+                    <strong>横坐标比较，转成函数值比较</strong>
+                    <p>进了同一段，才能转。下降段上，函数值越大，横坐标就越小。</p>
+                </article>
+            </div>
+            <p>带走之前，这五问要能自己答。</p>
+            <div class="route">
+                <article>
+                    <div class="tag">为什么要这样变形？</div>
+                    <strong>条件和所求不是同一对字母</strong>
+                    <p>变形是把 \(a\)、\(b\) 收成同一个函数的两个横坐标。目标和才是这两个横坐标的和。</p>
+                </article>
+                <div class="down">接着问</div>
+                <article>
+                    <div class="tag">为什么要构造 \(C-x\)？</div>
+                    <strong>单调性不会直接比一个和</strong>
+                    <p>它比的是两个横坐标。把和与常数 \(C\) 比，改成 \(x_2\) 与 \(C-x_1\) 比，目标才变成图像上能读的两个数。</p>
+                </article>
+                <div class="down">接着问</div>
+                <article>
+                    <div class="tag">为什么要检查取值范围？</div>
+                    <strong>凑出 \(2\) 或 \(e\)，只说明常数选对了</strong>
+                    <p>还要看造完的数落在哪一段。落错了，后面的单调性用不上。</p>
+                </article>
+                <div class="down">接着问</div>
+                <article>
+                    <div class="tag">为什么要进入同一个单调区间？</div>
+                    <strong>只有同一段，高低才换成左右</strong>
+                    <p>下降段上，函数值越大，横坐标就越小。不在同一段，高度比了也读不出谁在左、谁在右。</p>
+                </article>
+                <div class="down">接着问</div>
+                <article>
+                    <div class="tag">这个方法还能迁移到什么题目？</div>
+                    <strong>认结构，不背这一道的答案</strong>
+                    <p>先有 \(f(x_1)=f(x_2)\)，目标又是 \(x_1+x_2\) 和某个常数比，而且其中一个横坐标已经在已知的单调区间里。就先造 \(C-x\)，再看新数进没进那一段。不是每条双变量等式都这样，先看目标是不是一个和。</p>
+                </article>
+            </div>
+            <div class="motto">一道题，做一遍是求答案；反复拆解，是在建立自己的数学工具箱。</div>
         </section>
 
         <section class="card paper-card">
@@ -334,20 +428,20 @@
                 <p>由已知图，\(f\) 在 \((0,1)\) 上单调递增，在 \((1,+\infty)\) 上单调递减，\(f(1)=1\)，\(f(e)=0\)，且 \(x\) 靠近 \(0\) 时 \(f(x)\) 靠近 \(0\)。故</p>
                 <div class="formula-block">$$0&lt;x_1&lt;1&lt;x_2&lt;e,\qquad 0&lt;h&lt;1.$$</div>
                 <p>所求即 \(2&lt;x_1+x_2&lt;e\)。</p>
-                <p>令 \(y=C-x_1\)。取 \(C=2\)，由 \(0&lt;x_1&lt;1\) 得 \(1&lt;2-x_1&lt;2\)。又 \(e&gt;2\)，故 \(2-x_1\in(1,e)\)。取 \(C=e\)，得 \(e-1&lt;e-x_1&lt;e\)；又 \(e&gt;2\)，故 \(e-1&gt;1\)，从而 \(e-x_1\in(1,e)\)。两种取法的新范围都进入下降段 \((1,e)\)，故可与 \(x_2\) 比较函数值。</p>
-                <p>\(x_2\) 与 \(e-x_1\) 都在 \((1,e)\) 上，\(f\) 在此单调递减。故 \(x_2&lt;e-x_1\) 当且仅当 \(f(e-x_1)&lt;f(x_2)=h\)。</p>
-                <p>设 \(0&lt;x&lt;1\)。由已知图，曲线在绿线 \(y=x\) 上方，故</p>
-                <div class="formula-block">$$f(x)&gt;x.$$</div>
-                <p>又 \(\ln e=1\)，所以</p>
-                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
-                <p>令 \(u=\dfrac{e}{e-x}\)。则 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)，故</p>
-                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{x}{e-x}.$$</div>
-                <p>两边乘正数 \(e-x\)，得 \(f(e-x)&lt;x\)。因此 \(f(x)&gt;x&gt;f(e-x)\)。取 \(x=x_1\)，得 \(f(e-x_1)&lt;h\)，故 \(x_2&lt;e-x_1\)，即</p>
-                <div class="formula-block">$$\frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
+                <p>由 \(0&lt;x_1&lt;1\) 得 \(1&lt;2-x_1&lt;2\)。又 \(e&gt;2\)，故 \(2-x_1\in(1,e)\)。同理 \(e-1&lt;e-x_1&lt;e\)，且 \(e-1&gt;1\)，故 \(e-x_1\in(1,e)\)。二者都进入下降段 \((1,e)\)，可与 \(x_2\) 比较函数值。</p>
                 <p>\(x_2\) 与 \(2-x_1\) 都在 \((1,e)\) 上。故 \(x_2&gt;2-x_1\) 当且仅当 \(f(2-x_1)&gt;h\)。</p>
                 <p>设 \(0&lt;x&lt;1\)，令 \(t=1-x\in(0,1)\)。由已知图，\(\ln(1+t)&lt;t\)，\(\ln(1-t)&lt;-t\)，故</p>
                 <div class="formula-block">$$f(1+t)&gt;1-t^{2},\qquad f(1-t)&gt;1-t^{2}.$$</div>
                 <p>两个函数值都大于 \(1-t^{2}\)，不能由此得到 \(f(1+t)&gt;f(1-t)\)。因此 \(x_1+x_2&gt;2\) 尚未由此证出。</p>
+                <p>\(x_2\) 与 \(e-x_1\) 都在 \((1,e)\) 上，\(f\) 在此单调递减。故 \(x_2&lt;e-x_1\) 当且仅当 \(f(e-x_1)&lt;f(x_2)=h\)。</p>
+                <p>设 \(0&lt;x&lt;1\)。由已知图，曲线在绿线 \(y=x\) 上方，故</p>
+                <div class="formula-block">$$f(x)&gt;x.$$</div>
+                <p>又 \(\ln e=1\)，故 \(1-\ln(e-x)=\ln\dfrac{e}{e-x}\)，从而</p>
+                <div class="formula-block">$$f(e-x)=(e-x)\ln\frac{e}{e-x}.$$</div>
+                <p>令 \(u=\dfrac{e}{e-x}\)。由 \(0&lt;x&lt;1\) 得 \(u&gt;1\)。由已知的对数图，\(\ln u&lt;u-1\)，且 \(\dfrac{e}{e-x}-1=\dfrac{x}{e-x}\)，故</p>
+                <div class="formula-block">$$\ln\frac{e}{e-x}&lt;\frac{x}{e-x}.$$</div>
+                <p>两边乘正数 \(e-x\)，得 \(f(e-x)&lt;x\)。因此 \(f(e-x)&lt;x&lt;f(x)\)。取 \(x=x_1\)，得 \(f(e-x_1)&lt;x_1&lt;h\)，故 \(x_2&lt;e-x_1\)，即</p>
+                <div class="formula-block">$$\frac{1}{a}+\frac{1}{b}&lt;e.$$</div>
             </div>
         </section>
     </div>
