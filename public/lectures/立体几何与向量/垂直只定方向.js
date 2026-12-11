@@ -56,25 +56,90 @@ function dot(parent, p) {
     mesh.position.copy(toThree(p));
     parent.add(mesh);
 }
+/** 把「√3」拆成普通字与根号段；画布上画出带横线的根号，不用裸 √。 */
+function parseLabelParts(text) {
+    const parts = [];
+    const re = /√([0-9]+(?:\/[0-9]+)?)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+        if (m.index > last) parts.push({ kind: 'plain', s: text.slice(last, m.index) });
+        parts.push({ kind: 'sqrt', s: m[1] });
+        last = m.index + m[0].length;
+    }
+    if (last < text.length) parts.push({ kind: 'plain', s: text.slice(last) });
+    return parts.length ? parts : [{ kind: 'plain', s: text }];
+}
 function spriteText(text, color, worldH = 0.22) {
     const board = document.createElement('canvas');
     const ctx = board.getContext('2d');
     const font = '700 96px "Cambria Math", "Times New Roman", "Microsoft YaHei", serif';
+    const parts = parseLabelParts(text);
     ctx.font = font;
-    const width = Math.ceil(ctx.measureText(text).width + 36);
+    const padX = 18;
     const height = 128;
+    const baseline = height / 2 + 6;
+    const radicalGap = 10;
+    const barPad = 6;
+    let contentW = 0;
+    parts.forEach((p) => {
+        if (p.kind === 'plain') contentW += ctx.measureText(p.s).width;
+        else {
+            const rw = ctx.measureText(p.s).width;
+            contentW += 28 + barPad + rw + 4;
+        }
+    });
+    const width = Math.ceil(contentW + padX * 2);
     board.width = width;
     board.height = height;
     ctx.font = font;
     ctx.fillStyle = color;
-    ctx.textAlign = 'center';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, width / 2, height / 2 + 6);
+    let x = padX;
+    parts.forEach((p) => {
+        if (p.kind === 'plain') {
+            ctx.fillText(p.s, x, baseline);
+            x += ctx.measureText(p.s).width;
+            return;
+        }
+        const rw = ctx.measureText(p.s).width;
+        const tipX = x + 4;
+        const tipY = baseline + 28;
+        const kinkX = tipX + 10;
+        const kinkY = baseline + 10;
+        const topX = kinkX + 14;
+        const topY = baseline - 38;
+        const barEnd = topX + barPad + rw + 2;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(kinkX, kinkY);
+        ctx.lineTo(topX, topY);
+        ctx.lineTo(barEnd, topY);
+        ctx.stroke();
+        ctx.fillText(p.s, topX + barPad, baseline);
+        x = barEnd + radicalGap;
+    });
     const map = new THREE.CanvasTexture(board);
     map.colorSpace = THREE.SRGBColorSpace;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }));
     sprite.scale.set(worldH * (width / height), worldH, 1);
     return sprite;
+}
+function setNote(el, html, plain) {
+    if (!el) return;
+    if (html) {
+        el.innerHTML = html;
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([el]).catch(function () {});
+        }
+    } else if (plain) {
+        el.textContent = plain;
+    }
 }
 function addLabel(parent, text, math, color, worldH = 0.22) {
     const sprite = spriteText(text, color, worldH);
@@ -144,7 +209,7 @@ function applyCabinet(camera) {
  *   rootId: string, canvasId: string, fallbackId: string, shotId: string, noteId: string,
  *   mode: 1|2, hasRoof?: boolean,
  *   ids: Record<string, string>,
- *   noteText: string, planeLabel: string,
+ *   noteText?: string, noteHtml?: string, planeLabel: string,
  *   eye: number[], at: number[]
  * }} cfg
  */
@@ -268,7 +333,7 @@ function mountFigure(cfg) {
             arrow(vectorGroup, P, B, TARGET);
             arrow(vectorGroup, B, C, IN_PLANE);
         }
-        if (noteEl) noteEl.textContent = cfg.noteText;
+        setNote(noteEl, cfg.noteHtml, cfg.noteText);
         applyVis();
     }
 
@@ -358,10 +423,10 @@ function mountFigure(cfg) {
             persp.position.copy(toThree([3.6, -6.2, 3.8]));
             controls.target.copy(toThree([0.2, 0.1, 0.4]));
             controls.update();
-            if (noteEl) {
-                noteEl.textContent =
-                    '完整房顶：A 是底面中心，P 在正上方。蓝色高亮是题目里的那 1/4；可旋转查看。';
-            }
+            setNote(
+                noteEl,
+                '完整房顶：\\(A\\) 是底面中心，\\(P\\) 在正上方。蓝色高亮是题目里的那 \\(\\dfrac{1}{4}\\)；可旋转查看。出题人的来路就是这座屋顶。'
+            );
         } else {
             buildPyramid();
             framePyramid();
@@ -494,7 +559,7 @@ const fig1 = mountFigure({
     noteId: 'viewNote1',
     mode: 1,
     hasRoof: true,
-    noteText: '第（1）问：A 原点，AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。图上 AD=BC=1，ABCD 是矩形。',
+    noteHtml: '第（1）问：屋顶一块。图上 \\(AD=BC=1\\)，\\(ABCD\\) 是矩形。坐标对照：\\(A\\) 原点，\\(AB\\) 为 \\(x\\) 轴，\\(AD\\) 为 \\(y\\) 轴，\\(AP\\) 为 \\(z\\) 轴。',
     planeLabel: '平面 PBC',
     eye: [1.2, -5.8, 4.5],
     at: [0.85, 0.55, 0.6],
@@ -513,7 +578,7 @@ mountFigure({
     noteId: 'viewNote2',
     mode: 2,
     hasRoof: false,
-    noteText: '第（2）问：AD⊥DC，D=(√3/2, 3/2, 0)，AD=√3。高亮平面 ACP 与 CDP。',
+    noteHtml: '第（2）问：\\(AD\\perp DC\\)，\\(D=(\\dfrac{\\sqrt{3}}{2},\\dfrac{3}{2},0)\\)，\\(AD=\\sqrt{3}\\)。高亮平面 \\(ACP\\) 与 \\(CDP\\)。',
     planeLabel: '二面角',
     eye: [1.4, -5.6, 4.3],
     at: [0.95, 0.7, 0.6],

@@ -110,7 +110,7 @@
         })();
     </script>
 </head>
-<body class="lecture" data-path-note="两问各自用一个「若」。第（2）问重新设点，不接第（1）问的方向。">
+<body class="lecture" data-path-note="先认屋顶来路。两问各自用一个「若」。第（2）问重新设点，不接第（1）问的方向。">
     <div class="now-asking" id="nowAsking">
         <div class="bar-tools">
             <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
@@ -126,11 +126,10 @@
         <header>
             <div class="section-kicker">空间向量</div>
             <h1>垂直只定方向</h1>
-            <p>两问都用「若」开头，条件各自成立，结论不互相借用。</p>
-            <p>第（1）问是一条垂直。垂直写成数量积等于 \(0\)，解出来的是方向。\(AD\) 的长度没给，证明里留成字母。方向和平面里的棱 \(BC\) 相同，线面平行就写完了。</p>
-            <p>第（2）问换成 \(AD\perp DC\)，再给二面角的正弦，这次求的是长度。</p>
+            <p>先认空间结构：四棱锥是屋顶的一块。再谈垂直定方向与二面角。</p>
+            <p>两问都用「若」开头，条件各自成立，结论不互相借用。第（1）问垂直只定方向；第（2）问换垂直条件后求长度。</p>
             <div class="badge-group">
-                <span class="badge">建系</span>
+                <span class="badge">屋顶</span>
                 <span class="badge">垂直定方向</span>
                 <span class="badge">线面平行</span>
                 <span class="badge">二面角</span>
@@ -148,15 +147,87 @@
             </div>
         </section>
 
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先认屋顶；再谈垂直与二面角</h2>
+            </div>
+            <p>两问共用四棱锥 \(P\text{-}ABCD\)。空间结构必须先识别：锥的来路是<strong>屋顶</strong>——题目图是完整房顶的一块（\(P\) 在 \(A\) 正上方时，常是 \(\dfrac{1}{4}\)）。认清来路后再写垂直、平行；不要一上来建系硬算。</p>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>出题人的来路是屋顶。第（1）问用一条垂直卡住 \(AD\) 的方向，证明线面平行；第（2）问换垂直条件，用二面角的正弦定出长度。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>来路还是「四棱锥」三个字，空间结构没认成屋顶，就建坐标系硬算——愚蠢。第（1）问还去求 \(AD\) 的长度；第（2）问把第（1）问的方向直接搬过来。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>四问：为什么选 \(P\) 使 \(PA\perp\) 底面？为什么给 \(AB=\sqrt{3}\)、\(BC=1\)、\(AC=2\)？为什么第（1）问设 \(AD\perp PB\)、第（2）问设 \(AD\perp DC\)？他想让你还原哪个几何原型？答：勾股先逼出底面直角；原型是屋顶一角；第（1）问垂直只定方向，第（2）问才定长。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：屋顶来路</h4>
+                    <p>锥 → 屋顶。完整房顶可拼回；题目只给一块。垂直、平行都在这块屋顶上读。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：垂直定方向</h4>
+                    <p>\(AD\perp PB\) 只解出方向，长度留字母；方向与 \(BC\) 相同则线面平行。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：二面角定长</h4>
+                    <p>换 \(AD\perp DC\) 后，正弦写成法向量；丢掉退化点，得到 \(AD\)。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">四棱锥 \(P\text{-}ABCD\)，\(PA\perp\) 底面</td>
+                                <td data-label="白话">出题人的来路是屋顶的一块</td>
+                                <td data-label="执行">先认屋顶；必要时点「完整房顶」拼回整座</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(AB=\sqrt{3}\)，\(BC=1\)，\(AC=2\)</td>
+                                <td data-label="白话">三边凑直角，底面先摆正</td>
+                                <td data-label="执行">\(AB^{2}+BC^{2}=AC^{2}\implies\angle ABC=90^{\circ}\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">若 \(AD\perp PB\)</td>
+                                <td data-label="白话">垂直只定方向，不先求长</td>
+                                <td data-label="执行">几何：落到射影；或 \(\overrightarrow{AD}\cdot\overrightarrow{PB}=0\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">若 \(AD\perp DC\)，给二面角正弦</td>
+                                <td data-label="白话">换条件后才定长度</td>
+                                <td data-label="执行">重新设 \(D\)；法向量写 \(\sin\theta\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">空间结构必须识别出来，因为那是出题人的来路：这里是屋顶。</div>
+        </section>
+
         <section class="card" data-nav="已知">
             <div class="section-header">
                 <span class="step-num">知</span>
-                <h2>先把底面和坐标系看清楚</h2>
+                <h2>先认屋顶与底面直角；坐标后用</h2>
             </div>
             <p>三条边先算一个直角。由勾股关系：</p>
             <div class="formula-block">$$AB^{2}+BC^{2}=3+1=4=AC^{2}.$$</div>
-            <p>所以 \(\angle ABC=90^{\circ}\)，即 \(AB\perp BC\)。</p>
-            <p>建系：\(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C=(\sqrt{3},1,0)\)（\(BC=1\)）。第（1）问由图得 \(AD\parallel BC\)，下图取 \(AD=BC=1\)，即 \(D=(0,1,0)\)，\(ABCD\) 是矩形。第（2）问另有一张图。</p>
+            <p>所以 \(\angle ABC=90^{\circ}\)，即 \(AB\perp BC\)。这是在屋顶底面上把直角摆正，还不是请你立刻开坐标。</p>
+            <p>后面代数对照时再用：\(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C=(\sqrt{3},1,0)\)（\(BC=1\)）。第（1）问由图得 \(AD\parallel BC\)，下图取 \(AD=BC=1\)，即 \(D=(0,1,0)\)，\(ABCD\) 是矩形。第（2）问另有一张图。</p>
             <div class="mindset-box">
                 <div class="mindset-title">平时答题</div>
                 <p>题目原图只看，不在上面画。每一问先在草稿纸上独立抄一张图；辅助线画在抄图上，免得污染原题。抄图时先只画题目给出的点、边和垂直关系，不要把第（1）问推导出来的结论带进去。</p>
@@ -174,7 +245,7 @@
                 </tbody>
             </table>
             <div class="interactive-panel">
-                <div class="interactive-title" id="viewNote1">第（1）问：\(A\) 原点，\(AB\) 是 \(x\) 轴，\(AD\) 是 \(y\) 轴，\(AP\) 是 \(z\) 轴。图上 \(AD=BC=1\)，\(ABCD\) 是矩形。</div>
+                <div class="interactive-title" id="viewNote1">第（1）问：屋顶一块。图上 \(AD=BC=1\)，\(ABCD\) 是矩形。坐标对照：\(A\) 原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。</div>
                 <div class="stage-toolbar">
                     <button type="button" id="real1" class="active">真实 3D</button>
                     <button type="button" id="paper1">高考斜二测</button>
@@ -193,7 +264,7 @@
                 </div>
                 <p class="cap">题目图是房顶的 \(\dfrac{1}{4}\)（顶点 \(P\) 在中心 \(A\) 正上方）。点「完整房顶」拼成整座。高考斜二测：\(x\) 右、\(z\) 上、\(y\) 右上。</p>
             </div>
-            <div class="motto">\(A\) 原点，\(AB\) 是 \(x\)，\(AD\) 是 \(y\)，\(AP\) 是 \(z\)。后面只用这套坐标。</div>
+            <div class="motto">先认屋顶与底面直角；坐标是后面的对照工具，不是来路。</div>
         </section>
 
         <section class="card" data-nav="第（1）问思路">
@@ -203,29 +274,29 @@
             </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>条件是 \(AD\perp PB\)，所求是 \(AD\) 平行于平面 \(PBC\)。</p>
+                <p>条件是 \(AD\perp PB\)，所求是 \(AD\) 平行于平面 \(PBC\)。在屋顶这一块上，垂直只用来定方向。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>把 \(AD\) 的长度求出来才肯往下写。垂直条件只给一个数量积，解出来的是方向，\(y\) 留着。</p>
+                <p>结构没认清就建系硬算；或把 \(AD\) 的长度求出来才肯往下写。垂直条件只定方向，长度留着。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「垂直」配上「线面平行」。它招呼的是：先求方向，再在平面里找一条同方向的直线。</p>
+                <p>暗号是「垂直」配上「线面平行」。几何主线：斜线垂直先落到底面射影；坐标对照放在后面。</p>
             </div>
 
             <div class="case-grid">
                 <div class="case-card">
-                    <h4>考点一：建系</h4>
-                    <p>底面直角摆好三轴。\(D\) 在底面内，坐标是 \((x,y,0)\)。</p>
+                    <h4>考点一：几何先</h4>
+                    <p>\(AD\perp\) 平面 \(PAB\) 后得 \(AD\perp AB\)，再与 \(BC\) 平行。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点二：垂直定方向</h4>
-                    <p>\(\overrightarrow{AD}\cdot\overrightarrow{PB}=0\) 解出 \(x=0\)。方向沿着 \(y\) 轴，长度仍是 \(y\)。</p>
+                    <p>代数对照时 \(\overrightarrow{AD}\cdot\overrightarrow{PB}=0\) 解出方向，长度仍是字母。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点三：线面平行</h4>
-                    <p>\(\overrightarrow{AD}=y\,\overrightarrow{BC}\)，而 \(BC\) 在平面 \(PBC\) 内。方向相同，线就平行于这个平面。</p>
+                    <p>\(AD\parallel BC\)，而 \(BC\) 在平面 \(PBC\) 内。方向相同，线就平行于这个平面。</p>
                 </div>
             </div>
 
@@ -267,37 +338,9 @@
         <section class="card" data-q="第（1）问">
             <div class="section-header">
                 <span class="step-num">证</span>
-                <h2>方向相同，线就平行于平面</h2>
+                <h2>几何主线：垂直先落到影子上</h2>
             </div>
-            <div class="ask">求证 \(AD\parallel\) 平面 \(PBC\)。</div>
-            <div class="solution-step">
-                <p>沿用上面的坐标系。设</p>
-                <div class="formula-block">$$D=(x,y,0),\qquad \overrightarrow{AD}=(x,y,0).$$</div>
-                <p>\(PB\) 的方向是</p>
-                <div class="formula-block">$$\overrightarrow{PB}=B-P=(\sqrt{3},0,-2).$$</div>
-                <p>由 \(AD\perp PB\)，</p>
-                <div class="formula-block">$$(x,y,0)\cdot(\sqrt{3},0,-2)=0.$$</div>
-                <p>即 \(\sqrt{3}\,x=0\)，因此 \(x=0\)。于是</p>
-                <div class="formula-block">$$\overrightarrow{AD}=(0,y,0).$$</div>
-                <p>再看底面这条棱：</p>
-                <div class="formula-block">$$\overrightarrow{BC}=C-B=(0,1,0),$$</div>
-                <p>所以 \(\overrightarrow{AD}=y\,\overrightarrow{BC}\)。\(BC\) 在平面 \(PBC\) 内，故 \(AD\parallel BC\)，从而</p>
-                <div class="formula-block">$$AD\parallel\text{平面 }PBC.$$</div>
-                <p>这里默认底面是非退化四边形，即 \(AD\neq 0\)，且 \(AD\) 不落在平面 \(PBC\) 上。\(y\) 的具体值不用求。</p>
-            </div>
-            <div class="result-box">\(AD\parallel\) 平面 \(PBC\)。</div>
-        </section>
-
-        <section class="card" data-nav="几何法">
-            <div class="section-header">
-                <span class="step-num">几</span>
-                <h2>不建系，垂直先落到影子上</h2>
-            </div>
-            <div class="ask">仍求证 \(AD\parallel\) 平面 \(PBC\)。</div>
-            <div class="mindset-box">
-                <div class="mindset-title">几何法</div>
-                <p>还是先说明 \(AD\) 与 \(BC\) 同方向。\(BC\) 已经在平面 \(PBC\) 里，方向相同，线就平行于这个平面。长度仍然不用求。</p>
-            </div>
+            <div class="ask">若 \(AD\perp PB\)，求证 \(AD\parallel\) 平面 \(PBC\)。</div>
             <div class="solution-step">
                 <p>底面直角与前面相同：</p>
                 <div class="formula-block">$$AB^{2}+BC^{2}=3+1=4=AC^{2},$$</div>
@@ -317,6 +360,32 @@
             <div class="motto">斜线上的垂直，先落到它在底面的影子上。</div>
         </section>
 
+        <section class="card" data-nav="代数对照">
+            <div class="section-header">
+                <span class="step-num">对</span>
+                <h2>代数对照：坐标验证同一件事</h2>
+            </div>
+            <div class="ask">若 \(AD\perp PB\)，求证 \(AD\parallel\) 平面 \(PBC\)。</div>
+            <p>几何主线已经写完。下面用坐标核对，不是另起一条「先建系」的正道。</p>
+            <div class="solution-step">
+                <p>取 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。设</p>
+                <div class="formula-block">$$D=(x,y,0),\qquad \overrightarrow{AD}=(x,y,0).$$</div>
+                <p>\(PB\) 的方向是</p>
+                <div class="formula-block">$$\overrightarrow{PB}=B-P=(\sqrt{3},0,-2).$$</div>
+                <p>由 \(AD\perp PB\)，</p>
+                <div class="formula-block">$$(x,y,0)\cdot(\sqrt{3},0,-2)=0.$$</div>
+                <p>即 \(\sqrt{3}\,x=0\)，因此 \(x=0\)。于是</p>
+                <div class="formula-block">$$\overrightarrow{AD}=(0,y,0).$$</div>
+                <p>再看底面这条棱：</p>
+                <div class="formula-block">$$\overrightarrow{BC}=C-B=(0,1,0),$$</div>
+                <p>所以 \(\overrightarrow{AD}=y\,\overrightarrow{BC}\)。\(BC\) 在平面 \(PBC\) 内，故 \(AD\parallel BC\)，从而</p>
+                <div class="formula-block">$$AD\parallel\text{平面 }PBC.$$</div>
+                <p>这里默认底面是非退化四边形，即 \(AD\neq 0\)，且 \(AD\) 不落在平面 \(PBC\) 上。\(y\) 的具体值不用求。</p>
+            </div>
+            <div class="result-box">\(AD\parallel\) 平面 \(PBC\)（与几何主线同一结论）。</div>
+            <div class="motto">坐标是对照，不是来路。</div>
+        </section>
+
         <section class="card" data-nav="第（2）问思路">
             <div class="section-header">
                 <span class="step-num">想</span>
@@ -328,12 +397,11 @@
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>第（1）问的 \(x=0\) 只属于那一问。这一问的 \(D\) 要重新设成 \((x,y,0)\)。</p>
-                <p>\(D\) 与 \(B\) 重合时，正弦也等于 \(\dfrac{\sqrt{42}}{7}\)。底面这时只剩三角形，四棱锥不存在，这个解要丢掉。</p>
+                <p>把第（1）问的方向直接搬过来；或来路没认清就只看法向量硬算。这一问的 \(D\) 要重新设。\(D\) 与 \(B\) 重合时正弦也对，但底面退化，解要丢掉。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>\(AD\perp DC\) 是底面里的数量积。二面角 \(A\text{-}CP\text{-}D\) 是平面 \(ACP\) 与平面 \(CDP\) 的夹角，正弦由两个法向量的数量积写出来。</p>
+                <p>为什么换 \(AD\perp DC\)？为什么给二面角正弦？他要你在同一屋顶上把长度定下来。\(AD\perp DC\) 是底面数量积；正弦由两法向量写出。</p>
             </div>
             <div class="case-grid">
                 <div class="case-card">
@@ -456,6 +524,45 @@
             <div class="result-box">\(AD=\sqrt{3}\)。</div>
             <div class="motto">正弦写成法向量的数量积。\(D\) 与 \(B\)、\(C\) 重合的解单独丢掉。</div>
         </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>同一屋顶；两问「若」各管一段</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">来路</div>
+                    <strong>屋顶一块</strong>
+                    <div class="give">锥 → 屋顶；底面勾股先摆直角</div>
+                </article>
+                <div class="arrow">第（1）问</div>
+                <article>
+                    <div class="tag">（1）</div>
+                    <strong>垂直定方向</strong>
+                    <div class="give">\(AD\perp PB\) → \(AD\parallel BC\) → 线面平行；长度留着</div>
+                </article>
+                <div class="arrow">换「若」</div>
+                <article>
+                    <div class="tag">（2）</div>
+                    <strong>二面角定长</strong>
+                    <div class="give">\(AD\perp DC\) + 正弦 → 重新设 \(D\) → \(AD=\sqrt{3}\)</div>
+                </article>
+            </div>
+            <div class="motto">先认来路是屋顶；两问条件不串用，几何主线在前，坐标对照在后。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">卷</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> 由 \(AB^{2}+BC^{2}=AC^{2}\) 得 \(\angle ABC=90^{\circ}\)。又 \(PA\perp\) 平面 \(ABCD\)，故 \(PA\perp AB\)、\(PA\perp AD\)。已知 \(AD\perp PB\)，且 \(PA\)、\(PB\) 交于 \(P\) 并在平面 \(PAB\) 内，故 \(AD\perp\) 平面 \(PAB\)，从而 \(AD\perp AB\)。于是底面内 \(AD\perp AB\)、\(BC\perp AB\)，得 \(AD\parallel BC\)。又 \(BC\subset\) 平面 \(PBC\)，且 \(AD\) 不在平面 \(PBC\) 内，故 \(AD\parallel\) 平面 \(PBC\)。</p>
+                <p><strong>（2）</strong> 以 \(A\) 为原点，\(AB\)、过 \(A\) 且垂直于 \(AB\) 的底面方向、\(AP\) 为轴。由 \(AD\perp DC\) 与二面角 \(A\text{-}CP\text{-}D\) 的正弦 \(\dfrac{\sqrt{42}}{7}\)，设法向量得方程；舍去 \(D\) 与 \(B\)、\(C\) 重合的退化解，得 \(AD=\sqrt{3}\)。</p>
+            </div>
+        </section>
     </div>
 
 <script type="importmap">
@@ -466,7 +573,7 @@
   }
 }
 </script>
-<script type="module" src="垂直只定方向.js?v=39"></script>
+<script type="module" src="垂直只定方向.js?v=40"></script>
     <script>
         (function () {
             var bar = document.getElementById('nowAsking');
