@@ -110,7 +110,7 @@
         })();
     </script>
 </head>
-<body class="lecture" data-path-note="第（1）问等体积。第（2）问先几何（面面垂直、镜像），坐标法作对照。">
+<body class="lecture" data-path-note="第（1）问等体积。第（2）问几何主线（结构→镜像→截面）；代数对照（坐标→法向量）保留不删。">
     <div class="now-asking" id="nowAsking">
         <div class="bar-tools">
             <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
@@ -270,6 +270,16 @@
                 <h2>第（2）问：面面垂直落到直角，镜像叠成平面角</h2>
             </div>
             <div class="ask">设 \(D\) 为 \(A_1C\) 的中点，\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，求二面角 \(A\text{-}BD\text{-}C\) 的正弦值。</div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>几何主线</h4>
+                    <p>空间结构（立方体一角）→ 镜像平面 \(\pi\) → 截面垂面 → 二面角。</p>
+                </div>
+                <div class="case-card">
+                    <h4>代数对照</h4>
+                    <p>坐标建系 → 法向量 → 二面角。不删；放在「还有没有更少计算的解法？」第 4 步与标准解答另解。</p>
+                </div>
+            </div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>已知等长与面面垂直，所求是二面角的正弦。先找垂直、全等、镜像，再落到平面角。</p>
@@ -376,13 +386,13 @@
                 <p><strong>3. 纯几何（少谈变换名，全等已经够）</strong></p>
                 <p>\(\triangle ABD\cong\triangle CBD\)（\(SSS\)）。这个全等把 \(A\) 送到 \(C\)、把 \(B\)、\(D\) 留在原地，因而把 \(BD\) 上的点留在原地，也就把「\(A\) 到 \(BD\) 的垂足」送到「\(C\) 到 \(BD\) 的垂足」。垂足唯一，故仍是同一个 \(F\)。后面用勾股求 \(AF\)，再用余弦定理求 \(\angle AFC\)，与主线同一套数。这里没有少算多少步；它说明：所谓镜像，就是这个固定 \(BD\) 的全等所实现的反射。</p>
 
-                <p><strong>4. 向量法（最后对照）</strong></p>
+                <p><strong>4. 代数对照：坐标 → 法向量 → 二面角</strong></p>
+                <p>这条路线保留，不删。它不依赖先认出立方体中心；代价是坐标与叉积。几何主线已经写清时，它用来核对。</p>
                 <p>以 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AA_1\) 为 \(z\) 轴。由面面垂直与体积、面积得</p>
                 <div class="formula-block">$$A=(0,0,0),\quad B=(2,0,0),\quad C=(2,2,0),\quad A_1=(0,0,2),\quad D=(1,1,1).$$</div>
-                <p>取法向量</p>
+                <p>这正是立方体一角放进坐标系后的样子。取法向量</p>
                 <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2),\qquad \vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
                 <p>两法向量夹角 \(\varphi\) 满足 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同，仍得 \(\dfrac{\sqrt{3}}{2}\)。</p>
-                <p>向量法不依赖先认出立方体中心；代价是坐标与叉积。几何关系已经清楚时，它只作核对。</p>
             </div>
             <div class="motto">镜像证的是垂足重合；截面用的是二面角定义；全等是同一件事的另一说法；向量放在最后对照。</div>
         </section>
