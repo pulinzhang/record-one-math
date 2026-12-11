@@ -144,7 +144,7 @@ const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 
 棱：看得见的用 `LineBasicMaterial` 实线；看不见的用 `LineDashedMaterial`，并 `computeLineDistances()`。骨架棱 `0x3a4460`。
 
-向量用 `ArrowHelper`（或圆柱加圆锥）。法向量 \(\boldsymbol n\) 为 `0xff4d6d`；要平行或垂直的目标向量为 `0x3ddc84`；平面里的辅助向量为 `0xffb84d`。
+向量用 `ArrowHelper`（或圆柱加圆锥）。法向量 \(\vec n\) 为 `0xff4d6d`；要平行或垂直的目标向量为 `0x3ddc84`；平面里的辅助向量为 `0xffb84d`。
 
 平面是半透明 `Mesh`：`color: 0x4f7cff`，`transparent: true`，`opacity: 0.2`，`side: THREE.DoubleSide`，`depthWrite: false`，尺寸盖住相关的线段。直角用红色或黑色小方块。
 
@@ -153,7 +153,7 @@ const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 - 用 import map 把 `three` 指到本地，例如 `../../js/three/three.module.js?v=1`。`OrbitControls.js` 里是 `from 'three'`，靠这张表解析，不改库里的那一行。`three.module.js` 里两处 `./three.core.js` 带上同一个 `?v=N`。库没载入时，容器里写「图像未能载入。」
 - 打开就看见模型。学生不填数、不输坐标、不写式子。交互是视角切换、点、拖、滚轮。真实 3D 必须可旋转、可滚轮放大缩小、可平移；一拖，相机就交给学生，不再跟过去。斜二测只许切过来看，拖不改变角度；切回真实 3D 后，旋转与缩放立刻恢复。
 - 每点一步都当场有反馈：高亮、变色、向量长出来，或真实 3D 相机转到该看的角度。
-- 关键等式要有一次看得见的确认。例如 \(\overrightarrow{AD}\cdot\boldsymbol{n}=0\)：相关的向量和平面收到同一种颜色，点积逐项收到 0，再闪光一下。这一下只确认几何关系。不设积分、排名、闯关，不记谁点得快。
+- 关键等式要有一次看得见的确认。例如 \(\overrightarrow{AD}\cdot\vec n=0\)：相关的向量和平面收到同一种颜色，点积逐项收到 0，再闪光一下。这一下只确认几何关系。不设积分、排名、闯关，不记谁点得快。
 - 连着播要有「播放 / 暂停」，默认不自动开播。一拖或一点就停在当前步。斜二测不跟着旋转。
 - 单独的立体演示，舞台可以占主视野，尺寸写在这一页。嵌进讲义时，先在 `site.css` 写舞台类再引用，不在讲义页里写宽度。
 - 坐标和画法以本节为准。对照场景是 `public/lectures/立体几何与向量/坐标映射测试.html`。已有页面若把数学坐标直接放进 `Vector3`、并把 `camera.up` 设为 \((0,0,1)\)，那是旧写法，新场景不要照抄。不要顺手改那些旧页，除非这次的任务就是改那一页。
@@ -170,6 +170,14 @@ const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 - 脚本：`js/site.js?v=1`、`../../js/site.js?v=1`；平面图 `../../js/jsxgraphcore.js?v=1`；立体图在 import map 里写 `../../js/three/three.module.js?v=1`
 - 公式：本地链写 `vendor/tex-svg.js?v=1` 或 `../../vendor/tex-svg.js?v=1`（CDN 备用链不改）
 
+### 公式（MathJax）
+
+本地只有合并后的单文件 `public/vendor/tex-svg.js`，**没有** `vendor/input/tex/extensions/` 目录。新讲义 `head` 里必须照现有页抄完整引导：先写 `window.MathJax = { tex, svg }`，再按本地 → CDN 顺序动态加载；不要只写一条 `<script src="…/tex-svg.js">`。讲义在 `lectures/…/` 下用 `../../vendor/tex-svg.js?v=N`；`public/方法/` 下用 `../vendor/tex-svg.js?v=N`。
+
+- **禁止** `\boldsymbol`、`\bm`。它们会去拉 `vendor/input/tex/extensions/boldsymbol.js`，本地 404，整页公式不再排版，只剩原始 `$…$`。
+- 法向量、向量名用 `\vec n`、`\vec n_1`（与「垂直只定方向」一致）。粗体拉丁字母用 `\mathbf`（已在合并包里）。
+- 改完后看一眼：页面上应出现 `mjx-container`，不能整页仍是美元号原文。
+
 哪个文件改了，就只把各页里**该文件**的 `?v=N` 加 1（`?v=1` → `?v=2`）。新讲义照当前各文件版本写，不另起一套。`site.js` 里拼打印页时用到的本地 `tex-svg` / `site.css` 也要带同一版本。
 
-改完核对：数学是否正确，是否适合该年级，有没有重复推导和多余解释，页面功能是否还在。
+改完核对：数学是否正确，是否适合该年级，有没有重复推导和多余解释，页面功能是否还在；公式是否已由 MathJax 排版。

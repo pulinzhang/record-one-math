@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>空间向量 · 等体积两头量</title>
+    <style>
+        body.lecture .stage-view {
+            position: relative;
+            height: min(68vh, 640px);
+            min-height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#fbfdff, #f0f5fb);
+            border: 1px solid var(--border);
+        }
+        body.lecture .stage-view canvas { width: 100%; height: 100%; display: block; }
+        body.lecture .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0.35rem 0 0.75rem;
+        }
+        body.lecture .stage-toolbar button {
+            appearance: none;
+            border: 1px solid #d6deea;
+            background: #fff;
+            color: #263247;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px #0000000a;
+        }
+        body.lecture .stage-toolbar button.active {
+            color: #fff;
+            background: #2457c5;
+            border-color: #2457c5;
+        }
+        body.lecture .stage-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            color: #64748b;
+        }
+        @media (max-width: 800px) {
+            body.lecture .stage-view { min-height: 360px; height: 58vh; }
+        }
+        body.lecture .stage-shot { display: none; width: 100%; height: auto; }
+        @media print {
+            body.lecture .stage-view {
+                display: block;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                background: #fff;
+                border: none;
+            }
+            body.lecture .stage-view canvas,
+            body.lecture .stage-view .print-hide,
+            body.lecture .stage-toolbar,
+            body.lecture .stage-view + .cap { display: none !important; }
+            body.lecture .stage-shot { display: block; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture" data-path-note="第（1）问用等体积，不建系。第（2）问再建系求二面角。">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">如图，直三棱柱 $ABC\text{-}A_1B_1C_1$ 的体积为 $4$，$\triangle A_1BC$ 的面积为 $2\sqrt{2}$。<strong>（1）</strong> 求 $A$ 到平面 $A_1BC$ 的距离；<strong>（2）</strong> 设 $D$ 为 $A_1C$ 的中点，$AA_1=AB$，平面 $A_1BC\perp$ 平面 $ABB_1A_1$，求二面角 $A\text{-}BD\text{-}C$ 的正弦值。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">空间向量</div>
+            <h1>等体积两头量</h1>
+            <p>同一个四面体，换两个底，体积不变，点面距就出来了。</p>
+            <p>第（1）问不建系：棱柱体积切出四面体，再换到 \(\triangle A_1BC\) 这一面。第（2）问条件齐了才建系，用法向量求二面角的正弦。</p>
+            <div class="badge-group">
+                <span class="badge">等体积</span>
+                <span class="badge">建系</span>
+                <span class="badge">面面垂直</span>
+                <span class="badge">二面角</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：立体几何与向量</span></div>
+            <div class="problem-content">
+                <p>如图，直三棱柱 \(ABC\text{-}A_1B_1C_1\) 的体积为 \(4\)，\(\triangle A_1BC\) 的面积为 \(2\sqrt{2}\)。</p>
+                <p><strong>（1）</strong> 求 \(A\) 到平面 \(A_1BC\) 的距离；</p>
+                <p><strong>（2）</strong> 设 \(D\) 为 \(A_1C\) 的中点，\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，求二面角 \(A\text{-}BD\text{-}C\) 的正弦值。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先量四面体，再钉坐标</h2>
+            </div>
+            <p>两问共用直三棱柱，但下手工具不一样。第（1）问手里只有体积和一块斜面面积，点面距正好是四面体换底。第（2）问多了中点、\(AA_1=AB\) 和面面垂直，坐标才定得住。</p>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>第（1）问用棱柱体积切出四面体 \(A\text{-}A_1BC\)，换到底面 \(\triangle A_1BC\) 上量高度。第（2）问把剩余条件用来建系，再求二面角的正弦。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>第（1）问就急着建系。体积和面积已经够写距离，边长还没定，坐标系写不完。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是「体积」配上「斜面面积」：招呼等体积法。后面的 \(AA_1=AB\) 和面面垂直，才是招呼建系。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：等体积</h4>
+                    <p>四面体 \(A\text{-}A_1BC\) 与 \(A_1\text{-}ABC\) 是同一块。棱柱体积的三分之一，换成 \(\triangle A_1BC\) 这一面的高。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：面面垂直定直角</h4>
+                    <p>平面 \(A_1BC\) 与侧面 \(ABB_1A_1\) 垂直，法向量数量积为 \(0\)。再配上 \(AA_1=AB\)，底面直角落在 \(B\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：二面角的正弦</h4>
+                    <p>棱 \(BD\) 两侧取法向量。夹角与二面角相等或互补，正弦相同。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">棱柱体积 \(4\)，\(\triangle A_1BC\) 面积 \(2\sqrt{2}\)</td>
+                                <td data-label="白话">同一四面体，换一个底来量高</td>
+                                <td data-label="执行">\(V=\dfrac{1}{3}S_{\triangle ABC}\cdot AA_1=\dfrac{1}{3}S_{\triangle A_1BC}\cdot d\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)</td>
+                                <td data-label="白话">边长相等，再卡住侧面与斜面垂直</td>
+                                <td data-label="执行">建系后令两法向量数量积为 \(0\)，定出各点坐标</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">二面角 \(A\text{-}BD\text{-}C\) 的正弦</td>
+                                <td data-label="白话">平面 \(ABD\) 与平面 \(CBD\) 的夹角的正弦</td>
+                                <td data-label="执行">\(\sin\theta=\sqrt{1-\cos^{2}\varphi}\)，\(\varphi\) 是两法向量夹角</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">第（1）问先等体积。坐标留给第（2）问。</div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>第（1）问：四面体换底</h2>
+            </div>
+            <div class="ask">求 \(A\) 到平面 \(A_1BC\) 的距离。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>已知是棱柱体积和 \(\triangle A_1BC\) 的面积，所求是点 \(A\) 到这块斜面的距离。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把棱柱体积直接当成四面体体积，少了三分之一，距离会翻三倍。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是体积配斜面面积。它招呼的是：四面体 \(A_1\text{-}ABC\) 与 \(A\text{-}A_1BC\) 同一块，换底量高。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote1">第（1）问：四面体 \(A\text{-}A_1BC\)。高亮平面 \(A_1BC\)，垂线段 \(AH\) 是点面距。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real1" class="active">真实 3D</button>
+                    <button type="button" id="paper1">高考斜二测</button>
+                    <button type="button" id="all1" class="active">整体</button>
+                    <button type="button" id="base1">棱柱骨架</button>
+                    <button type="button" id="vectors1">垂线段</button>
+                    <button type="button" id="plane1">平面 A₁BC</button>
+                    <button type="button" id="labels1">隐藏标注</button>
+                    <button type="button" id="reset1">重置视角</button>
+                </div>
+                <div id="view1" class="stage-view">
+                    <p id="viewFallback1" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas1"></canvas>
+                    <img id="viewShot1" class="stage-shot" alt="第（1）问：直三棱柱与平面 A1BC">
+                </div>
+                <p class="cap">图上边长取第（2）问算出的值，只为看得见。第（1）问本身不依赖这些边长。</p>
+            </div>
+            <div class="solution-step">
+                <p>直三棱柱 \(ABC\text{-}A_1B_1C_1\) 的侧棱垂直于底面，体积</p>
+                <div class="formula-block">$$V=S_{\triangle ABC}\cdot AA_1=4.$$</div>
+                <p>四面体 \(A_1\text{-}ABC\) 以 \(\triangle ABC\) 为底、\(AA_1\) 为高，体积</p>
+                <div class="formula-block">$$V_{A_1\text{-}ABC}=\dfrac{1}{3}S_{\triangle ABC}\cdot AA_1=\dfrac{1}{3}\cdot 4=\dfrac{4}{3}.$$</div>
+                <p>四个顶点相同，所以四面体 \(A\text{-}A_1BC\) 与 \(A_1\text{-}ABC\) 是同一个四面体，体积仍是 \(\dfrac{4}{3}\)。</p>
+                <p>改以 \(\triangle A_1BC\) 为底，设 \(A\) 到平面 \(A_1BC\) 的距离为 \(d\)，则</p>
+                <div class="formula-block">$$V_{A\text{-}A_1BC}=\dfrac{1}{3}S_{\triangle A_1BC}\cdot d=\dfrac{1}{3}\cdot 2\sqrt{2}\cdot d.$$</div>
+                <p>于是</p>
+                <div class="formula-block">$$\dfrac{4}{3}=\dfrac{2\sqrt{2}}{3}\,d,\qquad d=\dfrac{4}{2\sqrt{2}}=\sqrt{2}.$$</div>
+            </div>
+            <div class="result-box">\(A\) 到平面 \(A_1BC\) 的距离为 \(\sqrt{2}\)。</div>
+            <div class="motto">棱柱体积切三分之一，再换斜面量高。</div>
+        </section>
+
+        <section class="card" data-nav="建系">
+            <div class="section-header">
+                <span class="step-num">系</span>
+                <h2>第（2）问先把坐标钉住</h2>
+            </div>
+            <p>从这里起用第（2）问的全部条件。\(A\) 为原点，\(AB\) 为 \(x\) 轴，侧棱 \(AA_1\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C\) 落在第一象限一侧。</p>
+            <p>设 \(AA_1=AB=a\)（\(a&gt;0\)），则</p>
+            <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a),\quad C=(p,q,0),$$</div>
+            <p>其中 \(q&gt;0\)。</p>
+            <p>平面 \(ABB_1A_1\) 是 \(xz\) 平面，法向量可取 \(\vec n_2=(0,1,0)\)。</p>
+            <p>平面 \(A_1BC\) 中，</p>
+            <div class="formula-block">$$\overrightarrow{A_1B}=(a,0,-a),\qquad \overrightarrow{A_1C}=(p,q,-a).$$</div>
+            <p>法向量</p>
+            <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
+            <p>由平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，</p>
+            <div class="formula-block">$$\vec n_1\cdot\vec n_2=0\implies a-p=0\implies p=a.$$</div>
+            <p>于是 \(C=(a,q,0)\)。此时</p>
+            <div class="formula-block">$$\overrightarrow{AB}\cdot\overrightarrow{BC}=(a,0,0)\cdot(0,q,0)=0,$$</div>
+            <p>故 \(\angle ABC=90^{\circ}\)。底面积</p>
+            <div class="formula-block">$$S_{\triangle ABC}=\dfrac{1}{2}a\cdot q.$$</div>
+            <p>体积条件：</p>
+            <div class="formula-block">$$\dfrac{1}{2}aq\cdot a=4\implies a^{2}q=8.\qquad (1)$$</div>
+            <p>又 \(\overrightarrow{A_1B}\times\overrightarrow{A_1C}=aq(1,0,1)\)，所以</p>
+            <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{1}{2}\,aq\sqrt{2}=\dfrac{aq}{\sqrt{2}}=2\sqrt{2}\implies aq=4.\qquad (2)$$</div>
+            <p>由 \((1)(2)\)：\(a\cdot 4=8\)，得 \(a=2\)，再得 \(q=2\)。于是</p>
+            <table class="cmp">
+                <thead>
+                    <tr><th>点</th><th>坐标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>\(A\)</th><td>\((0,0,0)\)</td></tr>
+                    <tr><th>\(B\)</th><td>\((2,0,0)\)</td></tr>
+                    <tr><th>\(C\)</th><td>\((2,2,0)\)</td></tr>
+                    <tr><th>\(A_1\)</th><td>\((0,0,2)\)</td></tr>
+                    <tr><th>\(B_1\)</th><td>\((2,0,2)\)</td></tr>
+                    <tr><th>\(C_1\)</th><td>\((2,2,2)\)</td></tr>
+                    <tr><th>\(D\)</th><td>\(A_1C\) 中点 \((1,1,1)\)</td></tr>
+                </tbody>
+            </table>
+            <div class="motto">\(A\) 原点，\(AB\) 是 \(x\)，\(AA_1\) 是 \(z\)。面面垂直把 \(C\) 推到 \(x=a\)。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>第（2）问：二面角的正弦</h2>
+            </div>
+            <div class="ask">设 \(D\) 为 \(A_1C\) 的中点，\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，求二面角 \(A\text{-}BD\text{-}C\) 的正弦值。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>坐标已经钉住。所求是平面 \(ABD\) 与平面 \(CBD\) 夹角的正弦。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把法向量夹角的余弦直接当成二面角的余弦交卷。题要的是正弦；相等与互补时正弦相同，不必先判定锐钝。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是二面角 \(A\text{-}BD\text{-}C\)：棱 \(BD\)，两侧各取一个法向量，正弦由 \(1-\cos^{2}\varphi\) 开方。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote2">第（2）问：\(D\) 是 \(A_1C\) 中点。高亮平面 \(ABD\) 与 \(CBD\)，棱为 \(BD\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real2" class="active">真实 3D</button>
+                    <button type="button" id="paper2">高考斜二测</button>
+                    <button type="button" id="all2" class="active">整体</button>
+                    <button type="button" id="base2">棱柱骨架</button>
+                    <button type="button" id="vectors2">法向量</button>
+                    <button type="button" id="plane2">二面角</button>
+                    <button type="button" id="labels2">隐藏标注</button>
+                    <button type="button" id="reset2">重置视角</button>
+                </div>
+                <div id="view2" class="stage-view">
+                    <p id="viewFallback2" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas2"></canvas>
+                    <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 A-BD-C">
+                </div>
+                <p class="cap">可旋转查看棱 \(BD\) 两侧的两个平面。</p>
+            </div>
+            <div class="solution-step">
+                <p>沿用上面的坐标。\(D=(1,1,1)\)。</p>
+                <p>平面 \(ABD\) 中，\(\overrightarrow{AB}=(2,0,0)\)，\(\overrightarrow{AD}=(1,1,1)\)，取法向量</p>
+                <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2)=2(0,-1,1).$$</div>
+                <p>平面 \(CBD\) 中，\(\overrightarrow{BC}=(0,2,0)\)，\(\overrightarrow{BD}=(-1,1,1)\)，取法向量</p>
+                <div class="formula-block">$$\vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2)=2(1,0,1).$$</div>
+                <p>记 \(\vec u=(0,-1,1)\)，\(\vec v=(1,0,1)\)。则</p>
+                <div class="formula-block">$$\vec u\cdot\vec v=1,\qquad |\vec u|=\sqrt{2},\qquad |\vec v|=\sqrt{2}.$$</div>
+                <p>设两法向量夹角为 \(\varphi\)，则</p>
+                <div class="formula-block">$$\cos\varphi=\dfrac{1}{2}.$$</div>
+                <p>二面角 \(A\text{-}BD\text{-}C\) 等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同：</p>
+                <div class="formula-block">$$\sin\theta=\sqrt{1-\left(\dfrac{1}{2}\right)^{2}}=\dfrac{\sqrt{3}}{2}.$$</div>
+            </div>
+            <div class="result-box">二面角 \(A\text{-}BD\text{-}C\) 的正弦值为 \(\dfrac{\sqrt{3}}{2}\)。</div>
+            <div class="motto">法向量夹角与二面角相等或互补，正弦一样。</div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>体积先到手，坐标后到场</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">（1）等体积</div>
+                    <strong>四面体换底</strong>
+                    <div class="give">棱柱体积的三分之一，换成 \(\triangle A_1BC\) 上的高</div>
+                </article>
+                <div class="arrow">条件齐了</div>
+                <article>
+                    <div class="tag">建系</div>
+                    <strong>面面垂直钉 \(C\)</strong>
+                    <div class="give">\(AA_1=AB\) 与法向量垂直，定出全部坐标</div>
+                </article>
+                <div class="arrow">再求角</div>
+                <article>
+                    <div class="tag">（2）二面角</div>
+                    <strong>两法向量取正弦</strong>
+                    <div class="give">棱 \(BD\) 两侧各一个法向量，正弦不用判锐钝</div>
+                </article>
+            </div>
+            <div class="motto">能等体积就先等体积。建系留给非用坐标不可的那一问。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> 直三棱柱 \(ABC\text{-}A_1B_1C_1\) 的体积为 \(4\)，故</p>
+                <div class="formula-block">$$S_{\triangle ABC}\cdot AA_1=4.$$</div>
+                <p>四面体 \(A_1\text{-}ABC\) 的体积为</p>
+                <div class="formula-block">$$V_{A_1\text{-}ABC}=\dfrac{1}{3}S_{\triangle ABC}\cdot AA_1=\dfrac{4}{3}.$$</div>
+                <p>四面体 \(A\text{-}A_1BC\) 与 \(A_1\text{-}ABC\) 是同一个四面体，体积仍为 \(\dfrac{4}{3}\)。</p>
+                <p>设点 \(A\) 到平面 \(A_1BC\) 的距离为 \(d\)。以 \(\triangle A_1BC\) 为底，则</p>
+                <div class="formula-block">$$\dfrac{1}{3}\cdot 2\sqrt{2}\cdot d=\dfrac{4}{3},$$</div>
+                <p>解得 \(d=\sqrt{2}\)。</p>
+                <p>所以 \(A\) 到平面 \(A_1BC\) 的距离为 \(\sqrt{2}\)。</p>
+
+                <p><strong>（2）</strong> 以 \(A\) 为原点，\(AB\) 所在直线为 \(x\) 轴，\(AA_1\) 所在直线为 \(z\) 轴，建立空间直角坐标系。设 \(AA_1=AB=a\)（\(a&gt;0\)），\(C=(p,q,0)\)（\(q&gt;0\)），则</p>
+                <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a).$$</div>
+                <p>平面 \(ABB_1A_1\) 的一个法向量为 \(\vec n_2=(0,1,0)\)。</p>
+                <p>\(\overrightarrow{A_1B}=(a,0,-a)\)，\(\overrightarrow{A_1C}=(p,q,-a)\)，故平面 \(A_1BC\) 的一个法向量为</p>
+                <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
+                <p>由平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，得 \(\vec n_1\cdot\vec n_2=0\)，即 \(a-p=0\)，故 \(p=a\)，\(C=(a,q,0)\)。</p>
+                <p>此时 \(\overrightarrow{AB}\cdot\overrightarrow{BC}=0\)，故 \(\angle ABC=90^{\circ}\)，且 \(S_{\triangle ABC}=\dfrac{1}{2}aq\)。</p>
+                <p>由体积条件得 \(a^{2}q=8\)。</p>
+                <p>又 \(\overrightarrow{A_1B}\times\overrightarrow{A_1C}=aq(1,0,1)\)，故</p>
+                <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{aq}{\sqrt{2}}=2\sqrt{2}\implies aq=4.$$</div>
+                <p>联立得 \(a=2\)，\(q=2\)。于是</p>
+                <div class="formula-block">$$B=(2,0,0),\quad C=(2,2,0),\quad A_1=(0,0,2).$$</div>
+                <p>\(D\) 为 \(A_1C\) 的中点，故 \(D=(1,1,1)\)。</p>
+                <p>平面 \(ABD\) 中，\(\overrightarrow{AB}=(2,0,0)\)，\(\overrightarrow{AD}=(1,1,1)\)，取</p>
+                <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2).$$</div>
+                <p>平面 \(CBD\) 中，\(\overrightarrow{BC}=(0,2,0)\)，\(\overrightarrow{BD}=(-1,1,1)\)，取</p>
+                <div class="formula-block">$$\vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
+                <p>于是</p>
+                <div class="formula-block">$$\cos\varphi=\dfrac{\vec n_{ABD}\cdot\vec n_{CBD}}{|\vec n_{ABD}|\,|\vec n_{CBD}|}=\dfrac{4}{2\sqrt{2}\cdot 2\sqrt{2}}=\dfrac{1}{2},$$</div>
+                <p>其中 \(\varphi\) 为两法向量的夹角。二面角 \(A\text{-}BD\text{-}C\) 等于 \(\varphi\) 或 \(\pi-\varphi\)，故其正弦值为</p>
+                <div class="formula-block">$$\sin\theta=\sqrt{1-\dfrac{1}{4}}=\dfrac{\sqrt{3}}{2}.$$</div>
+            </div>
+        </section>
+    </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../js/three/three.module.js?v=1",
+    "three/addons/": "../../js/three/addons/"
+  }
+}
+</script>
+<script type="module" src="等体积两头量.js?v=1"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('nowAsking');
+            var label = document.getElementById('nowLabel');
+            var slot = document.getElementById('nowText');
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll('section[data-q]'));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector('.ask');
+                return { label: section.getAttribute('data-q'), html: ask ? ask.innerHTML : '' };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise
+                    ? MathJax.typesetPromise([slot])
+                    : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty('--ask-space', bar.offsetHeight + 'px');
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise
+                ? MathJax.startup.promise
+                : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=13"></script>
+</body>
+</html>
