@@ -110,7 +110,7 @@
         })();
     </script>
 </head>
-<body class="lecture" data-path-note="第（1）问用等体积，不建系。第（2）问再建系求二面角。">
+<body class="lecture" data-path-note="第（1）问等体积。第（2）问先几何（面面垂直、镜像），坐标法作对照。">
     <div class="now-asking" id="nowAsking">
         <div class="bar-tools">
             <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
@@ -127,11 +127,11 @@
             <div class="section-kicker">空间向量</div>
             <h1>等体积两头量</h1>
             <p>同一个四面体，换两个底，体积不变，点面距就出来了。</p>
-            <p>第（1）问不建系：棱柱体积切出四面体，再换到 \(\triangle A_1BC\) 这一面。第（2）问条件齐了才建系，用法向量求二面角的正弦。</p>
+            <p>第（1）问用等体积。第（2）问先看面面垂直与镜像，把二面角化成平面角；坐标法放在后面对照。</p>
             <div class="badge-group">
                 <span class="badge">等体积</span>
-                <span class="badge">建系</span>
                 <span class="badge">面面垂直</span>
+                <span class="badge">镜像</span>
                 <span class="badge">二面角</span>
             </div>
         </header>
@@ -148,20 +148,20 @@
         <section class="card" data-nav="想">
             <div class="section-header">
                 <span class="step-num">想</span>
-                <h2>先量四面体，再钉坐标</h2>
+                <h2>先等体积；第（2）问先几何，后坐标</h2>
             </div>
-            <p>两问共用直三棱柱，但下手工具不一样。第（1）问手里只有体积和一块斜面面积，点面距正好是四面体换底。第（2）问多了中点、\(AA_1=AB\) 和面面垂直，坐标才定得住。</p>
+            <p>两问共用直三棱柱。第（1）问只有体积和斜面面积，点面距用等体积换底。第（2）问多了 \(AA_1=AB\) 和面面垂直：先抓垂直、全等、镜像，把二面角化成平面角；几何缠住了再对照坐标法。</p>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>第（1）问用棱柱体积切出四面体 \(A\text{-}A_1BC\)，换到底面 \(\triangle A_1BC\) 上量高度。第（2）问把剩余条件用来建系，再求二面角的正弦。</p>
+                <p>第（1）问用棱柱体积切出四面体 \(A\text{-}A_1BC\)，换到底面 \(\triangle A_1BC\) 上量高度。第（2）问用面面垂直与镜像求二面角的正弦。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>第（1）问就急着建系。体积和面积已经够写距离，边长还没定，坐标系写不完。</p>
+                <p>第（1）问就急着建系；第（2）问一上来只看法向量。体积与面积已经够写距离，面面垂直和等长边也先够几何下手。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是「体积」配上「斜面面积」：招呼等体积法。后面的 \(AA_1=AB\) 和面面垂直，才是招呼建系。</p>
+                <p>「体积」配「斜面面积」招呼等体积。\(AA_1=AB\) 配面面垂直招呼正方形对角线与线面垂直；\(AD=BD=CD\) 招呼 \(AC\) 中垂面的镜像。</p>
             </div>
             <div class="case-grid">
                 <div class="case-card">
@@ -169,12 +169,12 @@
                     <p>四面体 \(A\text{-}A_1BC\) 与 \(A_1\text{-}ABC\) 是同一块。棱柱体积的三分之一，换成 \(\triangle A_1BC\) 这一面的高。</p>
                 </div>
                 <div class="case-card">
-                    <h4>考点二：面面垂直定直角</h4>
-                    <p>平面 \(A_1BC\) 与侧面 \(ABB_1A_1\) 垂直，法向量数量积为 \(0\)。再配上 \(AA_1=AB\)，底面直角落在 \(B\)。</p>
+                    <h4>考点二：面面垂直与镜像</h4>
+                    <p>\(AA_1=AB\) 让侧面成正方形，对角线交出直角。\(AD=BD=CD\) 时，\(AC\) 的中垂面把 \(A\)、\(C\) 在棱上的垂足叠在一起。</p>
                 </div>
                 <div class="case-card">
                     <h4>考点三：二面角的正弦</h4>
-                    <p>棱 \(BD\) 两侧取法向量。夹角与二面角相等或互补，正弦相同。</p>
+                    <p>平面角落到 \(\angle AFC\)。正弦由余弦开方；坐标法里两法向量夹角与二面角相等或互补，正弦相同。</p>
                 </div>
             </div>
             <div class="matryoshka-box translate-block">
@@ -197,19 +197,19 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)</td>
-                                <td data-label="白话">边长相等，再卡住侧面与斜面垂直</td>
-                                <td data-label="执行">建系后令两法向量数量积为 \(0\)，定出各点坐标</td>
+                                <td data-label="白话">侧面成正方形，对角线垂直于交线</td>
+                                <td data-label="执行">\(AB_1\perp A_1B\) \(\implies\) \(AB_1\perp\) 平面 \(A_1BC\) \(\implies\) \(\angle ABC=90^{\circ}\)</td>
                             </tr>
                             <tr>
                                 <td data-label="原题说">二面角 \(A\text{-}BD\text{-}C\) 的正弦</td>
-                                <td data-label="白话">平面 \(ABD\) 与平面 \(CBD\) 的夹角的正弦</td>
-                                <td data-label="执行">\(\sin\theta=\sqrt{1-\cos^{2}\varphi}\)，\(\varphi\) 是两法向量夹角</td>
+                                <td data-label="白话">\(AC\) 中垂面把两侧垂足叠成同一个平面角</td>
+                                <td data-label="执行">取公共垂足 \(F\)，在 \(\triangle AFC\) 中求 \(\sin\angle AFC\)</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="motto">第（1）问先等体积。坐标留给第（2）问。</div>
+            <div class="motto">第（1）问等体积。第（2）问先几何，坐标法有兴趣再对照。</div>
         </section>
 
         <section class="card" data-q="第（1）问">
@@ -217,7 +217,7 @@
                 <span class="step-num">1</span>
                 <h2>第（1）问：四面体换底</h2>
             </div>
-            <div class="ask">求 \(A\) 到平面 \(A_1BC\) 的距离。</div>
+            <div class="ask">直三棱柱 \(ABC\text{-}A_1B_1C_1\) 的体积为 \(4\)，\(\triangle A_1BC\) 的面积为 \(2\sqrt{2}\)。求 \(A\) 到平面 \(A_1BC\) 的距离。</div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>已知是棱柱体积和 \(\triangle A_1BC\) 的面积，所求是点 \(A\) 到这块斜面的距离。</p>
@@ -264,65 +264,23 @@
             <div class="motto">棱柱体积切三分之一，再换斜面量高。</div>
         </section>
 
-        <section class="card" data-nav="建系">
-            <div class="section-header">
-                <span class="step-num">系</span>
-                <h2>第（2）问先把坐标钉住</h2>
-            </div>
-            <p>从这里起用第（2）问的全部条件。\(A\) 为原点，\(AB\) 为 \(x\) 轴，侧棱 \(AA_1\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C\) 落在第一象限一侧。</p>
-            <p>设 \(AA_1=AB=a\)（\(a&gt;0\)），则</p>
-            <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a),\quad C=(p,q,0),$$</div>
-            <p>其中 \(q&gt;0\)。</p>
-            <p>平面 \(ABB_1A_1\) 是 \(xz\) 平面，法向量可取 \(\vec n_2=(0,1,0)\)。</p>
-            <p>平面 \(A_1BC\) 中，</p>
-            <div class="formula-block">$$\overrightarrow{A_1B}=(a,0,-a),\qquad \overrightarrow{A_1C}=(p,q,-a).$$</div>
-            <p>法向量</p>
-            <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
-            <p>由平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，</p>
-            <div class="formula-block">$$\vec n_1\cdot\vec n_2=0\implies a-p=0\implies p=a.$$</div>
-            <p>于是 \(C=(a,q,0)\)。此时</p>
-            <div class="formula-block">$$\overrightarrow{AB}\cdot\overrightarrow{BC}=(a,0,0)\cdot(0,q,0)=0,$$</div>
-            <p>故 \(\angle ABC=90^{\circ}\)。底面积</p>
-            <div class="formula-block">$$S_{\triangle ABC}=\dfrac{1}{2}a\cdot q.$$</div>
-            <p>体积条件：</p>
-            <div class="formula-block">$$\dfrac{1}{2}aq\cdot a=4\implies a^{2}q=8.\qquad (1)$$</div>
-            <p>又 \(\overrightarrow{A_1B}\times\overrightarrow{A_1C}=aq(1,0,1)\)，所以</p>
-            <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{1}{2}\,aq\sqrt{2}=\dfrac{aq}{\sqrt{2}}=2\sqrt{2}\implies aq=4.\qquad (2)$$</div>
-            <p>由 \((1)(2)\)：\(a\cdot 4=8\)，得 \(a=2\)，再得 \(q=2\)。于是</p>
-            <table class="cmp">
-                <thead>
-                    <tr><th>点</th><th>坐标</th></tr>
-                </thead>
-                <tbody>
-                    <tr><th>\(A\)</th><td>\((0,0,0)\)</td></tr>
-                    <tr><th>\(B\)</th><td>\((2,0,0)\)</td></tr>
-                    <tr><th>\(C\)</th><td>\((2,2,0)\)</td></tr>
-                    <tr><th>\(A_1\)</th><td>\((0,0,2)\)</td></tr>
-                    <tr><th>\(B_1\)</th><td>\((2,0,2)\)</td></tr>
-                    <tr><th>\(C_1\)</th><td>\((2,2,2)\)</td></tr>
-                    <tr><th>\(D\)</th><td>\(A_1C\) 中点 \((1,1,1)\)</td></tr>
-                </tbody>
-            </table>
-            <div class="motto">\(A\) 原点，\(AB\) 是 \(x\)，\(AA_1\) 是 \(z\)。面面垂直把 \(C\) 推到 \(x=a\)。</div>
-        </section>
-
         <section class="card" data-q="第（2）问">
             <div class="section-header">
                 <span class="step-num">2</span>
-                <h2>第（2）问：二面角的正弦</h2>
+                <h2>第（2）问：面面垂直落到直角，镜像叠成平面角</h2>
             </div>
             <div class="ask">设 \(D\) 为 \(A_1C\) 的中点，\(AA_1=AB\)，平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，求二面角 \(A\text{-}BD\text{-}C\) 的正弦值。</div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>坐标已经钉住。所求是平面 \(ABD\) 与平面 \(CBD\) 夹角的正弦。</p>
+                <p>已知等长与面面垂直，所求是二面角的正弦。先找垂直、全等、镜像，再落到平面角。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>把法向量夹角的余弦直接当成二面角的余弦交卷。题要的是正弦；相等与互补时正弦相同，不必先判定锐钝。</p>
+                <p>一上来建系看法向量。侧面已经是正方形，对角线就能交出直角；\(AD=BD=CD\) 时，镜像比坐标更直接。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>暗号是二面角 \(A\text{-}BD\text{-}C\)：棱 \(BD\)，两侧各取一个法向量，正弦由 \(1-\cos^{2}\varphi\) 开方。</p>
+                <p>\(AA_1=AB\) 配面面垂直：招呼正方形对角线。二面角 \(A\text{-}BD\text{-}C\)：招呼 \(AC\) 中垂面的镜像，把两侧垂足叠成 \(\angle AFC\)。</p>
             </div>
             <div class="interactive-panel">
                 <div class="interactive-title" id="viewNote2">第（2）问：\(D\) 是 \(A_1C\) 中点。高亮平面 \(ABD\) 与 \(CBD\)，棱为 \(BD\)。</div>
@@ -341,29 +299,79 @@
                     <canvas id="canvas2"></canvas>
                     <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 A-BD-C">
                 </div>
-                <p class="cap">可旋转查看棱 \(BD\) 两侧的两个平面。</p>
+                <p class="cap">可旋转查看棱 \(BD\) 两侧的两个平面。图上法向量是坐标对照用的，主线先走几何。</p>
             </div>
             <div class="solution-step">
-                <p>沿用上面的坐标。\(D=(1,1,1)\)。</p>
-                <p>平面 \(ABD\) 中，\(\overrightarrow{AB}=(2,0,0)\)，\(\overrightarrow{AD}=(1,1,1)\)，取法向量</p>
-                <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2)=2(0,-1,1).$$</div>
-                <p>平面 \(CBD\) 中，\(\overrightarrow{BC}=(0,2,0)\)，\(\overrightarrow{BD}=(-1,1,1)\)，取法向量</p>
-                <div class="formula-block">$$\vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2)=2(1,0,1).$$</div>
-                <p>记 \(\vec u=(0,-1,1)\)，\(\vec v=(1,0,1)\)。则</p>
-                <div class="formula-block">$$\vec u\cdot\vec v=1,\qquad |\vec u|=\sqrt{2},\qquad |\vec v|=\sqrt{2}.$$</div>
-                <p>设两法向量夹角为 \(\varphi\)，则</p>
-                <div class="formula-block">$$\cos\varphi=\dfrac{1}{2}.$$</div>
-                <p>二面角 \(A\text{-}BD\text{-}C\) 等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同：</p>
-                <div class="formula-block">$$\sin\theta=\sqrt{1-\left(\dfrac{1}{2}\right)^{2}}=\dfrac{\sqrt{3}}{2}.$$</div>
+                <p>直三棱柱中，侧面 \(ABB_1A_1\) 是矩形。又 \(AA_1=AB\)，故 \(ABB_1A_1\) 是正方形，对角线互相垂直：</p>
+                <div class="formula-block">$$AB_1\perp A_1B.$$</div>
+                <p>平面 \(A_1BC\) 与平面 \(ABB_1A_1\) 的交线是 \(A_1B\)。已知两平面垂直，而 \(AB_1\) 在平面 \(ABB_1A_1\) 内且垂直于交线，因此</p>
+                <div class="formula-block">$$AB_1\perp\text{平面 }A_1BC.$$</div>
+                <p>于是 \(AB_1\perp BC\)。侧棱 \(BB_1\) 垂直于底面，故 \(BB_1\perp BC\)。\(AB\) 是斜线 \(AB_1\) 在底面的射影，由三垂线定理</p>
+                <div class="formula-block">$$AB\perp BC,\qquad \angle ABC=90^{\circ}.$$</div>
+                <p>又 \(BC\) 垂直于 \(AB\)、\(BB_1\)，这两条相交直线都在平面 \(ABB_1A_1\) 内，故</p>
+                <div class="formula-block">$$BC\perp\text{平面 }ABB_1A_1.$$</div>
+                <p>特别地 \(BC\perp A_1B\)。记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=\sqrt{2}\,a\)。\(\triangle A_1BC\) 直角在 \(B\)，面积</p>
+                <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{1}{2}\cdot A_1B\cdot BC=\dfrac{\sqrt{2}}{2}\,a\cdot BC=2\sqrt{2}\implies a\cdot BC=4.$$</div>
+                <p>底面积 \(\dfrac{1}{2}a\cdot BC\)，体积</p>
+                <div class="formula-block">$$\dfrac{1}{2}a\cdot BC\cdot a=4\implies a^{2}\cdot BC=8.$$</div>
+                <p>与 \(a\cdot BC=4\) 联立，得 \(a=2\)，\(BC=2\)。于是</p>
+                <div class="formula-block">$$AC=\sqrt{AB^{2}+BC^{2}}=2\sqrt{2},\qquad A_1C=\sqrt{AC^{2}+AA_1^{2}}=2\sqrt{3},\qquad A_1B=2\sqrt{2}.$$</div>
+                <p>\(D\) 为 \(A_1C\) 中点。在 \(\triangle AA_1C\)、\(\triangle A_1BC\) 中分别用中线公式：</p>
+                <div class="formula-block">$$AD^{2}=\dfrac{2\,AA_1^{2}+2\,AC^{2}-A_1C^{2}}{4}=\dfrac{8+16-12}{4}=3,$$</div>
+                <div class="formula-block">$$BD^{2}=\dfrac{2\,A_1B^{2}+2\,BC^{2}-A_1C^{2}}{4}=\dfrac{16+8-12}{4}=3.$$</div>
+                <p>又 \(CD=\dfrac{1}{2}A_1C=\sqrt{3}\)，故</p>
+                <div class="formula-block">$$AD=BD=CD=\sqrt{3}.$$</div>
+                <p>于是 \(\triangle ABD\cong\triangle CBD\)（\(SSS\)：\(AB=BC=2\)，\(AD=CD=\sqrt{3}\)，\(BD\) 公共）。因为 \(BA=BC\)、\(DA=DC\)，所以 \(BD\) 落在 \(AC\) 的中垂面上。该中垂面把 \(A\) 镜像到 \(C\)，并保持 \(BD\) 不动，因此 \(A\)、\(C\) 在 \(BD\) 上的垂足是同一个点，记为 \(F\)。平面 \(AFC\) 垂直于棱 \(BD\)，故 \(\angle AFC\) 就是二面角 \(A\text{-}BD\text{-}C\) 的平面角。</p>
+                <p>在 \(\triangle ABD\) 中，\(AD=BD=\sqrt{3}\)，\(AB=2\)。设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)（\(F\) 在线段 \(BD\) 上）。由</p>
+                <div class="formula-block">$$AF^{2}=AB^{2}-BF^{2}=4-x^{2},\qquad AF^{2}=AD^{2}-DF^{2}=3-(\sqrt{3}-x)^{2},$$</div>
+                <p>得 \(4-x^{2}=2\sqrt{3}\,x-x^{2}\)，即 \(x=\dfrac{2\sqrt{3}}{3}\)。于是</p>
+                <div class="formula-block">$$AF^{2}=4-\dfrac{4}{3}=\dfrac{8}{3},\qquad AF=\dfrac{2\sqrt{6}}{3}.$$</div>
+                <p>由镜像，\(CF=AF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
+                <div class="formula-block">$$\cos\angle AFC=\dfrac{AF^{2}+CF^{2}-AC^{2}}{2\cdot AF\cdot CF}=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2}.$$</div>
+                <p>故 \(\angle AFC=120^{\circ}\)，二面角的正弦为</p>
+                <div class="formula-block">$$\sin\theta=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
             </div>
             <div class="result-box">二面角 \(A\text{-}BD\text{-}C\) 的正弦值为 \(\dfrac{\sqrt{3}}{2}\)。</div>
-            <div class="motto">法向量夹角与二面角相等或互补，正弦一样。</div>
+            <div class="motto">正方形对角线先交出线面垂直；\(AC\) 的中垂面镜像把两个垂足叠成同一个平面角。</div>
+        </section>
+
+        <section class="card" data-nav="坐标法">
+            <div class="section-header">
+                <span class="step-num">座</span>
+                <h2>第（2）问坐标法对照</h2>
+            </div>
+            <p>几何法已经写完。下面用坐标再走一遍，方便核对。\(A\) 为原点，\(AB\) 为 \(x\) 轴，侧棱 \(AA_1\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C\) 落在第一象限一侧。</p>
+            <p>设 \(AA_1=AB=a\)（\(a&gt;0\)），则</p>
+            <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a),\quad C=(p,q,0),$$</div>
+            <p>其中 \(q&gt;0\)。平面 \(ABB_1A_1\) 是 \(xz\) 平面，法向量可取 \(\vec n_2=(0,1,0)\)。</p>
+            <div class="formula-block">$$\overrightarrow{A_1B}=(a,0,-a),\qquad \overrightarrow{A_1C}=(p,q,-a),$$</div>
+            <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
+            <p>由平面垂直，\(\vec n_1\cdot\vec n_2=0\)，得 \(p=a\)，\(C=(a,q,0)\)，且 \(\angle ABC=90^{\circ}\)。体积与面积仍给出 \(a^{2}q=8\)、\(aq=4\)，故 \(a=q=2\)。于是 \(D=(1,1,1)\)。</p>
+            <table class="cmp">
+                <thead>
+                    <tr><th>点</th><th>坐标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>\(A\)</th><td>\((0,0,0)\)</td></tr>
+                    <tr><th>\(B\)</th><td>\((2,0,0)\)</td></tr>
+                    <tr><th>\(C\)</th><td>\((2,2,0)\)</td></tr>
+                    <tr><th>\(A_1\)</th><td>\((0,0,2)\)</td></tr>
+                    <tr><th>\(D\)</th><td>\((1,1,1)\)</td></tr>
+                </tbody>
+            </table>
+            <div class="solution-step">
+                <p>平面 \(ABD\)、\(CBD\) 的法向量</p>
+                <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2),\qquad \vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
+                <p>两法向量夹角 \(\varphi\) 满足 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同：</p>
+                <div class="formula-block">$$\sin\theta=\sqrt{1-\dfrac{1}{4}}=\dfrac{\sqrt{3}}{2}.$$</div>
+            </div>
+            <div class="motto">坐标法与几何法结论一致。上卷任选一种写清楚即可。</div>
         </section>
 
         <section class="card" data-nav="连">
             <div class="section-header">
                 <span class="step-num">连</span>
-                <h2>体积先到手，坐标后到场</h2>
+                <h2>体积先到手；第（2）问几何为主，坐标对照</h2>
             </div>
             <div class="handoff">
                 <article>
@@ -373,18 +381,18 @@
                 </article>
                 <div class="arrow">条件齐了</div>
                 <article>
-                    <div class="tag">建系</div>
-                    <strong>面面垂直钉 \(C\)</strong>
-                    <div class="give">\(AA_1=AB\) 与法向量垂直，定出全部坐标</div>
+                    <div class="tag">（2）几何</div>
+                    <strong>垂直、镜像、平面角</strong>
+                    <div class="give">正方形对角线得直角；中垂面镜像叠垂足</div>
                 </article>
-                <div class="arrow">再求角</div>
+                <div class="arrow">对照</div>
                 <article>
-                    <div class="tag">（2）二面角</div>
+                    <div class="tag">坐标法</div>
                     <strong>两法向量取正弦</strong>
-                    <div class="give">棱 \(BD\) 两侧各一个法向量，正弦不用判锐钝</div>
+                    <div class="give">建系核对角值，不抢几何主线</div>
                 </article>
             </div>
-            <div class="motto">能等体积就先等体积。建系留给非用坐标不可的那一问。</div>
+            <div class="motto">第（1）问等体积。第（2）问能几何就几何；坐标法用来对照，不是默认主线。</div>
         </section>
 
         <section class="card paper-card">
@@ -404,27 +412,18 @@
                 <p>解得 \(d=\sqrt{2}\)。</p>
                 <p>所以 \(A\) 到平面 \(A_1BC\) 的距离为 \(\sqrt{2}\)。</p>
 
-                <p><strong>（2）</strong> 以 \(A\) 为原点，\(AB\) 所在直线为 \(x\) 轴，\(AA_1\) 所在直线为 \(z\) 轴，建立空间直角坐标系。设 \(AA_1=AB=a\)（\(a&gt;0\)），\(C=(p,q,0)\)（\(q&gt;0\)），则</p>
-                <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a).$$</div>
-                <p>平面 \(ABB_1A_1\) 的一个法向量为 \(\vec n_2=(0,1,0)\)。</p>
-                <p>\(\overrightarrow{A_1B}=(a,0,-a)\)，\(\overrightarrow{A_1C}=(p,q,-a)\)，故平面 \(A_1BC\) 的一个法向量为</p>
+                <p><strong>（2）</strong> \(AA_1=AB\)，故矩形 \(ABB_1A_1\) 为正方形，\(AB_1\perp A_1B\)。平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，交线为 \(A_1B\)，故 \(AB_1\perp\) 平面 \(A_1BC\)，从而 \(AB_1\perp BC\)。又 \(BB_1\perp BC\)，故 \(AB\perp BC\)，即 \(\angle ABC=90^{\circ}\)。于是 \(BC\perp\) 平面 \(ABB_1A_1\)，特别地 \(BC\perp A_1B\)。</p>
+                <p>记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=a\sqrt{2}\)。由 \(S_{\triangle A_1BC}=\dfrac{1}{2}a\sqrt{2}\cdot BC=2\sqrt{2}\) 得 \(a\cdot BC=4\)；由体积 \(\dfrac{1}{2}a^{2}\cdot BC=4\) 得 \(a^{2}\cdot BC=8\)。联立得 \(a=BC=2\)。从而 \(AC=2\sqrt{2}\)，\(A_1C=2\sqrt{3}\)，\(A_1B=2\sqrt{2}\)。</p>
+                <p>\(D\) 为 \(A_1C\) 中点。中线公式给出 \(AD=BD=\sqrt{3}\)，又 \(CD=\sqrt{3}\)。故 \(BA=BC\)、\(DA=DC\)，\(BD\) 在 \(AC\) 的中垂面上。该中垂面把 \(A\) 镜像到 \(C\)，故 \(A\)、\(C\) 在 \(BD\) 上的垂足重合，记为 \(F\)。平面 \(AFC\perp BD\)，\(\angle AFC\) 为二面角的平面角。</p>
+                <p>设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。由 \(AF^{2}=4-x^{2}=3-(\sqrt{3}-x)^{2}\) 得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。同理 \(CF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
+                <div class="formula-block">$$\cos\angle AFC=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},$$</div>
+                <p>故 \(\angle AFC=120^{\circ}\)，\(\sin\theta=\dfrac{\sqrt{3}}{2}\)。</p>
+
+                <p><strong>另解（坐标法）</strong> 以 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AA_1\) 为 \(z\) 轴。设 \(AA_1=AB=a\)（\(a&gt;0\)），\(C=(p,q,0)\)（\(q&gt;0\)）。平面 \(ABB_1A_1\) 的法向量取 \(\vec n_2=(0,1,0)\)，平面 \(A_1BC\) 的法向量</p>
                 <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
-                <p>由平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，得 \(\vec n_1\cdot\vec n_2=0\)，即 \(a-p=0\)，故 \(p=a\)，\(C=(a,q,0)\)。</p>
-                <p>此时 \(\overrightarrow{AB}\cdot\overrightarrow{BC}=0\)，故 \(\angle ABC=90^{\circ}\)，且 \(S_{\triangle ABC}=\dfrac{1}{2}aq\)。</p>
-                <p>由体积条件得 \(a^{2}q=8\)。</p>
-                <p>又 \(\overrightarrow{A_1B}\times\overrightarrow{A_1C}=aq(1,0,1)\)，故</p>
-                <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{aq}{\sqrt{2}}=2\sqrt{2}\implies aq=4.$$</div>
-                <p>联立得 \(a=2\)，\(q=2\)。于是</p>
-                <div class="formula-block">$$B=(2,0,0),\quad C=(2,2,0),\quad A_1=(0,0,2).$$</div>
-                <p>\(D\) 为 \(A_1C\) 的中点，故 \(D=(1,1,1)\)。</p>
-                <p>平面 \(ABD\) 中，\(\overrightarrow{AB}=(2,0,0)\)，\(\overrightarrow{AD}=(1,1,1)\)，取</p>
-                <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2).$$</div>
-                <p>平面 \(CBD\) 中，\(\overrightarrow{BC}=(0,2,0)\)，\(\overrightarrow{BD}=(-1,1,1)\)，取</p>
-                <div class="formula-block">$$\vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
-                <p>于是</p>
-                <div class="formula-block">$$\cos\varphi=\dfrac{\vec n_{ABD}\cdot\vec n_{CBD}}{|\vec n_{ABD}|\,|\vec n_{CBD}|}=\dfrac{4}{2\sqrt{2}\cdot 2\sqrt{2}}=\dfrac{1}{2},$$</div>
-                <p>其中 \(\varphi\) 为两法向量的夹角。二面角 \(A\text{-}BD\text{-}C\) 等于 \(\varphi\) 或 \(\pi-\varphi\)，故其正弦值为</p>
-                <div class="formula-block">$$\sin\theta=\sqrt{1-\dfrac{1}{4}}=\dfrac{\sqrt{3}}{2}.$$</div>
+                <p>由面面垂直得 \(p=a\)。再由体积与面积得 \(a=q=2\)，\(D=(1,1,1)\)。取</p>
+                <div class="formula-block">$$\vec n_{ABD}=(0,-2,2),\qquad \vec n_{CBD}=(2,0,2),$$</div>
+                <p>得 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，故 \(\sin\theta=\dfrac{\sqrt{3}}{2}\)。</p>
             </div>
         </section>
     </div>
