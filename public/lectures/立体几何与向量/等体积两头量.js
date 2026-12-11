@@ -263,12 +263,6 @@ function mountFigure(cfg) {
     grid.position.y = -0.02;
     scene.add(grid);
 
-    // 象限标注
-    addLabel(scene, 'Ⅰ', [1.4, 1.4, 0.02], '#94a3b8', 0.2);
-    addLabel(scene, 'Ⅱ', [-1.4, 1.4, 0.02], '#94a3b8', 0.2);
-    addLabel(scene, 'Ⅲ', [-1.4, -1.4, 0.02], '#94a3b8', 0.2);
-    addLabel(scene, 'Ⅳ', [1.4, -1.4, 0.02], '#94a3b8', 0.2);
-
     let showBase = true, showVectors = true, showPlane = true, showLabels = true;
     let viewMode = 'real';
 
