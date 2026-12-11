@@ -5,8 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 // 斜二测：y 轴右上 45°，沿 y 的长度是实长的一半。
 const CABINET_K = Math.SQRT2 / 4;
-// 第（1）问 AD 长度未定；图上取 AD=√3。C 由题设 BC=1 定在 (√3,1,0)
-const D_T = Math.sqrt(3);
+// 第（1）问图上：AD∥BC 且 AD=BC=1，ABCD 为矩形（AD⊥DC）
+const D_T = 1;
 
 const EDGE = 0x3a4460;
 const PLANE = 0x4f7cff;
@@ -46,10 +46,8 @@ scene.add(light);
 
 const A = [0, 0, 0];
 const B = [Math.sqrt(3), 0, 0];
-// 题设 C=(√3,1,0)；第（1）问示意图要矩形且 AD=√3，故图上 C 取 (√3,√3,0)
-const C_SOLVE = [Math.sqrt(3), 1, 0];
+const C = [Math.sqrt(3), 1, 0];
 const P = [0, 0, 2];
-let C = C_SOLVE;
 let D = [0, D_T, 0];
 
 const group = new THREE.Group();
@@ -181,8 +179,7 @@ function build(mode) {
     empty(vectorGroup);
     empty(planeGroup);
     // A 原点；AB 沿 +x；AD 沿 +y；AP 沿 +z
-    // C 一律用题设 (√3,1,0)，BC=1；第（1）问 D 在正 y 轴，图上取 AD=√3
-    C = C_SOLVE.slice();
+    // 第（1）问：AD=BC=1，ABCD 矩形（AD⊥DC）；第（2）问：D 在算出的位置，AD=√3
     D = mode === 2 ? [Math.sqrt(3) / 2, 1.5, 0] : [0, D_T, 0];
     polygon(group, [A, B, C, D], 0.08);
     polygon(group, [P, A, B], 0.08);
@@ -210,7 +207,7 @@ function build(mode) {
         addLabel(name, at, '#152238', pointGroup, 0.22);
     });
     dot(pointGroup, D);
-    addLabel('D', mode === 2 ? [0.2, 1.62, 0.1] : [-0.18, D_T + 0.16, 0.08], '#152238', pointGroup, 0.22);
+    addLabel('D', mode === 2 ? [0.2, 1.62, 0.1] : [-0.18, 1.16, 0.08], '#152238', pointGroup, 0.22);
     addLabel('AB=√3', mid(A, B, [0, -0.22, 0.04]), '#475569', pointGroup, 0.18);
     addLabel('BC=1', mid(B, C, [0.32, 0, 0.08]), '#475569', pointGroup, 0.18);
     addLabel('PA=2', mid(P, A, [-0.28, 0.06, 0]), '#475569', pointGroup, 0.18);
@@ -224,15 +221,16 @@ function build(mode) {
         polygon(planeGroup, [C, D, P], 0.28);
         arrow(vectorGroup, A, D, TARGET, '', null);
         arrow(vectorGroup, D, C, IN_PLANE, '', null);
-        note.textContent = '第（2）问：A 原点，AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。D 在算出的位置。';
+        note.textContent = '第（2）问：A 原点，AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。AD⊥DC，D 在算出的位置，AD=√3。';
         document.getElementById('plane').textContent = '二面角';
     } else {
-        addLabel('AD=√3', mid(A, D, [-0.28, 0.04, 0.08]), '#475569', pointGroup, 0.18);
+        rightAngle(group, D, [0, -1, 0], [1, 0, 0], 0.13);
+        addLabel('AD=1', mid(A, D, [-0.28, 0.04, 0.08]), '#475569', pointGroup, 0.18);
         polygon(planeGroup, [P, B, C], 0.2);
         arrow(vectorGroup, A, D, TARGET, '', null);
         arrow(vectorGroup, P, B, TARGET, '', null);
         arrow(vectorGroup, B, C, IN_PLANE, '', null);
-        note.textContent = 'A 为原点：AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。第（1）问 D 在正 y 轴上；图上取 AD=√3。C=(√3,1,0)，BC=1。';
+        note.textContent = 'A 为原点：AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。第（1）问图上 AD=BC=1，ABCD 是矩形（AD⊥DC）。';
         document.getElementById('plane').textContent = '平面 PBC';
     }
     applyVis();

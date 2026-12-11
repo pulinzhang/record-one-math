@@ -156,7 +156,7 @@
             <p>三条边先算一个直角。由勾股关系：</p>
             <div class="formula-block">$$AB^{2}+BC^{2}=3+1=4=AC^{2}.$$</div>
             <p>所以 \(\angle ABC=90^{\circ}\)，即 \(AB\perp BC\)。</p>
-            <p>建系：\(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C=(\sqrt{3},1,0)\)（\(BC=1\)）。第（1）问 \(D\) 在正 \(y\) 轴；图上取 \(AD=\sqrt{3}\)，即 \(D=(0,\sqrt{3},0)\)。两问的 \(x\)、\(y\) 分开求。</p>
+            <p>建系：\(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C=(\sqrt{3},1,0)\)（\(BC=1\)）。第（1）问图上取 \(AD=BC=1\)，即 \(D=(0,1,0)\)，\(ABCD\) 是矩形（\(AD\perp DC\)）。第（2）问另求 \(AD\)，与图上示意长度无关。两问的 \(x\)、\(y\) 分开求。</p>
             <table class="cmp">
                 <thead>
                     <tr><th>点</th><th>坐标</th></tr>
@@ -166,11 +166,11 @@
                     <tr><th>\(B\)</th><td>\((\sqrt{3},0,0)\)，在 \(x\) 轴</td></tr>
                     <tr><th>\(C\)</th><td>\((\sqrt{3},1,0)\)，\(BC=1\)</td></tr>
                     <tr><th>\(P\)</th><td>\((0,0,2)\)，在 \(z\) 轴</td></tr>
-                    <tr><th>\(D\)</th><td>\((x,y,0)\)。图上第（1）问取 \((0,\sqrt{3},0)\)，在正 \(y\) 轴，\(AD=\sqrt{3}\)</td></tr>
+                    <tr><th>\(D\)</th><td>\((x,y,0)\)。图上第（1）问取 \((0,1,0)\)，\(AD=BC=1\)，矩形</td></tr>
                 </tbody>
             </table>
             <div class="interactive-panel">
-                <div class="interactive-title" id="viewNote">\(A\) 为原点：\(AB\) 是 \(x\) 轴，\(AD\) 是 \(y\) 轴，\(AP\) 是 \(z\) 轴。第（1）问 \(D\) 在正 \(y\) 轴上；图上取 \(AD=\sqrt{3}\)。\(C=(\sqrt{3},1,0)\)，\(BC=1\)。</div>
+                <div class="interactive-title" id="viewNote">\(A\) 为原点：\(AB\) 是 \(x\) 轴，\(AD\) 是 \(y\) 轴，\(AP\) 是 \(z\) 轴。第（1）问图上 \(AD=BC=1\)，\(ABCD\) 是矩形（\(AD\perp DC\)）。</div>
                 <div class="stage-toolbar">
                     <button type="button" id="real" class="active">真实 3D</button>
                     <button type="button" id="paper">高考斜二测</button>
@@ -445,7 +445,7 @@
   }
 }
 </script>
-<script type="module" src="垂直只定方向.js?v=35"></script>
+<script type="module" src="垂直只定方向.js?v=36"></script>
     <script>
         (function () {
             var bar = document.getElementById('nowAsking');
