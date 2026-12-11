@@ -298,7 +298,7 @@
                 <p>\(AA_1=AB\) 配面面垂直：招呼正方形对角线。二面角 \(A\text{-}BD\text{-}C\)：招呼 \(AC\) 中垂面的镜像，把两侧垂足叠成 \(\angle AFC\)。</p>
             </div>
             <div class="interactive-panel">
-                <div class="interactive-title" id="viewNote2">第（2）问：\(D\) 是 \(A_1C\) 中点。图上标出棱长 \(2\)、中线 \(\sqrt{3}\)、对角线 \(2\sqrt{2}\) 与 \(2\sqrt{3}\)。</div>
+                <div class="interactive-title" id="viewNote2">第（2）问：\(D\) 是 \(A_1C\) 中点。\(F\) 是 \(A\)、\(C\) 到 \(BD\) 的公共垂足；\(\angle AFC\) 是二面角的平面角。</div>
                 <div class="stage-toolbar">
                     <button type="button" id="real2" class="active">真实 3D</button>
                     <button type="button" id="paper2">高考斜二测</button>
@@ -337,13 +337,28 @@
                 <p>中线公式给出</p>
                 <div class="formula-block">$$AD^{2}=\dfrac{2\,AA_1^{2}+2\,AC^{2}-A_1C^{2}}{4}=3,\qquad BD^{2}=\dfrac{2\,A_1B^{2}+2\,BC^{2}-A_1C^{2}}{4}=3,$$</div>
                 <p>又 \(CD=\dfrac{1}{2}A_1C=\sqrt{3}\)，故 \(AD=BD=CD=\sqrt{3}\)。下面用镜像把二面角落到平面角；严密说法见下一节「还有没有更少计算的解法？」。</p>
-                <p>由 \(BA=BC\)、\(DA=DC\)，\(AC\) 的中垂面 \(\pi\) 过 \(B\)、\(D\)，从而含整条棱 \(BD\)。关于 \(\pi\) 的反射把 \(A\) 映到 \(C\)，并点点固定 \(BD\)。因此 \(A\)、\(C\) 到 \(BD\) 的垂足是同一个点 \(F\)，且 \(AF=CF\)、\(AF\perp BD\)、\(CF\perp BD\)。平面 \(AFC\) 内有两条过 \(F\) 且垂直于 \(BD\) 的直线，故</p>
-                <div class="formula-block">$$\text{平面 }AFC\perp BD,$$</div>
-                <p>于是 \(\angle AFC\) 就是二面角 \(A\text{-}BD\text{-}C\) 的平面角。</p>
-                <p>在 \(\triangle ABD\) 中设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。由</p>
-                <div class="formula-block">$$AF^{2}=4-x^{2}=3-(\sqrt{3}-x)^{2}$$</div>
-                <p>得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。镜像给出 \(CF=AF\)。又 \(AC=2\sqrt{2}\)，故</p>
-                <div class="formula-block">$$\cos\angle AFC=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},\qquad \sin\theta=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
+                <p>由 \(BA=BC\)、\(DA=DC\)，线段 \(AC\) 的中垂面 \(\pi\) 过 \(B\)、\(D\)，从而含整条棱 \(BD\)。关于 \(\pi\) 的反射把 \(A\) 映到 \(C\)，并把 \(BD\) 上每一点留在原地。因此 \(A\) 到 \(BD\) 的垂足与 \(C\) 到 \(BD\) 的垂足是同一个点，记为 \(F\)。于是</p>
+                <div class="formula-block">$$AF\perp BD,\qquad CF\perp BD,\qquad AF=CF.$$</div>
+                <p>二面角的平面角，定义就是：在棱上取一点，过该点作垂直于棱的平面，与两个面的交线所成的角。这里 \(AF\)、\(CF\) 都过 \(F\) 且垂直于棱 \(BD\)，所以它们落在同一张垂直于 \(BD\) 的平面里，交线就是 \(FA\)、\(FC\)。因此</p>
+                <div class="formula-block">$$\angle AFC\text{ 就是二面角 }A\text{-}BD\text{-}C\text{ 的平面角}.$$</div>
+                <p>下面在 \(\triangle ABD\) 里求出 \(BF\) 与 \(AF\)。已知</p>
+                <div class="formula-block">$$AB=2,\qquad AD=BD=\sqrt{3},\qquad AF\perp BD.$$</div>
+                <p>设 \(BF=x\)（\(0&lt;x&lt;\sqrt{3}\)）。因为 \(F\) 在线段 \(BD\) 上，所以</p>
+                <div class="formula-block">$$DF=BD-BF=\sqrt{3}-x.$$</div>
+                <p>在直角 \(\triangle ABF\) 中，勾股定理给出</p>
+                <div class="formula-block">$$AF^{2}=AB^{2}-BF^{2}=4-x^{2}.$$</div>
+                <p>在直角 \(\triangle ADF\) 中，勾股定理给出</p>
+                <div class="formula-block">$$AF^{2}=AD^{2}-DF^{2}=3-(\sqrt{3}-x)^{2}.$$</div>
+                <p>两式右边相等：</p>
+                <div class="formula-block">$$4-x^{2}=3-(\sqrt{3}-x)^{2}.$$</div>
+                <p>展开右边：\((\sqrt{3}-x)^{2}=3-2\sqrt{3}\,x+x^{2}\)，故</p>
+                <div class="formula-block">$$4-x^{2}=3-(3-2\sqrt{3}\,x+x^{2})=2\sqrt{3}\,x-x^{2}.$$</div>
+                <p>两边同加 \(x^{2}\)，得 \(4=2\sqrt{3}\,x\)，所以</p>
+                <div class="formula-block">$$x=BF=\dfrac{2\sqrt{3}}{3},\qquad AF^{2}=4-\dfrac{4}{3}=\dfrac{8}{3},\qquad AF=\dfrac{2\sqrt{6}}{3}.$$</div>
+                <p>镜像给出 \(CF=AF=\dfrac{2\sqrt{6}}{3}\)。又 \(AC=2\sqrt{2}\)。在 \(\triangle AFC\) 中用余弦定理：</p>
+                <div class="formula-block">$$\cos\angle AFC=\dfrac{AF^{2}+CF^{2}-AC^{2}}{2\cdot AF\cdot CF}=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2}.$$</div>
+                <p>故 \(\angle AFC=120^{\circ}\)。所求二面角的正弦为</p>
+                <div class="formula-block">$$\sin\theta=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
             </div>
             <div class="result-box">二面角 \(A\text{-}BD\text{-}C\) 的正弦值为 \(\dfrac{\sqrt{3}}{2}\)。</div>
             <div class="motto">先认出立方体一角，再让中垂面镜像把两侧垂足叠成同一个平面角。</div>
@@ -459,9 +474,9 @@
 
                 <p><strong>（2）</strong> \(AA_1=AB\)，故矩形 \(ABB_1A_1\) 为正方形，\(AB_1\perp A_1B\)。平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，交线为 \(A_1B\)，故 \(AB_1\perp\) 平面 \(A_1BC\)，从而 \(AB_1\perp BC\)。又 \(BB_1\perp\) 底面，故 \(BB_1\perp BC\)。\(AB\) 为 \(AB_1\) 在底面的射影，由三垂线定理得 \(AB\perp BC\)。于是 \(BC\perp\) 平面 \(ABB_1A_1\)，特别地 \(BC\perp A_1B\)、\(BC\perp BB_1\)。</p>
                 <p>记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=a\sqrt{2}\)。由 \(S_{\triangle A_1BC}=\dfrac{1}{2}a\sqrt{2}\cdot BC=2\sqrt{2}\) 得 \(a\cdot BC=4\)；由体积 \(\dfrac{1}{2}a^{2}\cdot BC=4\) 得 \(a^{2}\cdot BC=8\)。联立得 \(a=BC=2\)。从而 \(AB=BC=BB_1=2\) 且两两垂直，这是棱长为 \(2\) 的立方体在 \(B\) 处的一角；\(D\) 为该立方体的中心。</p>
-                <p>中线公式给出 \(AD=BD=CD=\sqrt{3}\)。故 \(BA=BC\)、\(DA=DC\)，\(AC\) 的中垂面 \(\pi\) 含 \(BD\)。关于 \(\pi\) 的反射把 \(A\) 映到 \(C\) 并固定 \(BD\)，故 \(A\)、\(C\) 在 \(BD\) 上的垂足重合为 \(F\)，且 \(AF\perp BD\)、\(CF\perp BD\)。平面 \(AFC\perp BD\)，\(\angle AFC\) 为二面角的平面角。</p>
-                <p>设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。由 \(AF^{2}=4-x^{2}=3-(\sqrt{3}-x)^{2}\) 得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。同理 \(CF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
-                <div class="formula-block">$$\cos\angle AFC=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},$$</div>
+                <p>中线公式给出 \(AD=BD=CD=\sqrt{3}\)。由 \(BA=BC\)、\(DA=DC\)，\(AC\) 的中垂面含 \(BD\)；反射把 \(A\) 映到 \(C\) 并固定 \(BD\)，故 \(A\)、\(C\) 在 \(BD\) 上的垂足重合为 \(F\)，且 \(AF\perp BD\)、\(CF\perp BD\)、\(AF=CF\)。于是 \(\angle AFC\) 为二面角 \(A\text{-}BD\text{-}C\) 的平面角。</p>
+                <p>设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。在 \(\triangle ABF\)、\(\triangle ADF\) 中分别有 \(AF^{2}=4-x^{2}\)、\(AF^{2}=3-(\sqrt{3}-x)^{2}\)。令两式相等，解得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。同理 \(CF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
+                <div class="formula-block">$$\cos\angle AFC=\dfrac{AF^{2}+CF^{2}-AC^{2}}{2\cdot AF\cdot CF}=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},$$</div>
                 <p>故 \(\angle AFC=120^{\circ}\)，\(\sin\theta=\dfrac{\sqrt{3}}{2}\)。</p>
 
                 <p><strong>另解（坐标法）</strong> 以 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AA_1\) 为 \(z\) 轴。设 \(AA_1=AB=a\)（\(a&gt;0\)），\(C=(p,q,0)\)（\(q&gt;0\)）。平面 \(ABB_1A_1\) 的法向量取 \(\vec n_2=(0,1,0)\)，平面 \(A_1BC\) 的法向量</p>
@@ -481,7 +496,7 @@
   }
 }
 </script>
-<script type="module" src="等体积两头量.js?v=3"></script>
+<script type="module" src="等体积两头量.js?v=4"></script>
     <script>
         (function () {
             var bar = document.getElementById('nowAsking');

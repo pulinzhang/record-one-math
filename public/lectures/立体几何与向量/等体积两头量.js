@@ -20,6 +20,8 @@ const B1 = [2, 0, 2];
 const C1 = [2, 2, 2];
 const D = [1, 1, 1];
 const H = [1, 0, 1]; // A 到平面 A1BC 的垂足
+// A、C 到 BD 的公共垂足：BF = 2√3/3，BD = √3，故 F = B + (2/3)(D−B)
+const F = [4 / 3, 2 / 3, 2 / 3];
 
 const GRID_SIZE = 8;
 const HALF = GRID_SIZE / 2;
@@ -314,6 +316,12 @@ function mountFigure(cfg) {
             line(group, A, D, EDGE);
             line(group, B, D, EDGE);
             line(group, C, D, EDGE);
+            // 公共垂足 F：AF⊥BD、CF⊥BD，平面角 ∠AFC
+            line(group, A, F, NORMAL);
+            line(group, C, F, NORMAL);
+            polygon(planeGroup, [A, F, C], 0.28, 0xf59e0b);
+            dot(pointGroup, F, 0.055);
+            addLabel(pointGroup, 'F', [1.52, 0.52, 0.88], '#b91c4a', 0.2);
             polygon(planeGroup, [A, B, D], 0.26);
             polygon(planeGroup, [C, B, D], 0.3, 0x7c5cff);
             // 法向量：n_ABD ∥ (0,-1,1)，n_CBD ∥ (1,0,1)
@@ -492,7 +500,7 @@ mountFigure({
     shotId: 'viewShot2',
     noteId: 'viewNote2',
     mode: 2,
-    noteHtml: '第（2）问：\\(D\\) 是 \\(A_1C\\) 中点。图上标出棱长 \\(2\\)、中线 \\(\\sqrt{3}\\)、对角线 \\(2\\sqrt{2}\\) 与 \\(2\\sqrt{3}\\)。',
+    noteHtml: '第（2）问：\\(D\\) 是 \\(A_1C\\) 中点。\\(F\\) 是 \\(A\\)、\\(C\\) 到 \\(BD\\) 的公共垂足；\\(\\angle AFC\\) 是二面角的平面角。',
     eye: [1.6, -6.0, 4.4],
     at: [1.1, 0.85, 0.9],
     ids: {
