@@ -159,7 +159,7 @@ const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 
 **\(y\) 轴长度（写死）**：绿色正 \(y\) 轴必须画到**底面网格平面的边缘**。`GridHelper` 的边长为 \(S\) 时，正 \(y\) 箭头终点取数学坐标 \((0,\,S/2,\,0)\)，与网格 \(+y\) 边界重合；字母 \(y\) 标在箭头外侧一点。斜二测里沿 \(y\) 半实长，所以必须用平面半宽，不能把 \(y\) 轴画得和 \(x\)、\(z\) 一样短。\(x\)、\(z\) 轴按场景需要取合适长度即可，不强制顶到网格边。
 
-点是小球（`SphereGeometry`）。字母用 `Sprite`（画布文字，始终朝向相机）。不用三维文字，也不用 CSS2D。长度、坐标、标注里的根号写成 \(\sqrt{\ }\) 或字符 √（如 \(\sqrt{2}\)），不用小数代替，不写 `sqrt`。
+点是小球（`SphereGeometry`）。字母用 `Sprite`（画布文字，始终朝向相机）。不用三维文字，也不用 CSS2D。长度、坐标、标注里的根号必须带横线（vinculum）：HTML / 旁注用 MathJax \(\sqrt{2}\)；Canvas `Sprite` 须自行画出根号钩与覆盖被开方数的横线。禁止只用 Unicode `√` 紧贴数字（如 `√3`）——那样没有横线，不算数学表示。不用小数代替，不写字面 `sqrt`。旁注若含根号，用 `innerHTML` + MathJax typeset，禁止 `textContent` 冲掉已排版的公式。
 
 棱：看得见的用 `LineBasicMaterial` 实线；看不见的用 `LineDashedMaterial`，并 `computeLineDistances()`。骨架棱 `0x3a4460`。
 

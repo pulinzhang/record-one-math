@@ -51,20 +51,74 @@ function dot(parent, p, r = 0.06) {
     mesh.position.copy(toThree(p));
     parent.add(mesh);
 }
+/** 把「√3」「2√2」拆成普通字与根号段；画布上画出带横线的根号，不用裸 √。 */
+function parseLabelParts(text) {
+    const parts = [];
+    const re = /√([0-9]+(?:\/[0-9]+)?)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+        if (m.index > last) parts.push({ kind: 'plain', s: text.slice(last, m.index) });
+        parts.push({ kind: 'sqrt', s: m[1] });
+        last = m.index + m[0].length;
+    }
+    if (last < text.length) parts.push({ kind: 'plain', s: text.slice(last) });
+    return parts.length ? parts : [{ kind: 'plain', s: text }];
+}
 function spriteText(text, color, worldH = 0.22) {
     const board = document.createElement('canvas');
     const ctx = board.getContext('2d');
     const font = '700 96px "Cambria Math", "Times New Roman", "Microsoft YaHei", serif';
+    const parts = parseLabelParts(text);
     ctx.font = font;
-    const width = Math.ceil(ctx.measureText(text).width + 36);
+    const padX = 18;
     const height = 128;
+    const baseline = height / 2 + 6;
+    const radicalGap = 10;
+    const barPad = 6;
+    let contentW = 0;
+    parts.forEach((p) => {
+        if (p.kind === 'plain') contentW += ctx.measureText(p.s).width;
+        else {
+            const rw = ctx.measureText(p.s).width;
+            contentW += 28 + barPad + rw + 4;
+        }
+    });
+    const width = Math.ceil(contentW + padX * 2);
     board.width = width;
     board.height = height;
     ctx.font = font;
     ctx.fillStyle = color;
-    ctx.textAlign = 'center';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, width / 2, height / 2 + 6);
+    let x = padX;
+    parts.forEach((p) => {
+        if (p.kind === 'plain') {
+            ctx.fillText(p.s, x, baseline);
+            x += ctx.measureText(p.s).width;
+            return;
+        }
+        const rw = ctx.measureText(p.s).width;
+        const tipX = x + 4;
+        const tipY = baseline + 28;
+        const kinkX = tipX + 10;
+        const kinkY = baseline + 10;
+        const topX = kinkX + 14;
+        const topY = baseline - 38;
+        const barEnd = topX + barPad + rw + 2;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(kinkX, kinkY);
+        ctx.lineTo(topX, topY);
+        ctx.lineTo(barEnd, topY);
+        ctx.stroke();
+        ctx.fillText(p.s, topX + barPad, baseline);
+        x = barEnd + radicalGap;
+    });
     const map = new THREE.CanvasTexture(board);
     map.colorSpace = THREE.SRGBColorSpace;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }));
@@ -143,7 +197,7 @@ function drawPrismSkeleton(parent) {
  *   rootId: string, canvasId: string, fallbackId: string, shotId: string, noteId: string,
  *   mode: 1|2,
  *   ids: Record<string, string>,
- *   noteText: string,
+ *   noteText?: string, noteHtml?: string,
  *   eye: number[], at: number[]
  * }} cfg
  */
@@ -269,10 +323,31 @@ function mountFigure(cfg) {
             arrow(vectorGroup, o2, [o2[0] + 0.9, o2[1], o2[2] + 0.9], TARGET);
             addLabel(pointGroup, 'n₁', [o1[0] + 0.1, o1[1] - 1.0, o1[2] + 1.0], '#b91c4a', 0.18);
             addLabel(pointGroup, 'n₂', [o2[0] + 1.05, o2[1] + 0.05, o2[2] + 1.0], '#15803d', 0.18);
-            addLabel(pointGroup, 'BD', mid(B, D, [0.22, -0.12, 0.08]), '#475569', 0.18);
+            // 关键线段长度（立方体一角边长 2；中线 √3；面对角线 2√2）
+            const len = '#475569';
+            addLabel(pointGroup, 'AB=2', mid(A, B, [0, -0.28, 0.06]), len, 0.17);
+            addLabel(pointGroup, 'BC=2', mid(B, C, [0.32, 0.02, 0.06]), len, 0.17);
+            addLabel(pointGroup, 'AA₁=2', mid(A, A1, [-0.38, 0.06, 0]), len, 0.17);
+            addLabel(pointGroup, 'BB₁=2', mid(B, B1, [0.38, -0.06, 0]), len, 0.17);
+            addLabel(pointGroup, 'AD=√3', mid(A, D, [-0.32, 0.06, 0.12]), len, 0.17);
+            addLabel(pointGroup, 'BD=√3', mid(B, D, [0.28, -0.14, 0.1]), len, 0.17);
+            addLabel(pointGroup, 'CD=√3', mid(C, D, [0.28, 0.22, 0.1]), len, 0.17);
+            addLabel(pointGroup, 'AC=2√2', mid(A, C, [0.05, 0.05, 0.22]), len, 0.17);
+            addLabel(pointGroup, 'A₁B=2√2', mid(A1, B, [-0.2, -0.22, 0.08]), len, 0.17);
+            addLabel(pointGroup, 'A₁C=2√3', mid(A1, C, [0.22, 0.32, 0.12]), len, 0.17);
         }
 
-        if (noteEl) noteEl.textContent = cfg.noteText;
+        if (noteEl) {
+            // 旁注必须走 MathJax（带根号横线）；禁止 textContent 冲掉 \(\sqrt{\ }\)
+            if (cfg.noteHtml) {
+                noteEl.innerHTML = cfg.noteHtml;
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise([noteEl]).catch(function () {});
+                }
+            } else if (cfg.noteText) {
+                noteEl.textContent = cfg.noteText;
+            }
+        }
         applyVis();
     }
 
@@ -417,7 +492,7 @@ mountFigure({
     shotId: 'viewShot2',
     noteId: 'viewNote2',
     mode: 2,
-    noteText: '第（2）问：D 是 A₁C 中点。高亮平面 ABD 与 CBD，棱为 BD。',
+    noteHtml: '第（2）问：\\(D\\) 是 \\(A_1C\\) 中点。图上标出棱长 \\(2\\)、中线 \\(\\sqrt{3}\\)、对角线 \\(2\\sqrt{2}\\) 与 \\(2\\sqrt{3}\\)。',
     eye: [1.6, -6.0, 4.4],
     at: [1.1, 0.85, 0.9],
     ids: {
