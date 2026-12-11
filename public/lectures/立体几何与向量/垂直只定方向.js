@@ -251,7 +251,7 @@ function mountFigure(cfg) {
         addLabel(pointGroup, 'AC=2', mid(A, C, [0, 0, 0.18]), '#475569', 0.18);
 
         if (cfg.mode === 2) {
-            addLabel(pointGroup, 'D', [0.2, 1.62, 0.1], '#152238', 0.22);
+            addLabel(pointGroup, 'D', [D[0] - 0.12, D[1] + 0.14, 0.08], '#152238', 0.22);
             rightAngle(group, D, sub(A, D), sub(C, D), 0.16);
             addLabel(pointGroup, 'AD=√3', mid(A, D, [-0.28, 0.04, 0.1]), '#475569', 0.18);
             addLabel(pointGroup, 'DC=1', mid(D, C, [0, 0.28, 0.08]), '#475569', 0.18);
