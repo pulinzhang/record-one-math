@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>空间向量 · 垂直只定方向</title>
+    <style>
+        body.lecture #view {
+            position: relative;
+            height: min(68vh, 640px);
+            min-height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#fbfdff, #f0f5fb);
+            border: 1px solid var(--border);
+        }
+        body.lecture #view canvas { width: 100%; height: 100%; display: block; }
+        body.lecture .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0.35rem 0 0.75rem;
+        }
+        body.lecture .stage-toolbar button {
+            appearance: none;
+            border: 1px solid #d6deea;
+            background: #fff;
+            color: #263247;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px #0000000a;
+        }
+        body.lecture .stage-toolbar button.active {
+            color: #fff;
+            background: #2457c5;
+            border-color: #2457c5;
+        }
+        body.lecture #viewFallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            color: #64748b;
+        }
+        @media (max-width: 800px) {
+            body.lecture #view { min-height: 360px; height: 58vh; }
+        }
+        body.lecture #viewShot { display: none; width: 100%; height: auto; }
+        @media print {
+            body.lecture #view {
+                display: block;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                background: #fff;
+                border: none;
+            }
+            body.lecture #view canvas,
+            body.lecture #view .print-hide,
+            body.lecture .stage-toolbar,
+            body.lecture #view + .cap { display: none !important; }
+            body.lecture #viewShot { display: block; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture" data-path-note="两问各自用一个「若」。第（2）问重新设点，不接第（1）问的方向。">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">在四棱锥 $P\text{-}ABCD$ 中，$PA\perp$ 平面 $ABCD$，$PA=AC=2$，$BC=1$，$AB=\sqrt{3}$。<strong>（1）</strong> 若 $AD\perp PB$，求证 $AD\parallel$ 平面 $PBC$。<strong>（2）</strong> 若 $AD\perp DC$，且二面角 $A\text{-}CP\text{-}D$ 的正弦值为 $\dfrac{\sqrt{42}}{7}$，求 $AD$。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">空间向量</div>
+            <h1>垂直只定方向</h1>
+            <p>两问都用「若」开头，条件各自成立，结论不互相借用。</p>
+            <p>第（1）问是一条垂直。垂直写成数量积等于 \(0\)，解出来的是方向。\(AD\) 的长度没给，证明里留成字母。方向和平面里的棱 \(BC\) 相同，线面平行就写完了。</p>
+            <p>第（2）问换成 \(AD\perp DC\)，再给二面角的正弦，这次求的是长度。</p>
+            <div class="badge-group">
+                <span class="badge">建系</span>
+                <span class="badge">垂直定方向</span>
+                <span class="badge">线面平行</span>
+                <span class="badge">二面角</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：立体几何与向量</span></div>
+            <div class="problem-content">
+                <p>在四棱锥 \(P\text{-}ABCD\) 中，\(PA\perp\) 平面 \(ABCD\)，且</p>
+                <div class="formula-block">$$PA=AC=2,\qquad BC=1,\qquad AB=\sqrt{3}.$$</div>
+                <p><strong>（1）</strong> 若 \(AD\perp PB\)，求证</p>
+                <div class="formula-block">$$AD\parallel\text{平面 }PBC.$$</div>
+                <p><strong>（2）</strong> 若 \(AD\perp DC\)，且二面角 \(A\text{-}CP\text{-}D\) 的正弦值为 \(\dfrac{\sqrt{42}}{7}\)，求 \(AD\)。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="已知">
+            <div class="section-header">
+                <span class="step-num">知</span>
+                <h2>先把底面和坐标系看清楚</h2>
+            </div>
+            <p>三条边先算一个直角。由勾股关系：</p>
+            <div class="formula-block">$$AB^{2}+BC^{2}=3+1=4=AC^{2}.$$</div>
+            <p>所以 \(\angle ABC=90^{\circ}\)，即 \(AB\perp BC\)。</p>
+            <p>建系：\(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AD\) 为 \(y\) 轴，\(AP\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C=(\sqrt{3},1,0)\)（\(BC=1\)）。第（1）问 \(D\) 在正 \(y\) 轴；图上取 \(AD=\sqrt{3}\)，即 \(D=(0,\sqrt{3},0)\)。两问的 \(x\)、\(y\) 分开求。</p>
+            <table class="cmp">
+                <thead>
+                    <tr><th>点</th><th>坐标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>\(A\)</th><td>\((0,0,0)\) 原点</td></tr>
+                    <tr><th>\(B\)</th><td>\((\sqrt{3},0,0)\)，在 \(x\) 轴</td></tr>
+                    <tr><th>\(C\)</th><td>\((\sqrt{3},1,0)\)，\(BC=1\)</td></tr>
+                    <tr><th>\(P\)</th><td>\((0,0,2)\)，在 \(z\) 轴</td></tr>
+                    <tr><th>\(D\)</th><td>\((x,y,0)\)。图上第（1）问取 \((0,\sqrt{3},0)\)，在正 \(y\) 轴，\(AD=\sqrt{3}\)</td></tr>
+                </tbody>
+            </table>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote">\(A\) 为原点：\(AB\) 是 \(x\) 轴，\(AD\) 是 \(y\) 轴，\(AP\) 是 \(z\) 轴。第（1）问 \(D\) 在正 \(y\) 轴上；图上取 \(AD=\sqrt{3}\)。\(C=(\sqrt{3},1,0)\)，\(BC=1\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real" class="active">真实 3D</button>
+                    <button type="button" id="paper">高考斜二测</button>
+                    <button type="button" id="roof">完整房顶</button>
+                    <button type="button" id="q1" class="mode active">第（1）问</button>
+                    <button type="button" id="q2" class="mode">第（2）问</button>
+                    <button type="button" id="all" class="active">整体</button>
+                    <button type="button" id="base">实体与棱</button>
+                    <button type="button" id="vectors">向量</button>
+                    <button type="button" id="plane">平面 PBC</button>
+                    <button type="button" id="labels">隐藏标注</button>
+                    <button type="button" id="reset">重置视角</button>
+                </div>
+                <div id="view">
+                    <p id="viewFallback" class="print-hide">图像未能载入。</p>
+                    <canvas id="canvas"></canvas>
+                    <img id="viewShot" alt="四棱锥 P-ABCD，AB 等于根号 3">
+                </div>
+                <p class="cap">题目图是房顶的 \(\dfrac{1}{4}\)（顶点 \(P\) 在中心 \(A\) 正上方）。点「完整房顶」拼成整座。高考斜二测：\(x\) 右、\(z\) 上、\(y\) 右上。</p>
+            </div>
+            <div class="motto">\(A\) 原点，\(AB\) 是 \(x\)，\(AD\) 是 \(y\)，\(AP\) 是 \(z\)。后面只用这套坐标。</div>
+        </section>
+
+        <section class="card" data-nav="第（1）问思路">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>第（1）问：垂直卡住的是方向</h2>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>条件是 \(AD\perp PB\)，所求是 \(AD\) 平行于平面 \(PBC\)。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把 \(AD\) 的长度求出来才肯往下写。垂直条件只给一个数量积，解出来的是方向，\(y\) 留着。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是「垂直」配上「线面平行」。它招呼的是：先求方向，再在平面里找一条同方向的直线。</p>
+            </div>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：建系</h4>
+                    <p>底面直角摆好三轴。\(D\) 在底面内，坐标是 \((x,y,0)\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：垂直定方向</h4>
+                    <p>\(\overrightarrow{AD}\cdot\overrightarrow{PB}=0\) 解出 \(x=0\)。方向沿着 \(y\) 轴，长度仍是 \(y\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：线面平行</h4>
+                    <p>\(\overrightarrow{AD}=y\,\overrightarrow{BC}\)，而 \(BC\) 在平面 \(PBC\) 内。方向相同，线就平行于这个平面。</p>
+                </div>
+            </div>
+
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">\(AD\perp PB\)</td>
+                                <td data-label="白话">两个方向的数量积为 \(0\)</td>
+                                <td data-label="执行">\(\overrightarrow{AD}\cdot\overrightarrow{PB}=0\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">没有给出 \(AD\) 的长度</td>
+                                <td data-label="白话">垂直只卡住方向</td>
+                                <td data-label="执行">设 \(D=(x,y,0)\)，解出 \(x=0\)，\(y\) 留着</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(AD\parallel\) 平面 \(PBC\)</td>
+                                <td data-label="白话">\(AD\) 和平面里某条直线同方向</td>
+                                <td data-label="执行">得到 \(\overrightarrow{AD}=y\,\overrightarrow{BC}\)，\(BC\) 在平面 \(PBC\) 内</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">先求方向。长度留在字母里。</div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">证</span>
+                <h2>方向相同，线就平行于平面</h2>
+            </div>
+            <div class="ask">求证 \(AD\parallel\) 平面 \(PBC\)。</div>
+            <div class="solution-step">
+                <p>沿用上面的坐标系。设</p>
+                <div class="formula-block">$$D=(x,y,0),\qquad \overrightarrow{AD}=(x,y,0).$$</div>
+                <p>\(PB\) 的方向是</p>
+                <div class="formula-block">$$\overrightarrow{PB}=B-P=(\sqrt{3},0,-2).$$</div>
+                <p>由 \(AD\perp PB\)，</p>
+                <div class="formula-block">$$(x,y,0)\cdot(\sqrt{3},0,-2)=0.$$</div>
+                <p>即 \(\sqrt{3}\,x=0\)，因此 \(x=0\)。于是</p>
+                <div class="formula-block">$$\overrightarrow{AD}=(0,y,0).$$</div>
+                <p>再看底面这条棱：</p>
+                <div class="formula-block">$$\overrightarrow{BC}=C-B=(0,1,0),$$</div>
+                <p>所以 \(\overrightarrow{AD}=y\,\overrightarrow{BC}\)。\(BC\) 在平面 \(PBC\) 内，故 \(AD\parallel BC\)，从而</p>
+                <div class="formula-block">$$AD\parallel\text{平面 }PBC.$$</div>
+                <p>这里默认底面是非退化四边形，即 \(AD\neq 0\)，且 \(AD\) 不落在平面 \(PBC\) 上。\(y\) 的具体值不用求。</p>
+            </div>
+            <div class="result-box">\(AD\parallel\) 平面 \(PBC\)。</div>
+        </section>
+
+        <section class="card" data-nav="几何法">
+            <div class="section-header">
+                <span class="step-num">几</span>
+                <h2>不建系，垂直先落到影子上</h2>
+            </div>
+            <div class="ask">仍求证 \(AD\parallel\) 平面 \(PBC\)。</div>
+            <div class="mindset-box">
+                <div class="mindset-title">几何法</div>
+                <p>还是先说明 \(AD\) 与 \(BC\) 同方向。\(BC\) 已经在平面 \(PBC\) 里，方向相同，线就平行于这个平面。长度仍然不用求。</p>
+            </div>
+            <div class="solution-step">
+                <p>底面直角与前面相同：</p>
+                <div class="formula-block">$$AB^{2}+BC^{2}=3+1=4=AC^{2},$$</div>
+                <p>所以 \(\angle ABC=90^{\circ}\)，即 \(AB\perp BC\)。</p>
+                <p>\(PA\perp\) 平面 \(ABCD\)，所以 \(PA\) 垂直于底面里过 \(A\) 的每一条直线。特别地，</p>
+                <div class="formula-block">$$PA\perp AB,\qquad PA\perp AD.$$</div>
+                <p>又已知 \(AD\perp PB\)。\(PA\) 与 \(PB\) 交于 \(P\)，都在平面 \(PAB\) 内。一条直线垂直于一个平面内的两条相交直线，就垂直于这个平面。因此</p>
+                <div class="formula-block">$$AD\perp\text{平面 }PAB.$$</div>
+                <p>\(AB\) 在平面 \(PAB\) 内，所以 \(AD\perp AB\)。</p>
+                <p>现在 \(AD\)、\(BC\) 都在底面内，并且都垂直于 \(AB\)。同一平面里，垂直于同一条直线的两条直线互相平行，故</p>
+                <div class="formula-block">$$AD\parallel BC.$$</div>
+                <p>\(BC\) 在平面 \(PBC\) 内。平面 \(PBC\) 与底面的交线是 \(BC\)。\(AB=\sqrt{3}\neq 0\)，\(A\) 不在 \(BC\) 上，所以 \(A\) 不在平面 \(PBC\) 内，直线 \(AD\) 也不在这个平面内。平面外一条直线平行于平面内一条直线，则这条直线平行于该平面。于是</p>
+                <div class="formula-block">$$AD\parallel\text{平面 }PBC.$$</div>
+                <p>这里仍默认 \(AD\neq 0\)。上面把 \(AD\perp PB\) 传到 \(AD\perp AB\)，就是三垂线定理的逆定理，用在斜线 \(PB\) 和它在底面的射影 \(AB\) 上。</p>
+            </div>
+            <div class="result-box">\(AD\parallel\) 平面 \(PBC\)。</div>
+            <div class="motto">斜线上的垂直，先落到它在底面的影子上。</div>
+        </section>
+
+        <section class="card" data-nav="第（2）问思路">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>第（2）问：换一条垂直，长度才定下来</h2>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>第（1）问求平行，长度留着。这一问把垂直换成 \(AD\perp DC\)，再给二面角的正弦，要的是 \(AD\) 的长度。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>第（1）问的 \(x=0\) 只属于那一问。这一问的 \(D\) 要重新设成 \((x,y,0)\)。</p>
+                <p>\(D\) 与 \(B\) 重合时，正弦也等于 \(\dfrac{\sqrt{42}}{7}\)。底面这时只剩三角形，四棱锥不存在，这个解要丢掉。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>\(AD\perp DC\) 是底面里的数量积。二面角 \(A\text{-}CP\text{-}D\) 是平面 \(ACP\) 与平面 \(CDP\) 的夹角，正弦由两个法向量的数量积写出来。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：重新设点</h4>
+                    <p>\(D=(x,y,0)\)。法向量从 \(C\) 出发，所以改记 \(p=x-\sqrt{3}\)，\(q=y-1\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：二面角的正弦</h4>
+                    <p>二面角与法向量的夹角相等或互补，正弦相同。由 \(\sin^{2}\theta=\dfrac{6}{7}\) 得到数量积的方程。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：丢掉退化的点</h4>
+                    <p>\(D\) 与 \(B\) 或 \(C\) 重合时，底面不再是四边形。剩下的点给出 \(AD=\sqrt{3}\)。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">\(AD\perp DC\)</td>
+                                <td data-label="白话">底面里两条棱互相垂直</td>
+                                <td data-label="执行">\(\overrightarrow{AD}\cdot\overrightarrow{DC}=0\)，写成 \(p\)、\(q\) 的方程</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">二面角 \(A\text{-}CP\text{-}D\) 的正弦</td>
+                                <td data-label="白话">平面 \(ACP\) 与平面 \(CDP\) 的夹角的正弦</td>
+                                <td data-label="执行">\(\sin^{2}\theta=\dfrac{6}{7}\)，化成法向量的数量积</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">求 \(AD\)</td>
+                                <td data-label="白话">先定 \(D\) 的坐标，再取长度</td>
+                                <td data-label="执行">丢掉 \(D\) 与 \(B\)、\(C\) 重合的解，得到 \(AD=\sqrt{3}\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">换了「若」，点就重新设。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">求</span>
+                <h2>法向量把正弦写成数量积</h2>
+            </div>
+            <div class="ask">若 \(AD\perp DC\)，且二面角 \(A\text{-}CP\text{-}D\) 的正弦值为 \(\dfrac{\sqrt{42}}{7}\)，求 \(AD\)。</div>
+            <div class="solution-step">
+                <p>坐标系与前面相同。第（2）问重新设</p>
+                <div class="formula-block">$$D=(x,y,0).$$</div>
+                <p>记 \(D\) 相对 \(C\) 的坐标</p>
+                <div class="formula-block">$$p=x-\sqrt{3},\qquad q=y-1,$$</div>
+                <p>则 \(x=p+\sqrt{3}\)，\(y=q+1\)，\(\overrightarrow{CD}=(p,q,0)\)。\(DC\) 与 \(CD\) 反向，所以 \(AD\perp DC\) 就是</p>
+                <div class="formula-block">$$\overrightarrow{AD}\cdot\overrightarrow{CD}=0.$$</div>
+                <p>即 \((p+\sqrt{3})p+(q+1)q=0\)，整理得</p>
+                <div class="formula-block">$$p^{2}+\sqrt{3}\,p+q^{2}+q=0.\qquad (1)$$</div>
+                <p>二面角 \(A\text{-}CP\text{-}D\) 是平面 \(ACP\) 与平面 \(CDP\) 的夹角，棱为 \(CP\)。</p>
+                <p>平面 \(ACP\) 取法向量 \(\vec n_1=(1,-\sqrt{3},0)\)。它垂直于这个平面：</p>
+                <div class="formula-block">$$\vec n_1\cdot\overrightarrow{AC}=\sqrt{3}+(-\sqrt{3})=0,\qquad \vec n_1\cdot\overrightarrow{AP}=0.$$</div>
+                <p>并且 \(|\vec n_1|=2\)。</p>
+                <p>平面 \(CDP\) 里有 \(\overrightarrow{CD}=(p,q,0)\) 和 \(\overrightarrow{CP}=(-\sqrt{3},-1,2)\)。取</p>
+                <div class="formula-block">$$\vec n_2=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ p&q&0\\ -\sqrt{3}&-1&2\end{vmatrix}=(2q,-2p,\sqrt{3}\,q-p).$$</div>
+                <p>用之前先检验。它与 \(\overrightarrow{CD}\)、\(\overrightarrow{CP}\) 的数量积都是 \(0\)：</p>
+                <div class="formula-block">$$\vec n_2\cdot\overrightarrow{CD}=2qp-2pq=0,$$</div>
+                <div class="formula-block">$$\vec n_2\cdot\overrightarrow{CP}=-2\sqrt{3}\,q+2p+2(\sqrt{3}\,q-p)=0.$$</div>
+                <p>所以 \(\vec n_2\) 垂直于平面 \(CDP\)。它的模长平方是</p>
+                <div class="formula-block">$$|\vec n_2|^{2}=4p^{2}+4q^{2}+(\sqrt{3}\,q-p)^{2}=5p^{2}+7q^{2}-2\sqrt{3}\,pq.$$</div>
+                <p>两个法向量的数量积是</p>
+                <div class="formula-block">$$\vec n_1\cdot\vec n_2=2q+2\sqrt{3}\,p=2(\sqrt{3}\,p+q).$$</div>
+                <p>二面角与法向量的夹角相等或互补，正弦相同。设二面角为 \(\theta\)，则</p>
+                <div class="formula-block">$$\sin^{2}\theta=1-\frac{(\vec n_1\cdot\vec n_2)^{2}}{|\vec n_1|^{2}\,|\vec n_2|^{2}}.$$</div>
+                <p>已知 \(\sin\theta=\dfrac{\sqrt{42}}{7}\)，所以 \(\sin^{2}\theta=\dfrac{42}{49}=\dfrac{6}{7}\)，从而</p>
+                <div class="formula-block">$$\frac{(\vec n_1\cdot\vec n_2)^{2}}{4\,|\vec n_2|^{2}}=\frac{1}{7},$$</div>
+                <p>即 \(7(\vec n_1\cdot\vec n_2)^{2}=4|\vec n_2|^{2}\)。代入上面两式，约去公因子 \(4\)，得</p>
+                <div class="formula-block">$$7(\sqrt{3}\,p+q)^{2}=5p^{2}+7q^{2}-2\sqrt{3}\,pq.$$</div>
+                <p>左边展开是 \(21p^{2}+14\sqrt{3}\,pq+7q^{2}\)。移项：</p>
+                <div class="formula-block">$$16p^{2}+16\sqrt{3}\,pq=0,\qquad 16p(p+\sqrt{3}\,q)=0.$$</div>
+                <p>所以 \(p=0\)，或 \(p=-\sqrt{3}\,q\)。</p>
+                <p>若 \(p=0\)，代入 \((1)\) 得 \(q(q+1)=0\)。</p>
+                <p>\(q=0\) 时，\(x=\sqrt{3}\)，\(y=1\)，\(D\) 与 \(C\) 重合，平面 \(CDP\) 定不出来。</p>
+                <p>\(q=-1\) 时，\(x=\sqrt{3}\)，\(y=0\)，\(D\) 与 \(B\) 重合。这时平面 \(CDP\) 就是平面 \(BCP\)，正弦确实等于 \(\dfrac{\sqrt{42}}{7}\)，可是底面只剩 \(A\)、\(B\)、\(C\) 三点。</p>
+                <p>这两处都不再是四棱锥，舍去。</p>
+                <p>若 \(p=-\sqrt{3}\,q\)，代入 \((1)\)：</p>
+                <div class="formula-block">$$3q^{2}+\sqrt{3}(-\sqrt{3}\,q)+q^{2}+q=0,\qquad 4q^{2}-2q=0,\qquad 2q(2q-1)=0.$$</div>
+                <p>\(q=0\) 又得到 \(p=0\)，即 \(D\) 与 \(C\) 重合，已舍去。于是 \(q=\dfrac{1}{2}\)，\(p=-\dfrac{\sqrt{3}}{2}\)，</p>
+                <div class="formula-block">$$x=\frac{\sqrt{3}}{2},\qquad y=\frac{3}{2}.$$</div>
+                <p>此时 \(\vec n_2\) 的第一个分量 \(2q=1\neq 0\)，法向量不是零向量，平面 \(CDP\) 确定。长度取正值：</p>
+                <div class="formula-block">$$AD=\sqrt{x^{2}+y^{2}}=\sqrt{\frac{3}{4}+\frac{9}{4}}=\sqrt{3}.$$</div>
+                <p>图上切到「第（2）问」，\(D\) 就在这个位置，\(AD\) 与 \(DC\) 的直角标在 \(D\) 处。</p>
+                <p>算完可以再看一眼这个点：它是 \(B\) 关于直线 \(AC\) 的对称点。\(A\) 在对称轴上，所以 \(AD=AB=\sqrt{3}\)。对称保持 \(\angle ADC=\angle ABC=90^{\circ}\)。空间里，关于平面 \(PAC\) 的对称把平面 \(BCP\) 映成平面 \(DCP\)，平面 \(ACP\) 不动，所以二面角 \(A\text{-}CP\text{-}B\) 与二面角 \(A\text{-}CP\text{-}D\) 的正弦相等。上面的方程已经把长度求出来。对称是算完以后看到的。</p>
+            </div>
+            <div class="result-box">\(AD=\sqrt{3}\)。</div>
+            <div class="motto">正弦写成法向量的数量积。\(D\) 与 \(B\)、\(C\) 重合的解单独丢掉。</div>
+        </section>
+    </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../js/three/three.module.js?v=1",
+    "three/addons/": "../../js/three/addons/"
+  }
+}
+</script>
+<script type="module" src="垂直只定方向.js?v=35"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('nowAsking');
+            var label = document.getElementById('nowLabel');
+            var slot = document.getElementById('nowText');
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll('section[data-q]'));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector('.ask');
+                return { label: section.getAttribute('data-q'), html: ask ? ask.innerHTML : '' };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise
+                    ? MathJax.typesetPromise([slot])
+                    : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty('--ask-space', bar.offsetHeight + 'px');
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise
+                ? MathJax.startup.promise
+                : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=13"></script>
+</body>
+</html>

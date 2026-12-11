@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坐标映射测试</title>
+    <style>
+        html, body { margin: 0; height: 100%; background: #f4f7fb; color: #1c2838; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+        #stage { position: relative; height: 100%; }
+        #canvas { display: block; width: 100%; height: 100%; }
+        .bar { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; gap: 8px; }
+        button {
+            appearance: none; border: 1px solid #d6deea; background: #fff; color: #263247;
+            border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        button.active { color: #fff; background: #2457c5; border-color: #2457c5; }
+        #note {
+            position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; margin: 0;
+            font-size: 14px; line-height: 1.45; color: #334155;
+            text-shadow: 0 1px 0 #fff;
+        }
+        #fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div id="stage">
+        <p id="fallback">图像未能载入。</p>
+        <canvas id="canvas"></canvas>
+        <div class="bar">
+            <button type="button" id="real" class="active">真实 3D</button>
+            <button type="button" id="paper">高考斜二测</button>
+        </div>
+        <p id="note"></p>
+    </div>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "../../js/three/three.module.js?v=1",
+            "three/addons/": "../../js/three/addons/"
+        }
+    }
+    </script>
+    <script type="module" src="坐标映射测试.js?v=11"></script>
+</body>
+</html>

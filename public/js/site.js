@@ -61,7 +61,7 @@
 
         var path = document.createElement("p");
         path.className = "path-note";
-        path.textContent = "按原题顺序往下看。后一问接前一问的结论。";
+        path.textContent = document.body.getAttribute("data-path-note") || "按原题顺序往下看。后一问接前一问的结论。";
         guide.appendChild(path);
 
         var jump = document.createElement("div");
