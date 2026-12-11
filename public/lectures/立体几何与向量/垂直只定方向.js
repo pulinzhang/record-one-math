@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const toThree = ([x, y, z]) => new THREE.Vector3(x, z, -y);
 // 斜二测：y 轴右上 45°，沿 y 的长度是实长的一半。
 const CABINET_K = Math.SQRT2 / 4;
-// 第（1）问图上：AD∥BC 且 AD=BC=1，ABCD 为矩形（AD⊥DC）
+// 第（1）问图上：AD∥BC 且 AD=BC=1，矩形；第（2）问 AD=√3
 const D_T = 1;
 
 const EDGE = 0x3a4460;
@@ -179,7 +179,7 @@ function build(mode) {
     empty(vectorGroup);
     empty(planeGroup);
     // A 原点；AB 沿 +x；AD 沿 +y；AP 沿 +z
-    // 第（1）问：AD=BC=1，ABCD 矩形（AD⊥DC）；第（2）问：D 在算出的位置，AD=√3
+    // 第（1）问：AD∥BC，图上 AD=BC=1，矩形；第（2）问：AD⊥DC，D=(√3/2,3/2,0)，AD=√3
     D = mode === 2 ? [Math.sqrt(3) / 2, 1.5, 0] : [0, D_T, 0];
     polygon(group, [A, B, C, D], 0.08);
     polygon(group, [P, A, B], 0.08);
@@ -221,7 +221,7 @@ function build(mode) {
         polygon(planeGroup, [C, D, P], 0.28);
         arrow(vectorGroup, A, D, TARGET, '', null);
         arrow(vectorGroup, D, C, IN_PLANE, '', null);
-        note.textContent = '第（2）问：A 原点，AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。AD⊥DC，D 在算出的位置，AD=√3。';
+        note.textContent = '第（2）问：AD⊥DC，D=(√3/2, 3/2, 0)，AD=√3。';
         document.getElementById('plane').textContent = '二面角';
     } else {
         rightAngle(group, D, [0, -1, 0], [1, 0, 0], 0.13);
@@ -230,7 +230,7 @@ function build(mode) {
         arrow(vectorGroup, A, D, TARGET, '', null);
         arrow(vectorGroup, P, B, TARGET, '', null);
         arrow(vectorGroup, B, C, IN_PLANE, '', null);
-        note.textContent = 'A 为原点：AB 是 x 轴，AD 是 y 轴，AP 是 z 轴。第（1）问图上 AD=BC=1，ABCD 是矩形（AD⊥DC）。';
+        note.textContent = '第（1）问：AD∥BC，图上 AD=BC=1，ABCD 是矩形。第（2）问 AD=√3。';
         document.getElementById('plane').textContent = '平面 PBC';
     }
     applyVis();
