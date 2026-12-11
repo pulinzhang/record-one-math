@@ -127,11 +127,11 @@
             <div class="section-kicker">空间向量</div>
             <h1>等体积两头量</h1>
             <p>同一个四面体，换两个底，体积不变，点面距就出来了。</p>
-            <p>第（1）问用等体积。第（2）问先看面面垂直与镜像，把二面角化成平面角；坐标法放在后面对照。</p>
+            <p>第（1）问用等体积。第（2）问先看成立方体一角，再用镜像与截面落到平面角；向量法放在多解对照的最后。</p>
             <div class="badge-group">
                 <span class="badge">等体积</span>
-                <span class="badge">面面垂直</span>
                 <span class="badge">镜像</span>
+                <span class="badge">截面</span>
                 <span class="badge">二面角</span>
             </div>
         </header>
@@ -150,7 +150,7 @@
                 <span class="step-num">想</span>
                 <h2>先等体积；第（2）问先几何，后坐标</h2>
             </div>
-            <p>两问共用直三棱柱。第（1）问只有体积和斜面面积，点面距用等体积换底。第（2）问多了 \(AA_1=AB\) 和面面垂直：先抓垂直、全等、镜像，把二面角化成平面角；几何缠住了再对照坐标法。</p>
+            <p>两问共用直三棱柱。第（1）问只有体积和斜面面积，点面距用等体积换底。第（2）问多了 \(AA_1=AB\) 和面面垂直：先定成立方体一角，再比较镜像、截面与向量三种观察；不为少写向量硬凑。</p>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
                 <p>第（1）问用棱柱体积切出四面体 \(A\text{-}A_1BC\)，换到底面 \(\triangle A_1BC\) 上量高度。第（2）问用面面垂直与镜像求二面角的正弦。</p>
@@ -209,7 +209,7 @@
                     </table>
                 </div>
             </div>
-            <div class="motto">第（1）问等体积。第（2）问先几何，坐标法有兴趣再对照。</div>
+            <div class="motto">第（1）问等体积。第（2）问先几何观察，向量法放进「还有没有更少计算的解法？」最后对照。</div>
         </section>
 
         <section class="card" data-q="第（1）问">
@@ -299,7 +299,7 @@
                     <canvas id="canvas2"></canvas>
                     <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 A-BD-C">
                 </div>
-                <p class="cap">可旋转查看棱 \(BD\) 两侧的两个平面。图上法向量是坐标对照用的，主线先走几何。</p>
+                <p class="cap">可旋转查看棱 \(BD\) 两侧的两个平面。主线先走立方体一角与镜像；图上法向量留给后面的向量对照。</p>
             </div>
             <div class="solution-step">
                 <p>直三棱柱中，侧面 \(ABB_1A_1\) 是矩形。又 \(AA_1=AB\)，故 \(ABB_1A_1\) 是正方形，对角线互相垂直：</p>
@@ -310,68 +310,87 @@
                 <div class="formula-block">$$AB\perp BC,\qquad \angle ABC=90^{\circ}.$$</div>
                 <p>又 \(BC\) 垂直于 \(AB\)、\(BB_1\)，这两条相交直线都在平面 \(ABB_1A_1\) 内，故</p>
                 <div class="formula-block">$$BC\perp\text{平面 }ABB_1A_1.$$</div>
-                <p>特别地 \(BC\perp A_1B\)。记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=\sqrt{2}\,a\)。\(\triangle A_1BC\) 直角在 \(B\)，面积</p>
+                <p>特别地 \(BC\perp A_1B\)，且 \(BC\perp BB_1\)。记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=\sqrt{2}\,a\)，\(BB_1=a\)。\(\triangle A_1BC\) 直角在 \(B\)，面积</p>
                 <div class="formula-block">$$S_{\triangle A_1BC}=\dfrac{1}{2}\cdot A_1B\cdot BC=\dfrac{\sqrt{2}}{2}\,a\cdot BC=2\sqrt{2}\implies a\cdot BC=4.$$</div>
                 <p>底面积 \(\dfrac{1}{2}a\cdot BC\)，体积</p>
                 <div class="formula-block">$$\dfrac{1}{2}a\cdot BC\cdot a=4\implies a^{2}\cdot BC=8.$$</div>
                 <p>与 \(a\cdot BC=4\) 联立，得 \(a=2\)，\(BC=2\)。于是</p>
-                <div class="formula-block">$$AC=\sqrt{AB^{2}+BC^{2}}=2\sqrt{2},\qquad A_1C=\sqrt{AC^{2}+AA_1^{2}}=2\sqrt{3},\qquad A_1B=2\sqrt{2}.$$</div>
-                <p>\(D\) 为 \(A_1C\) 中点。在 \(\triangle AA_1C\)、\(\triangle A_1BC\) 中分别用中线公式：</p>
-                <div class="formula-block">$$AD^{2}=\dfrac{2\,AA_1^{2}+2\,AC^{2}-A_1C^{2}}{4}=\dfrac{8+16-12}{4}=3,$$</div>
-                <div class="formula-block">$$BD^{2}=\dfrac{2\,A_1B^{2}+2\,BC^{2}-A_1C^{2}}{4}=\dfrac{16+8-12}{4}=3.$$</div>
-                <p>又 \(CD=\dfrac{1}{2}A_1C=\sqrt{3}\)，故</p>
-                <div class="formula-block">$$AD=BD=CD=\sqrt{3}.$$</div>
-                <p>于是 \(\triangle ABD\cong\triangle CBD\)（\(SSS\)：\(AB=BC=2\)，\(AD=CD=\sqrt{3}\)，\(BD\) 公共）。因为 \(BA=BC\)、\(DA=DC\)，所以 \(BD\) 落在 \(AC\) 的中垂面上。该中垂面把 \(A\) 镜像到 \(C\)，并保持 \(BD\) 不动，因此 \(A\)、\(C\) 在 \(BD\) 上的垂足是同一个点，记为 \(F\)。平面 \(AFC\) 垂直于棱 \(BD\)，故 \(\angle AFC\) 就是二面角 \(A\text{-}BD\text{-}C\) 的平面角。</p>
-                <p>在 \(\triangle ABD\) 中，\(AD=BD=\sqrt{3}\)，\(AB=2\)。设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)（\(F\) 在线段 \(BD\) 上）。由</p>
-                <div class="formula-block">$$AF^{2}=AB^{2}-BF^{2}=4-x^{2},\qquad AF^{2}=AD^{2}-DF^{2}=3-(\sqrt{3}-x)^{2},$$</div>
-                <p>得 \(4-x^{2}=2\sqrt{3}\,x-x^{2}\)，即 \(x=\dfrac{2\sqrt{3}}{3}\)。于是</p>
-                <div class="formula-block">$$AF^{2}=4-\dfrac{4}{3}=\dfrac{8}{3},\qquad AF=\dfrac{2\sqrt{6}}{3}.$$</div>
-                <p>由镜像，\(CF=AF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
-                <div class="formula-block">$$\cos\angle AFC=\dfrac{AF^{2}+CF^{2}-AC^{2}}{2\cdot AF\cdot CF}=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2}.$$</div>
-                <p>故 \(\angle AFC=120^{\circ}\)，二面角的正弦为</p>
-                <div class="formula-block">$$\sin\theta=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
+                <div class="formula-block">$$AB=BC=BB_1=2,\qquad AB\perp BC,\quad BB_1\perp AB,\quad BB_1\perp BC.$$</div>
+                <p>这是棱长为 \(2\) 的立方体在顶点 \(B\) 处的一角。对棱顶点记为 \(P\)（即 \(B\) 沿 \(BA\)、\(BC\)、\(BB_1\) 各走一段），则 \(A_1C\) 的中点 \(D\) 恰好是立方体的中心，也是空间对角线 \(BP\) 的中点。</p>
+                <div class="formula-block">$$AC=2\sqrt{2},\qquad A_1C=2\sqrt{3},\qquad A_1B=2\sqrt{2}.$$</div>
+                <p>中线公式给出</p>
+                <div class="formula-block">$$AD^{2}=\dfrac{2\,AA_1^{2}+2\,AC^{2}-A_1C^{2}}{4}=3,\qquad BD^{2}=\dfrac{2\,A_1B^{2}+2\,BC^{2}-A_1C^{2}}{4}=3,$$</div>
+                <p>又 \(CD=\dfrac{1}{2}A_1C=\sqrt{3}\)，故 \(AD=BD=CD=\sqrt{3}\)。下面用镜像把二面角落到平面角；严密说法见下一节「还有没有更少计算的解法？」。</p>
+                <p>由 \(BA=BC\)、\(DA=DC\)，\(AC\) 的中垂面 \(\pi\) 过 \(B\)、\(D\)，从而含整条棱 \(BD\)。关于 \(\pi\) 的反射把 \(A\) 映到 \(C\)，并点点固定 \(BD\)。因此 \(A\)、\(C\) 到 \(BD\) 的垂足是同一个点 \(F\)，且 \(AF=CF\)、\(AF\perp BD\)、\(CF\perp BD\)。平面 \(AFC\) 内有两条过 \(F\) 且垂直于 \(BD\) 的直线，故</p>
+                <div class="formula-block">$$\text{平面 }AFC\perp BD,$$</div>
+                <p>于是 \(\angle AFC\) 就是二面角 \(A\text{-}BD\text{-}C\) 的平面角。</p>
+                <p>在 \(\triangle ABD\) 中设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。由</p>
+                <div class="formula-block">$$AF^{2}=4-x^{2}=3-(\sqrt{3}-x)^{2}$$</div>
+                <p>得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。镜像给出 \(CF=AF\)。又 \(AC=2\sqrt{2}\)，故</p>
+                <div class="formula-block">$$\cos\angle AFC=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},\qquad \sin\theta=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
             </div>
             <div class="result-box">二面角 \(A\text{-}BD\text{-}C\) 的正弦值为 \(\dfrac{\sqrt{3}}{2}\)。</div>
-            <div class="motto">正方形对角线先交出线面垂直；\(AC\) 的中垂面镜像把两个垂足叠成同一个平面角。</div>
+            <div class="motto">先认出立方体一角，再让中垂面镜像把两侧垂足叠成同一个平面角。</div>
         </section>
 
-        <section class="card" data-nav="坐标法">
+        <section class="card" data-nav="多解">
             <div class="section-header">
-                <span class="step-num">座</span>
-                <h2>第（2）问坐标法对照</h2>
+                <span class="step-num">多</span>
+                <h2>还有没有更少计算的解法？</h2>
             </div>
-            <p>几何法已经写完。下面用坐标再走一遍，方便核对。\(A\) 为原点，\(AB\) 为 \(x\) 轴，侧棱 \(AA_1\) 为 \(z\) 轴。底面在 \(xoy\) 上，\(C\) 落在第一象限一侧。</p>
-            <p>设 \(AA_1=AB=a\)（\(a&gt;0\)），则</p>
-            <div class="formula-block">$$A=(0,0,0),\quad B=(a,0,0),\quad A_1=(0,0,a),\quad C=(p,q,0),$$</div>
-            <p>其中 \(q&gt;0\)。平面 \(ABB_1A_1\) 是 \(xz\) 平面，法向量可取 \(\vec n_2=(0,1,0)\)。</p>
-            <div class="formula-block">$$\overrightarrow{A_1B}=(a,0,-a),\qquad \overrightarrow{A_1C}=(p,q,-a),$$</div>
-            <div class="formula-block">$$\vec n_1=\overrightarrow{A_1B}\times\overrightarrow{A_1C}=a(q,\,a-p,\,q).$$</div>
-            <p>由平面垂直，\(\vec n_1\cdot\vec n_2=0\)，得 \(p=a\)，\(C=(a,q,0)\)，且 \(\angle ABC=90^{\circ}\)。体积与面积仍给出 \(a^{2}q=8\)、\(aq=4\)，故 \(a=q=2\)。于是 \(D=(1,1,1)\)。</p>
-            <table class="cmp">
-                <thead>
-                    <tr><th>点</th><th>坐标</th></tr>
-                </thead>
-                <tbody>
-                    <tr><th>\(A\)</th><td>\((0,0,0)\)</td></tr>
-                    <tr><th>\(B\)</th><td>\((2,0,0)\)</td></tr>
-                    <tr><th>\(C\)</th><td>\((2,2,0)\)</td></tr>
-                    <tr><th>\(A_1\)</th><td>\((0,0,2)\)</td></tr>
-                    <tr><th>\(D\)</th><td>\((1,1,1)\)</td></tr>
-                </tbody>
-            </table>
+            <p>边长定下之后，同一个二面角可以用不同工具来看。下面按工具箱依次问：镜像、截面、纯几何、向量。镜像必须把「对应关系」和「二面角定义」钉严，不为了少写向量硬凑。</p>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>1. 镜像法</h4>
+                    <p>对称变换：把 \(A\) 与 \(C\) 对调，棱 \(BD\) 不动。</p>
+                </div>
+                <div class="case-card">
+                    <h4>2. 截面法</h4>
+                    <p>空间角平面化：作棱的垂面，量交线夹角。</p>
+                </div>
+                <div class="case-card">
+                    <h4>3. 纯几何</h4>
+                    <p>全等与勾股：少谈变换名字，直接算长度。</p>
+                </div>
+                <div class="case-card">
+                    <h4>4. 向量法</h4>
+                    <p>代数化：几何缠住时最后再用。</p>
+                </div>
+            </div>
+
             <div class="solution-step">
-                <p>平面 \(ABD\)、\(CBD\) 的法向量</p>
+                <p><strong>1. 镜像法（对应关系必须证全）</strong></p>
+                <p>已有 \(BA=BC\)、\(DA=DC\)。设 \(\pi\) 为线段 \(AC\) 的中垂面。则 \(B\in\pi\)、\(D\in\pi\)，故直线 \(BD\subset\pi\)。</p>
+                <p>关于 \(\pi\) 的反射 \(\sigma\) 满足：\(\sigma(A)=C\)，\(\sigma(C)=A\)；对任意 \(X\in\pi\)，\(\sigma(X)=X\)。特别地 \(\sigma\) 点点固定 \(BD\) 上每一点。</p>
+                <p>设 \(F\) 为 \(A\) 在 \(BD\) 上的垂足，即 \(AF\perp BD\) 且 \(F\in BD\)。反射保持垂直与长度，故</p>
+                <div class="formula-block">$$\sigma(A)F=\sigma(A)\sigma(F)\perp \sigma(BD)=BD,\qquad |\sigma(A)F|=|AF|.$$</div>
+                <p>但 \(\sigma(A)=C\)，且过 \(C\) 垂直于 \(BD\) 的垂足唯一，所以 \(F\) 也是 \(C\) 在 \(BD\) 上的垂足，并且 \(CF=AF\)。这不是直觉，是「反射保垂直 + 垂足唯一」。</p>
+                <p>立方体一角的读法：\(\pi\) 正是把棱 \(BA\) 与 \(BC\) 对调的对称面，立方体中心 \(D\) 落在 \(\pi\) 上，与上面的 \(\pi\) 是同一张面。</p>
+                <p>有了公共垂足 \(F\) 与 \(AF\perp BD\)、\(CF\perp BD\) 之后，二面角的定义才接得上：平面角必须在垂直于棱的平面里量。</p>
+
+                <p><strong>2. 截面法（与镜像合流，不另起炉灶）</strong></p>
+                <p>二面角 \(A\text{-}BD\text{-}C\) 的平面角，定义就是：作平面 \(\alpha\perp BD\)，分别与平面 \(ABD\)、平面 \(CBD\) 交于两条射线，这两条射线的夹角。</p>
+                <p>取 \(\alpha\) 为过 \(F\) 且垂直于 \(BD\) 的平面。由镜像，\(AF\)、\(CF\) 都在 \(\alpha\) 内，于是交线就是 \(FA\)、\(FC\)，平面角就是 \(\angle AFC\)。截面法回答「角在哪张平面里量」；镜像回答「为什么两侧的垂线能落在同一张垂面上」。计算仍在 \(\triangle AFC\) 中完成，与主线相同，得到 \(\sin\theta=\dfrac{\sqrt{3}}{2}\)。</p>
+
+                <p><strong>3. 纯几何（少谈变换名，全等已经够）</strong></p>
+                <p>\(\triangle ABD\cong\triangle CBD\)（\(SSS\)）。这个全等把 \(A\) 送到 \(C\)、把 \(B\)、\(D\) 留在原地，因而把 \(BD\) 上的点留在原地，也就把「\(A\) 到 \(BD\) 的垂足」送到「\(C\) 到 \(BD\) 的垂足」。垂足唯一，故仍是同一个 \(F\)。后面用勾股求 \(AF\)，再用余弦定理求 \(\angle AFC\)，与主线同一套数。这里没有少算多少步；它说明：所谓镜像，就是这个固定 \(BD\) 的全等所实现的反射。</p>
+
+                <p><strong>4. 向量法（最后对照）</strong></p>
+                <p>以 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AA_1\) 为 \(z\) 轴。由面面垂直与体积、面积得</p>
+                <div class="formula-block">$$A=(0,0,0),\quad B=(2,0,0),\quad C=(2,2,0),\quad A_1=(0,0,2),\quad D=(1,1,1).$$</div>
+                <p>取法向量</p>
                 <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2),\qquad \vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
-                <p>两法向量夹角 \(\varphi\) 满足 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同：</p>
-                <div class="formula-block">$$\sin\theta=\sqrt{1-\dfrac{1}{4}}=\dfrac{\sqrt{3}}{2}.$$</div>
+                <p>两法向量夹角 \(\varphi\) 满足 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同，仍得 \(\dfrac{\sqrt{3}}{2}\)。</p>
+                <p>向量法不依赖先认出立方体中心；代价是坐标与叉积。几何关系已经清楚时，它只作核对。</p>
             </div>
-            <div class="motto">坐标法与几何法结论一致。上卷任选一种写清楚即可。</div>
+            <div class="motto">镜像证的是垂足重合；截面用的是二面角定义；全等是同一件事的另一说法；向量放在最后对照。</div>
         </section>
 
         <section class="card" data-nav="连">
             <div class="section-header">
                 <span class="step-num">连</span>
-                <h2>体积先到手；第（2）问几何为主，坐标对照</h2>
+                <h2>体积先到手；第（2）问比较观察方式</h2>
             </div>
             <div class="handoff">
                 <article>
@@ -379,20 +398,20 @@
                     <strong>四面体换底</strong>
                     <div class="give">棱柱体积的三分之一，换成 \(\triangle A_1BC\) 上的高</div>
                 </article>
-                <div class="arrow">条件齐了</div>
+                <div class="arrow">定形</div>
                 <article>
-                    <div class="tag">（2）几何</div>
-                    <strong>垂直、镜像、平面角</strong>
-                    <div class="give">正方形对角线得直角；中垂面镜像叠垂足</div>
+                    <div class="tag">（2）立方体一角</div>
+                    <strong>镜像 + 截面</strong>
+                    <div class="give">中垂面叠垂足；垂面里量 \(\angle AFC\)</div>
                 </article>
                 <div class="arrow">对照</div>
                 <article>
-                    <div class="tag">坐标法</div>
+                    <div class="tag">向量法</div>
                     <strong>两法向量取正弦</strong>
-                    <div class="give">建系核对角值，不抢几何主线</div>
+                    <div class="give">几何已清楚时只作核对</div>
                 </article>
             </div>
-            <div class="motto">第（1）问等体积。第（2）问能几何就几何；坐标法用来对照，不是默认主线。</div>
+            <div class="motto">同一问比较观察方式：等体积、镜像、截面、向量各管一段，不硬凑少算。</div>
         </section>
 
         <section class="card paper-card">
@@ -412,9 +431,9 @@
                 <p>解得 \(d=\sqrt{2}\)。</p>
                 <p>所以 \(A\) 到平面 \(A_1BC\) 的距离为 \(\sqrt{2}\)。</p>
 
-                <p><strong>（2）</strong> \(AA_1=AB\)，故矩形 \(ABB_1A_1\) 为正方形，\(AB_1\perp A_1B\)。平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，交线为 \(A_1B\)，故 \(AB_1\perp\) 平面 \(A_1BC\)，从而 \(AB_1\perp BC\)。又 \(BB_1\perp BC\)，故 \(AB\perp BC\)，即 \(\angle ABC=90^{\circ}\)。于是 \(BC\perp\) 平面 \(ABB_1A_1\)，特别地 \(BC\perp A_1B\)。</p>
-                <p>记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=a\sqrt{2}\)。由 \(S_{\triangle A_1BC}=\dfrac{1}{2}a\sqrt{2}\cdot BC=2\sqrt{2}\) 得 \(a\cdot BC=4\)；由体积 \(\dfrac{1}{2}a^{2}\cdot BC=4\) 得 \(a^{2}\cdot BC=8\)。联立得 \(a=BC=2\)。从而 \(AC=2\sqrt{2}\)，\(A_1C=2\sqrt{3}\)，\(A_1B=2\sqrt{2}\)。</p>
-                <p>\(D\) 为 \(A_1C\) 中点。中线公式给出 \(AD=BD=\sqrt{3}\)，又 \(CD=\sqrt{3}\)。故 \(BA=BC\)、\(DA=DC\)，\(BD\) 在 \(AC\) 的中垂面上。该中垂面把 \(A\) 镜像到 \(C\)，故 \(A\)、\(C\) 在 \(BD\) 上的垂足重合，记为 \(F\)。平面 \(AFC\perp BD\)，\(\angle AFC\) 为二面角的平面角。</p>
+                <p><strong>（2）</strong> \(AA_1=AB\)，故矩形 \(ABB_1A_1\) 为正方形，\(AB_1\perp A_1B\)。平面 \(A_1BC\perp\) 平面 \(ABB_1A_1\)，交线为 \(A_1B\)，故 \(AB_1\perp\) 平面 \(A_1BC\)，从而 \(AB_1\perp BC\)。又 \(BB_1\perp\) 底面，故 \(BB_1\perp BC\)。\(AB\) 为 \(AB_1\) 在底面的射影，由三垂线定理得 \(AB\perp BC\)。于是 \(BC\perp\) 平面 \(ABB_1A_1\)，特别地 \(BC\perp A_1B\)、\(BC\perp BB_1\)。</p>
+                <p>记 \(AA_1=AB=a\)（\(a&gt;0\)），则 \(A_1B=a\sqrt{2}\)。由 \(S_{\triangle A_1BC}=\dfrac{1}{2}a\sqrt{2}\cdot BC=2\sqrt{2}\) 得 \(a\cdot BC=4\)；由体积 \(\dfrac{1}{2}a^{2}\cdot BC=4\) 得 \(a^{2}\cdot BC=8\)。联立得 \(a=BC=2\)。从而 \(AB=BC=BB_1=2\) 且两两垂直，这是棱长为 \(2\) 的立方体在 \(B\) 处的一角；\(D\) 为该立方体的中心。</p>
+                <p>中线公式给出 \(AD=BD=CD=\sqrt{3}\)。故 \(BA=BC\)、\(DA=DC\)，\(AC\) 的中垂面 \(\pi\) 含 \(BD\)。关于 \(\pi\) 的反射把 \(A\) 映到 \(C\) 并固定 \(BD\)，故 \(A\)、\(C\) 在 \(BD\) 上的垂足重合为 \(F\)，且 \(AF\perp BD\)、\(CF\perp BD\)。平面 \(AFC\perp BD\)，\(\angle AFC\) 为二面角的平面角。</p>
                 <p>设 \(BF=x\)，则 \(DF=\sqrt{3}-x\)。由 \(AF^{2}=4-x^{2}=3-(\sqrt{3}-x)^{2}\) 得 \(x=\dfrac{2\sqrt{3}}{3}\)，\(AF=\dfrac{2\sqrt{6}}{3}\)。同理 \(CF=\dfrac{2\sqrt{6}}{3}\)。在 \(\triangle AFC\) 中，</p>
                 <div class="formula-block">$$\cos\angle AFC=\dfrac{\dfrac{8}{3}+\dfrac{8}{3}-8}{2\cdot\dfrac{8}{3}}=-\dfrac{1}{2},$$</div>
                 <p>故 \(\angle AFC=120^{\circ}\)，\(\sin\theta=\dfrac{\sqrt{3}}{2}\)。</p>
