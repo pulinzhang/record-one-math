@@ -392,6 +392,16 @@
                 <p><strong>3. 纯几何（少谈变换名，全等已经够）</strong></p>
                 <p>\(\triangle ABD\cong\triangle CBD\)（\(SSS\)）。这个全等把 \(A\) 送到 \(C\)、把 \(B\)、\(D\) 留在原地，因而把 \(BD\) 上的点留在原地，也就把「\(A\) 到 \(BD\) 的垂足」送到「\(C\) 到 \(BD\) 的垂足」。垂足唯一，故仍是同一个 \(F\)。后面用勾股求 \(AF\)，再用余弦定理求 \(\angle AFC\)，与主线同一套数。这里没有少算多少步；它说明：所谓镜像，就是这个固定 \(BD\) 的全等所实现的反射。</p>
 
+                <p><strong>3′. 立方体中心截面（直接读出 \(60^{\circ}\)）</strong></p>
+                <p>认出半立方体之后，可以不再算 \(AF\)：</p>
+                <ol>
+                    <li>\(D\) 是立方体的中心，\(BD\) 是体对角线的一半。</li>
+                    <li>平面 \(ABD\)、平面 \(CBD\) 都经过立方体中心 \(D\)（也经过 \(B\)），二面角的棱就是 \(BD\)。</li>
+                    <li>绕体对角线的三阶对称把棱 \(BA\)、\(BC\)、\(BB_1\) 轮转；过 \(BD\) 与这三条棱的三张平面把空间均分成三份。与 \(BD\) 垂直的截面上，相邻两张面的交线夹角是 \(120^{\circ}\)，两平面所成的锐角则是 \(60^{\circ}\)。立方体被垂直于体对角线的中截面截出正六边形时，中心到相邻顶点的辐线夹角 \(60^{\circ}\)，与「锐二面角 \(60^{\circ}\)」是同一件事。</li>
+                    <li>因此锐二面角的余弦是 \(\cos 60^{\circ}=\dfrac{1}{2}\)。题中平面角若取 \(A\)、\(C\) 那一侧，则是补角 \(120^{\circ}\)，余弦为 \(-\dfrac{1}{2}\)；两者正弦相同：</li>
+                </ol>
+                <div class="formula-block">$$\sin\theta=\sin 60^{\circ}=\sin 120^{\circ}=\dfrac{\sqrt{3}}{2}.$$</div>
+
                 <p><strong>4. 代数对照：坐标 → 法向量 → 二面角</strong></p>
                 <p>这条路线保留，不删。它不依赖先认出立方体中心；代价是坐标与叉积。几何主线已经写清时，它用来核对。</p>
                 <p>以 \(A\) 为原点，\(AB\) 为 \(x\) 轴，\(AA_1\) 为 \(z\) 轴。由面面垂直与体积、面积得</p>
@@ -400,7 +410,7 @@
                 <div class="formula-block">$$\vec n_{ABD}=\overrightarrow{AB}\times\overrightarrow{AD}=(0,-2,2),\qquad \vec n_{CBD}=\overrightarrow{BC}\times\overrightarrow{BD}=(2,0,2).$$</div>
                 <p>两法向量夹角 \(\varphi\) 满足 \(\cos\varphi=\dfrac{1}{2}\)。二面角等于 \(\varphi\) 或 \(\pi-\varphi\)，正弦相同，仍得 \(\dfrac{\sqrt{3}}{2}\)。</p>
             </div>
-            <div class="motto">镜像证的是垂足重合；截面用的是二面角定义；全等是同一件事的另一说法；向量放在最后对照。</div>
+            <div class="motto">认出立方体中心后，三阶对称直接给出锐角 \(60^{\circ}\)（\(\cos=\frac{1}{2}\)）；镜像与全等用来钉垂足；向量放在最后对照。</div>
         </section>
 
         <section class="card" data-nav="连">
