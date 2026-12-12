@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>空间向量 · 底面先出直角</title>
+    <style>
+        body.lecture .stage-view {
+            position: relative;
+            height: min(68vh, 640px);
+            min-height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#fbfdff, #f0f5fb);
+            border: 1px solid var(--border);
+        }
+        body.lecture .stage-view canvas { width: 100%; height: 100%; display: block; }
+        body.lecture .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0.35rem 0 0.75rem;
+        }
+        body.lecture .stage-toolbar button {
+            appearance: none;
+            border: 1px solid #d6deea;
+            background: #fff;
+            color: #263247;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px #0000000a;
+        }
+        body.lecture .stage-toolbar button.active {
+            color: #fff;
+            background: #2457c5;
+            border-color: #2457c5;
+        }
+        body.lecture .stage-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            color: #64748b;
+        }
+        @media (max-width: 800px) {
+            body.lecture .stage-view { min-height: 360px; height: 58vh; }
+        }
+        body.lecture .stage-shot { display: none; width: 100%; height: auto; }
+        @media print {
+            body.lecture .stage-view {
+                display: block;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                background: #fff;
+                border: none;
+            }
+            body.lecture .stage-view canvas,
+            body.lecture .stage-view .print-hide,
+            body.lecture .stage-toolbar,
+            body.lecture .stage-view + .cap { display: none !important; }
+            body.lecture .stage-shot { display: block; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture" data-path-note="先认屋顶。第（1）问俯视图：斜率乘积为 -1 得 HB⊥HC，再抬到 CH⊥PB。第（2）问体积定高，再看法向量。">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">如图，在四棱锥 $P\text{-}ABCD$ 中，底面 $ABCD$ 是矩形，$PH\perp$ 平面 $ABCD$，垂足 $H$ 在棱 $AD$ 上，$AH=1$，$HD=4$，$AB=2$。<strong>（1）</strong> 求证 $CH\perp PB$；<strong>（2）</strong> 若四棱锥 $P\text{-}ABCD$ 的体积为 $\dfrac{10\sqrt{5}}{3}$，求二面角 $C\text{-}PB\text{-}H$ 的大小。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">空间向量</div>
+            <h1>底面先出直角</h1>
+            <p>先低头看俯视图：两条斜率乘积为 \(-1\)，底面直角就落地；再抬到空间。</p>
+            <p>第（1）问不需要高。直角到手后，\(HC\) 为 \(x\)、\(HB\) 为 \(y\) 建系；第（2）问体积定高，平面 \(PBH\) 就是 \(yOz\)。</p>
+            <div class="badge-group">
+                <span class="badge">屋顶</span>
+                <span class="badge">底面直角</span>
+                <span class="badge">线面垂直</span>
+                <span class="badge">二面角</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：立体几何与向量</span></div>
+            <div class="problem-content">
+                <p>如图，在四棱锥 \(P\text{-}ABCD\) 中，底面 \(ABCD\) 是矩形，\(PH\perp\) 平面 \(ABCD\)，垂足 \(H\) 在棱 \(AD\) 上，且</p>
+                <div class="formula-block">$$AH=1,\qquad HD=4,\qquad AB=2.$$</div>
+                <p><strong>（1）</strong> 求证 \(CH\perp PB\)；</p>
+                <p><strong>（2）</strong> 若四棱锥 \(P\text{-}ABCD\) 的体积为 \(\dfrac{10\sqrt{5}}{3}\)，求二面角 \(C\text{-}PB\text{-}H\) 的大小。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先认屋顶；再低头看俯视图</h2>
+            </div>
+            <p>两问共用四棱锥 \(P\text{-}ABCD\)。空间结构先认：锥的来路是<strong>屋顶</strong>。第（1）问的目标写成了空间垂直 \(CH\perp PB\)，但直角其实藏在底面——先把锥压扁成俯视图，再往上抬。</p>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>出题人的来路是屋顶一块。矩形公开写；三个长度拆开藏。他要你在俯视图里看出斜率乘积为 \(-1\)，再借 \(PH\perp\) 底面抬成 \(CH\perp PB\)。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>一看到空间垂直就建系、设高、展开向量。第（1）问不需要 \(PH\) 的长；先低头看地板，直角已经埋好了。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>四问：为什么 \(H\) 在 \(AD\) 上？为什么给 \(AH=1\)、\(HD=4\)、\(AB=2\)？为什么证的是 \(CH\perp PB\)？他想让你还原哪个原型？答：先检查 \(1\cdot 4=2^{2}\)；俯视图里两条斜率乘积为 \(-1\)；原型是屋顶一角。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：屋顶来路</h4>
+                    <p>锥 → 屋顶。\(PH\perp\) 底面且 \(H\) 在 \(AD\) 上，是屋脊在一侧底边上的投影。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：俯视图出直角</h4>
+                    <p>平面里：斜率乘积为 \(-1\) \(\iff\) 两线垂直。\(HB\)、\(HC\) 的斜率乘起来刚好是 \(-1\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：体积定高 · 二面角</h4>
+                    <p>体积定出 \(PH\)；\(HC\) 为 \(x\)、\(HB\) 为 \(y\) 建系；二面角看法向量。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">四棱锥，\(PH\perp\) 底面，\(H\) 在 \(AD\) 上</td>
+                                <td data-label="白话">出题人的来路是屋顶一块</td>
+                                <td data-label="执行">先认屋顶；第（1）问先把锥压成俯视图</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">矩形底面，\(AH=1\)，\(HD=4\)，\(AB=2\)</td>
+                                <td data-label="白话">一边陡、一边缓，陡缓和乘为 \(-1\)</td>
+                                <td data-label="执行">俯视图：\(k_{HB}=-2\)，\(k_{HC}=\dfrac{1}{2}\)，乘积 \(-1\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">求证 \(CH\perp PB\)</td>
+                                <td data-label="白话">底面直角加上高，线就垂直于整张面</td>
+                                <td data-label="执行">\(HB\perp HC\)，\(PH\perp HC\implies HC\perp\) 平面 \(PHB\implies CH\perp PB\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">体积 \(\dfrac{10\sqrt{5}}{3}\)，二面角 \(C\text{-}PB\text{-}H\)</td>
+                                <td data-label="白话">体积只定高；角在棱 \(PB\) 两侧</td>
+                                <td data-label="执行">体积定 \(PH\)；\(HC\) 为 \(x\)、\(HB\) 为 \(y\)；平面 \(PBH\) 即 \(yOz\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">口令：矩形 + 垂足分线段 + 三个数 → 先看俯视图斜率乘积是不是 \(-1\)。</div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>第（1）问：底面直角升到空间</h2>
+            </div>
+            <div class="ask">如图，在四棱锥 \(P\text{-}ABCD\) 中，底面 \(ABCD\) 是矩形，\(PH\perp\) 平面 \(ABCD\)，垂足 \(H\) 在棱 \(AD\) 上，\(AH=1\)，\(HD=4\)，\(AB=2\)。求证 \(CH\perp PB\)。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>已知三个长度和 \(PH\perp\) 底面，所求是空间里的 \(CH\perp PB\)。先把图画成俯视图，问地板上有没有直角。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>一上来展开向量、设高。第（1）问与 \(PH\) 的长无关；俯视图里斜率乘积为 \(-1\) 已经够用。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>暗号是 \(1\cdot 4=2^{2}\)。它招呼的是：俯视图里 \(k_{HB}\cdot k_{HC}=-1\)，再与 \(PH\perp\) 底面合成线面垂直。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title">俯视图：矩形 \(ABCD\)，\(H\) 在 \(AD\) 上。红线 \(HB\)、\(HC\) 在 \(H\) 处成直角（斜率乘积为 \(-1\)）。</div>
+                <div class="canvas-wrap">
+                    <div id="topViewBox" class="jxgbox" role="img" aria-label="俯视图：矩形 ABCD，H 在 AD 上，HB 与 HC 垂直"></div>
+                </div>
+                <p class="cap">俯视图，平面直角坐标系：原点在 \(H\)，\(x\) 轴沿 \(AD\)，\(y\) 轴沿 \(AB\) 方向。\(k_{HB}=-2\)，\(k_{HC}=\frac{1}{2}\)，乘积 \(-1\)。</p>
+            </div>
+            <div class="solution-step">
+                <p><strong>第一步：低头看俯视图（只要底面）。</strong>矩形 \(ABCD\) 中，\(H\) 在 \(AD\) 上。把 \(AD\) 当横轴，\(AB\) 方向当纵轴：</p>
+                <div class="formula-block">$$
+                H\to B\text{：横走 }-AH=-1,\ \text{纵走 }AB=2
+                \implies k_{HB}=\dfrac{2}{-1}=-2;
+                $$</div>
+                <div class="formula-block">$$
+                H\to C\text{：横走 }HD=4,\ \text{纵走 }AB=2
+                \implies k_{HC}=\dfrac{2}{4}=\dfrac{1}{2}.
+                $$</div>
+                <p>平面里两条不竖直的直线垂直，当且仅当斜率乘积为 \(-1\)：</p>
+                <div class="formula-block">$$k_{HB}\cdot k_{HC}=(-2)\cdot\dfrac{1}{2}=-1.$$</div>
+                <p>故俯视图中 \(HB\perp HC\)。三个数的暗号就是 \(AH\cdot HD=AB^{2}\)（这里 \(1\cdot 4=2^{2}\)），保证陡缓和乘为 \(-1\)。</p>
+                <p><strong>同一件事（点积是标量，用来判夹角）。</strong>方向向量可取 \(\overrightarrow{HB}=(-1,2)\)，\(\overrightarrow{HC}=(4,2)\)。点积</p>
+                <div class="formula-block">$$\overrightarrow{HB}\cdot\overrightarrow{HC}=(-1)\cdot 4+2\cdot 2=0$$</div>
+                <p>也得到垂直。点积 \(=0\) 与斜率乘积 \(-1\) 是同一判据；本题主线用俯视图即可，不必先展开一长串向量。</p>
+                <p><strong>第二步：往上抬。</strong>又 \(PH\perp\) 平面 \(ABCD\)，故 \(PH\perp HC\)。\(HB\) 与 \(PH\) 是平面 \(PHB\) 内两条相交直线，因此</p>
+                <div class="formula-block">$$HC\perp\text{平面 }PHB.$$</div>
+                <p>又 \(PB\subset\) 平面 \(PHB\)，所以 \(HC\perp PB\)，即 \(CH\perp PB\)。</p>
+            </div>
+            <div class="result-box">\(CH\perp PB\)。</div>
+            <div class="motto">先俯视图（斜率乘积 \(-1\)），再借高抬成线面垂直。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>第（2）问：体积定高，棱上取法向量</h2>
+            </div>
+            <div class="ask">若四棱锥 \(P\text{-}ABCD\) 的体积为 \(\dfrac{10\sqrt{5}}{3}\)，求二面角 \(C\text{-}PB\text{-}H\) 的大小。</div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>几何主线</h4>
+                    <p>体积定 \(PH\) → \(HC\) 为 \(x\)、\(HB\) 为 \(y\) 建系 → 法向量 → 二面角。</p>
+                </div>
+                <div class="case-card">
+                    <h4>第（1）问留下什么</h4>
+                    <p>\(HB\perp HC\) 已证，坐标系才立得住；\(CH\perp\) 平面 \(PHB\) 也已到手。</p>
+                </div>
+            </div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>已知体积，所求是二面角 \(C\text{-}PB\text{-}H\)。体积先定高；角在棱 \(PB\) 两侧的两张面之间。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>法向量夹角与二面角是相等还是互补，不核对半空间就直接写。点积为负只说明法向量夹角是钝角；还要看两个法向量是不是都指向二面角内侧。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>体积配底面积：招呼定高。二面角 \(C\text{-}PB\text{-}H\)：招呼棱 \(PB\)，两侧平面 \(PBC\) 与 \(PBH\) 的法向量。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote2">第（2）问：平面 \(PBC\) 与平面 \(PBH\) 交于 \(PB\)。图上画出两法向量 \(\vec n_1\)、\(\vec n_2\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real2" class="active">真实 3D</button>
+                    <button type="button" id="paper2">高考斜二测</button>
+                    <button type="button" id="all2" class="active">整体</button>
+                    <button type="button" id="base2">棱锥骨架</button>
+                    <button type="button" id="vectors2">法向量</button>
+                    <button type="button" id="plane2">二面角</button>
+                    <button type="button" id="labels2">隐藏标注</button>
+                    <button type="button" id="reset2">重置视角</button>
+                </div>
+                <div id="view2" class="stage-view">
+                    <p id="viewFallback2" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas2"></canvas>
+                    <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 C-PB-H">
+                </div>
+                <p class="cap">可旋转查看棱 \(PB\) 两侧的两个平面。\(PH=\sqrt{5}\) 由体积定出。</p>
+            </div>
+            <div class="solution-step">
+                <p>底面 \(ABCD\) 是矩形，\(AD=AH+HD=5\)，\(AB=2\)，故底面积为 \(10\)。设 \(PH=h\)（\(h&gt;0\)）。四棱锥体积</p>
+                <div class="formula-block">$$V=\dfrac{1}{3}\cdot 10\cdot h=\dfrac{10\sqrt{5}}{3}\implies h=\sqrt{5}.$$</div>
+                <p>由第（1）问，\(HB\perp HC\)。以 \(H\) 为原点，射线 \(HC\) 为 \(x\) 轴正方向，射线 \(HB\) 为 \(y\) 轴正方向，射线 \(HP\) 为 \(z\) 轴正方向，建立空间直角坐标系。先算长度：</p>
+                <div class="formula-block">$$HB=\sqrt{AH^{2}+AB^{2}}=\sqrt{5},\qquad HC=\sqrt{HD^{2}+DC^{2}}=\sqrt{16+4}=2\sqrt{5}.$$</div>
+                <p>于是</p>
+                <div class="formula-block">$$
+                H=(0,0,0),\quad
+                C=(2\sqrt{5},\,0,\,0),\quad
+                B=(0,\,\sqrt{5},\,0),\quad
+                P=(0,\,0,\,\sqrt{5}).
+                $$</div>
+                <p>（\(A=\bigl(-\dfrac{2\sqrt{5}}{5},\,\dfrac{\sqrt{5}}{5},\,0\bigr)\)，\(D=\bigl(\dfrac{8\sqrt{5}}{5},\,-\dfrac{4\sqrt{5}}{5},\,0\bigr)\)，本问求二面角用不到。）</p>
+                <p>二面角 \(C\text{-}PB\text{-}H\) 的棱为 \(PB\)，两个面是平面 \(PBC\) 与平面 \(PBH\)。点 \(P\)、\(B\)、\(H\) 的横坐标都是 \(0\)，故平面 \(PBH\) 就是坐标平面 \(yOz\)，可取法向量</p>
+                <div class="formula-block">$$\vec n_1=(1,\,0,\,0).$$</div>
+                <p>在平面 \(PBC\) 内取</p>
+                <div class="formula-block">$$\overrightarrow{PB}=(0,\,\sqrt{5},\,-\sqrt{5}),\qquad \overrightarrow{PC}=(2\sqrt{5},\,0,\,-\sqrt{5}).$$</div>
+                <p>法向量</p>
+                <div class="formula-block">$$\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,\,-10,\,-10).$$</div>
+                <p>于是</p>
+                <div class="formula-block">$$\vec n_1\cdot\vec n_2=-5,\qquad |\vec n_1|=1,\qquad |\vec n_2|=15,$$</div>
+                <div class="formula-block">$$\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}.$$</div>
+                <p>核对半空间：\(\vec n_1\) 指向 \(+x\)，即平面 \(PBH\) 含 \(C\) 的一侧；\(\vec n_2\cdot\overrightarrow{BH}=10\sqrt{5}&gt;0\)，故 \(\vec n_2\) 指向平面 \(PBC\) 含 \(H\) 的一侧。两法向量都指向二面角内侧，因此二面角 \(\theta\) 与法向量夹角互补：</p>
+                <div class="formula-block">$$\cos\theta=\dfrac{1}{3},\qquad \theta=\arccos\dfrac{1}{3}.$$</div>
+            </div>
+            <div class="result-box">二面角 \(C\text{-}PB\text{-}H\) 的大小为 \(\arccos\dfrac{1}{3}\)。</div>
+            <div class="motto">体积只定高；角在棱上，内侧法向量夹角取补角。</div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>底面直角先到手；体积再定高</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">（1）俯视图</div>
+                    <strong>斜率乘积 \(-1\)</strong>
+                    <div class="give">\(HB\perp HC\)，再抬成 \(CH\perp\) 平面 \(PHB\)</div>
+                </article>
+                <div class="arrow">定高</div>
+                <article>
+                    <div class="tag">（2）体积</div>
+                    <strong>\(PH=\sqrt{5}\)</strong>
+                    <div class="give">\(HC\) 为 \(x\)、\(HB\) 为 \(y\)；\(PBH\) 即 \(yOz\)</div>
+                </article>
+                <div class="arrow">结论</div>
+                <article>
+                    <div class="tag">二面角</div>
+                    <strong>法向量 + 半空间</strong>
+                    <div class="give">内侧法向量取补角</div>
+                </article>
+            </div>
+            <div class="motto">第（1）问先压成俯视图；第（2）问才让体积上场。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> 在底面矩形 \(ABCD\) 内，以 \(AD\) 为横轴、\(AB\) 方向为纵轴。由 \(AH=1\)、\(HD=4\)、\(AB=2\) 得</p>
+                <div class="formula-block">$$k_{HB}=\dfrac{2}{-1}=-2,\qquad k_{HC}=\dfrac{2}{4}=\dfrac{1}{2},\qquad k_{HB}\cdot k_{HC}=-1.$$</div>
+                <p>故 \(HB\perp HC\)。又 \(PH\perp\) 平面 \(ABCD\)，故 \(PH\perp HC\)。从而 \(HC\perp\) 平面 \(PHB\)。又 \(PB\subset\) 平面 \(PHB\)，所以 \(HC\perp PB\)，即 \(CH\perp PB\)。</p>
+
+                <p><strong>（2）</strong> 底面面积为 \(AD\cdot AB=10\)。设 \(PH=h\)（\(h&gt;0\)），由</p>
+                <div class="formula-block">$$\dfrac{1}{3}\cdot 10\cdot h=\dfrac{10\sqrt{5}}{3}$$</div>
+                <p>得 \(h=\sqrt{5}\)。</p>
+                <p>由（1）知 \(HB\perp HC\)。以 \(H\) 为原点，射线 \(HC\)、\(HB\)、\(HP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向。由 \(HB=\sqrt{5}\)、\(HC=2\sqrt{5}\) 得</p>
+                <div class="formula-block">$$H=(0,0,0),\quad C=(2\sqrt{5},0,0),\quad B=(0,\sqrt{5},0),\quad P=(0,0,\sqrt{5}).$$</div>
+                <p>平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)。又</p>
+                <div class="formula-block">$$\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10),$$</div>
+                <p>故 \(\cos\langle\vec n_1,\vec n_2\rangle=-\dfrac{1}{3}\)。\(\vec n_1\) 指向含 \(C\) 一侧，\(\vec n_2\cdot\overrightarrow{BH}&gt;0\) 指向含 \(H\) 一侧，两法向量均指向二面角内侧，故</p>
+                <div class="formula-block">$$\cos\theta=\dfrac{1}{3},\qquad \theta=\arccos\dfrac{1}{3}.$$</div>
+            </div>
+        </section>
+    </div>
+
+<script src="../../js/jsxgraphcore.js?v=1"></script>
+<script>
+(function () {
+    var box = document.getElementById('topViewBox');
+    if (!box) return;
+    if (!window.JXG) {
+        box.textContent = '图像未能载入。';
+        return;
+    }
+    JXG.Options.text.useMathJax = true;
+    var board = JXG.JSXGraph.initBoard('topViewBox', {
+        boundingbox: [-2.2, 3.4, 5.4, -1.1],
+        keepAspectRatio: true,
+        axis: true,
+        grid: false,
+        showCopyright: false,
+        showNavigation: false,
+        showInfobox: false,
+        zoom: { enabled: false },
+        pan: { enabled: false },
+        defaultAxes: {
+            x: { name: '$x$', withLabel: true, label: { position: 'rt', offset: [-12, 14] } },
+            y: { name: '$y$', withLabel: true, label: { position: 'rt', offset: [12, -8] } }
+        }
+    });
+
+    // 俯视图：H 为原点，AD 为横轴，AB 方向为纵轴（与解答一致）
+    var A = board.create('point', [-1, 0], { name: 'A', size: 3, fixed: true, fillColor: '#152238', strokeColor: '#152238', label: { offset: [-18, -14] } });
+    var H = board.create('point', [0, 0], { name: 'H', size: 3, fixed: true, fillColor: '#b91c4a', strokeColor: '#b91c4a', label: { offset: [6, -16] } });
+    var D = board.create('point', [4, 0], { name: 'D', size: 3, fixed: true, fillColor: '#152238', strokeColor: '#152238', label: { offset: [8, -14] } });
+    var B = board.create('point', [-1, 2], { name: 'B', size: 3, fixed: true, fillColor: '#152238', strokeColor: '#152238', label: { offset: [-18, 12] } });
+    var C = board.create('point', [4, 2], { name: 'C', size: 3, fixed: true, fillColor: '#152238', strokeColor: '#152238', label: { offset: [8, 12] } });
+
+    board.create('polygon', [A, B, C, D], {
+        fillColor: '#4f7cff', fillOpacity: 0.08,
+        borders: { strokeColor: '#3a4460', strokeWidth: 2, highlight: false },
+        highlight: false, fixed: true, hasInnerPoints: false
+    });
+
+    board.create('segment', [H, B], { strokeColor: '#dc2626', strokeWidth: 3, highlight: false, fixed: true });
+    board.create('segment', [H, C], { strokeColor: '#dc2626', strokeWidth: 3, highlight: false, fixed: true });
+
+    // H 处直角标记（沿 HB、HC 的单位方向）
+    var s = 0.28;
+    var uB = [-1 / Math.sqrt(5), 2 / Math.sqrt(5)];
+    var uC = [4 / Math.sqrt(20), 2 / Math.sqrt(20)];
+    var R1 = board.create('point', [s * uB[0], s * uB[1]], { visible: false, fixed: true });
+    var R2 = board.create('point', [s * uB[0] + s * uC[0], s * uB[1] + s * uC[1]], { visible: false, fixed: true });
+    var R3 = board.create('point', [s * uC[0], s * uC[1]], { visible: false, fixed: true });
+    board.create('segment', [R1, R2], { strokeColor: '#b91c4a', strokeWidth: 2, highlight: false, fixed: true });
+    board.create('segment', [R2, R3], { strokeColor: '#b91c4a', strokeWidth: 2, highlight: false, fixed: true });
+
+    board.create('text', [-0.5, -0.45, '$AH=1$'], { fontSize: 14, strokeColor: '#475569', fixed: true, highlight: false, anchorX: 'middle' });
+    board.create('text', [2, -0.45, '$HD=4$'], { fontSize: 14, strokeColor: '#475569', fixed: true, highlight: false, anchorX: 'middle' });
+    board.create('text', [-1.55, 1, '$AB=2$'], { fontSize: 14, strokeColor: '#475569', fixed: true, highlight: false, anchorX: 'middle' });
+    board.create('text', [-0.15, 1.35, '$k=-2$'], { fontSize: 14, strokeColor: '#b91c4a', fixed: true, highlight: false, cssStyle: 'font-weight:700' });
+    board.create('text', [2.35, 0.55, '$k=\\frac{1}{2}$'], { fontSize: 14, strokeColor: '#b91c4a', fixed: true, highlight: false, cssStyle: 'font-weight:700' });
+    board.create('text', [1.2, 2.55, '$k_{HB}\\cdot k_{HC}=-1$'], {
+        fontSize: 15, strokeColor: '#b91c4a', fixed: true, highlight: false,
+        anchorX: 'middle', cssStyle: 'font-weight:700'
+    });
+
+    if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([box]).catch(function () {});
+    }
+})();
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../js/three/three.module.js?v=1",
+    "three/addons/": "../../js/three/addons/"
+  }
+}
+</script>
+<script type="module" src="底面先出直角.js?v=4"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('nowAsking');
+            var label = document.getElementById('nowLabel');
+            var slot = document.getElementById('nowText');
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll('section[data-q]'));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector('.ask');
+                return { label: section.getAttribute('data-q'), html: ask ? ask.innerHTML : '' };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise
+                    ? MathJax.typesetPromise([slot])
+                    : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty('--ask-space', bar.offsetHeight + 'px');
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise
+                ? MathJax.startup.promise
+                : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=13"></script>
+</body>
+</html>
