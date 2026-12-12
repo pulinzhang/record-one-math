@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>空间向量 · 藏起来的锥顶</title>
+    <style>
+        body.lecture .stage-view {
+            position: relative;
+            height: min(68vh, 640px);
+            min-height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#fbfdff, #f0f5fb);
+            border: 1px solid var(--border);
+        }
+        body.lecture .stage-view canvas { width: 100%; height: 100%; display: block; }
+        body.lecture .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0.35rem 0 0.75rem;
+        }
+        body.lecture .stage-toolbar button {
+            appearance: none;
+            border: 1px solid #d6deea;
+            background: #fff;
+            color: #263247;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px #0000000a;
+        }
+        body.lecture .stage-toolbar button.active {
+            color: #fff;
+            background: #2457c5;
+            border-color: #2457c5;
+        }
+        body.lecture .stage-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            color: #64748b;
+        }
+        @media (max-width: 800px) {
+            body.lecture .stage-view { min-height: 360px; height: 58vh; }
+        }
+        body.lecture .stage-shot { display: none; width: 100%; height: auto; }
+        @media print {
+            body.lecture .stage-view {
+                display: block;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                background: #fff;
+                border: none;
+            }
+            body.lecture .stage-view canvas,
+            body.lecture .stage-view .print-hide,
+            body.lecture .stage-toolbar,
+            body.lecture .stage-view + .cap { display: none !important; }
+            body.lecture .stage-shot { display: block; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture" data-path-note="先补回锥顶。第（1）问 EF∥BC，再证 BC⊥DB。第（2）问 DF∥AC，线面角取正弦。">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">如图，在三棱台 $DEF\text{-}ABC$ 中，平面 $ADFC\perp$ 平面 $ABC$，$\angle ACB=\angle ACD=45^{\circ}$，$DC=2BC$。<strong>（1）</strong> 求证 $EF\perp DB$；<strong>（2）</strong> 求直线 $DF$ 与平面 $DBC$ 所成角的正弦值。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">空间向量</div>
+            <h1>藏起来的锥顶</h1>
+            <p>三棱台是砍掉锥顶的三棱锥。先把锥顶补回来，再谈垂直与线面角。</p>
+            <p>第（1）问用台体平行得 \(EF\parallel BC\)，再在底面与铅垂面上落直角。第（2）问 \(DF\parallel AC\)，线面角取正弦。</p>
+            <div class="badge-group">
+                <span class="badge">锥顶</span>
+                <span class="badge">三棱台</span>
+                <span class="badge">面面垂直</span>
+                <span class="badge">线面角</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：立体几何与向量</span></div>
+            <div class="problem-content">
+                <p>如图，在三棱台 \(DEF\text{-}ABC\) 中，平面 \(ADFC\perp\) 平面 \(ABC\)，\(\angle ACB=\angle ACD=45^{\circ}\)，\(DC=2BC\)。</p>
+                <p><strong>（1）</strong> 求证 \(EF\perp DB\)；</p>
+                <p><strong>（2）</strong> 求直线 \(DF\) 与平面 \(DBC\) 所成角的正弦值。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先把砍掉的锥顶补回来</h2>
+            </div>
+            <p>题干写的是三棱台 \(DEF\text{-}ABC\)。空间结构先认：台是<strong>砍掉锥顶的三棱锥</strong>——侧棱延长交于一点 \(S\)，来路是三棱锥 \(S\text{-}ABC\)。认清来路后再写平行与垂直；不要一上来就建系硬算。</p>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>出题人的来路是三棱锥，把锥顶藏起来改口说「三棱台」。第（1）问用上下底平行与铅垂面逼出 \(EF\perp DB\)；第（2）问求线面角的正弦。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>台体还没补回锥顶，就对着六个顶点建系。两个 \(45^{\circ}\) 和一个倍长，是在底面与铅垂面上藏直角，不是请你立刻开坐标。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>四问：为什么是台体 \(DEF\text{-}ABC\)？为什么平面 \(ADFC\perp\) 底面？为什么两个角都是 \(45^{\circ}\)、且 \(DC=2BC\)？他想让你还原哪个几何原型？答：补回锥顶 \(S\)；铅垂面里 \(D\) 的投影落在 \(AC\) 上；原型是砍掉顶的三棱锥。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：藏起来的锥顶</h4>
+                    <p>三棱台 → 补回 \(S\)。上下底平行，对应边平行：\(EF\parallel BC\)，\(DF\parallel AC\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：铅垂面落直角</h4>
+                    <p>面面垂直把侧面立起来；\(45^{\circ}\) 与倍长逼出 \(BC\perp DB\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：线面角取正弦</h4>
+                    <p>\(DF\parallel AC\) 后，线面角化为 \(AC\) 与平面 \(DBC\) 的角；正弦用法向量。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">三棱台 \(DEF\text{-}ABC\)</td>
+                                <td data-label="白话">砍掉锥顶的三棱锥</td>
+                                <td data-label="执行">侧棱延长交于 \(S\)；上下底平行 \(\implies EF\parallel BC\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">平面 \(ADFC\perp\) 平面 \(ABC\)</td>
+                                <td data-label="白话">侧面立起来，是铅垂面</td>
+                                <td data-label="执行">交线为 \(AC\)；\(D\) 在底面的投影落在 \(AC\) 上</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(\angle ACB=\angle ACD=45^{\circ}\)，\(DC=2BC\)</td>
+                                <td data-label="白话">底面一刀、铅垂面一刀，凑出直角</td>
+                                <td data-label="执行">令 \(BC=1\)，得 \(BC\perp DB\)；再加 \(EF\parallel BC\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">直线 \(DF\) 与平面 \(DBC\) 所成角的正弦</td>
+                                <td data-label="白话">\(DF\) 与 \(AC\) 同向；角在 \(AC\) 与平面 \(DBC\) 之间</td>
+                                <td data-label="执行">\(\sin\varphi=\dfrac{|\vec v\cdot\vec n|}{|\vec v|\,|\vec n|}\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">口令：看见三棱台 → 先问锥顶藏在哪；补回来再谈平行与垂直。</div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>第（1）问：平行先到手，再落直角</h2>
+            </div>
+            <div class="ask">如图，在三棱台 \(DEF\text{-}ABC\) 中，平面 \(ADFC\perp\) 平面 \(ABC\)，\(\angle ACB=\angle ACD=45^{\circ}\)，\(DC=2BC\)。求证 \(EF\perp DB\)。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>已知台体、面面垂直与两组 \(45^{\circ}\)、倍长，所求是 \(EF\perp DB\)。先用平行把 \(EF\) 换成 \(BC\)。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>直接对 \(EF\)、\(DB\) 建系算点积，却没用「台体上下底平行」。平行是免费的，直角才要条件去逼。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>台体招呼 \(EF\parallel BC\)。面面垂直配两个 \(45^{\circ}\) 与 \(DC=2BC\)：招呼 \(D\) 在底面的投影，在 \(\triangle MBC\) 里落出 \(MB\perp BC\)。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote1">第（1）问：\(z\) 轴过锥顶 \(S\)。可显示侧棱延长；高亮 \(EF\parallel BC\)，以及 \(DB\perp BC\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real1" class="active">真实 3D</button>
+                    <button type="button" id="paper1">高考斜二测</button>
+                    <button type="button" id="all1" class="active">整体</button>
+                    <button type="button" id="base1">台体骨架</button>
+                    <button type="button" id="apex1">锥顶 S</button>
+                    <button type="button" id="vectors1">垂直关系</button>
+                    <button type="button" id="plane1">铅垂面</button>
+                    <button type="button" id="labels1">隐藏标注</button>
+                    <button type="button" id="reset1">重置视角</button>
+                </div>
+                <div id="view1" class="stage-view">
+                    <p id="viewFallback1" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas1"></canvas>
+                    <img id="viewShot1" class="stage-shot" alt="第（1）问：三棱台与锥顶">
+                </div>
+                <p class="cap">原点 \(O\) 是锥顶在底面的射影，\(z\) 轴过 \(S\)。点「锥顶 S」显示侧棱延长。边长取 \(BC=1\)，只为看得见。</p>
+            </div>
+            <div class="solution-step">
+                <p><strong>来路。</strong>三棱台 \(DEF\text{-}ABC\) 的侧棱延长交于一点，记为 \(S\)。则 \(DEF\parallel ABC\)，对应边平行：</p>
+                <div class="formula-block">$$EF\parallel BC.$$</div>
+                <p>因此只要再证 \(BC\perp DB\)，就有 \(EF\perp DB\)。</p>
+                <p><strong>铅垂面。</strong>平面 \(ADFC\perp\) 平面 \(ABC\)，交线为 \(AC\)。设 \(D\) 在平面 \(ABC\) 上的投影为 \(M\)，则 \(DM\perp\) 平面 \(ABC\)，且 \(M\) 落在交线 \(AC\) 上。</p>
+                <p>令 \(BC=1\)，则 \(DC=2\)。在直角三角形 \(DMC\) 中，\(\angle ACD=45^{\circ}\)，\(DM\perp MC\)，故</p>
+                <div class="formula-block">$$MC=DM,\qquad MC^{2}+DM^{2}=DC^{2}=4\implies MC=DM=\sqrt{2}.$$</div>
+                <p>在底面 \(\triangle MBC\) 中，\(BC=1\)，\(\angle MCB=\angle ACB=45^{\circ}\)，\(MC=\sqrt{2}\)。由余弦定理</p>
+                <div class="formula-block">$$MB^{2}=MC^{2}+BC^{2}-2\cdot MC\cdot BC\cdot\cos 45^{\circ}=2+1-2\cdot\sqrt{2}\cdot 1\cdot\dfrac{\sqrt{2}}{2}=1,$$</div>
+                <p>故 \(MB=1\)。于是</p>
+                <div class="formula-block">$$MB^{2}+BC^{2}=1+1=2=MC^{2},$$</div>
+                <p>所以 \(\angle MBC=90^{\circ}\)，即 \(MB\perp BC\)。</p>
+                <p>又 \(DM\perp\) 平面 \(ABC\)，故 \(DM\perp BC\)。\(MB\) 与 \(DM\) 交于 \(M\)，因此</p>
+                <div class="formula-block">$$BC\perp\text{平面 }DMB\implies BC\perp DB.$$</div>
+                <p>结合 \(EF\parallel BC\)，得 \(EF\perp DB\)。</p>
+            </div>
+            <div class="result-box">\(EF\perp DB\)。</div>
+            <div class="motto">台体先送平行；铅垂面把投影钉在 \(AC\) 上，直角在 \(\triangle MBC\) 里落地。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>第（2）问：\(DF\parallel AC\)，线面角取正弦</h2>
+            </div>
+            <div class="ask">求直线 \(DF\) 与平面 \(DBC\) 所成角的正弦值。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>所求是线面角的正弦。先把 \(DF\) 换成更好认的方向，再对平面 \(DBC\) 取法向量。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>线面角公式里，\(\sin\varphi=\dfrac{|\vec v\cdot\vec n|}{|\vec v|\,|\vec n|}\)（\(\vec n\) 是平面法向量）。写成余弦，或分子分母漏绝对值，都会错。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>台体上下底平行：招呼 \(DF\parallel AC\)。线面角的正弦：招呼法向量点积。</p>
+            </div>
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote2">第（2）问：\(DF\parallel AC\)。图上画出平面 \(DBC\) 与法向量 \(\vec n\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real2" class="active">真实 3D</button>
+                    <button type="button" id="paper2">高考斜二测</button>
+                    <button type="button" id="all2" class="active">整体</button>
+                    <button type="button" id="base2">台体骨架</button>
+                    <button type="button" id="vectors2">DF 与法向量</button>
+                    <button type="button" id="plane2">平面 DBC</button>
+                    <button type="button" id="labels2">隐藏标注</button>
+                    <button type="button" id="reset2">重置视角</button>
+                </div>
+                <div id="view2" class="stage-view">
+                    <p id="viewFallback2" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas2"></canvas>
+                    <img id="viewShot2" class="stage-shot" alt="第（2）问：DF 与平面 DBC">
+                </div>
+                <p class="cap">可旋转查看 \(DF\) 与平面 \(DBC\)。</p>
+            </div>
+            <div class="solution-step">
+                <p>由台体上下底平行，对应边平行：</p>
+                <div class="formula-block">$$DF\parallel AC.$$</div>
+                <p>故直线 \(DF\) 与平面 \(DBC\) 所成的角，等于直线 \(AC\) 与平面 \(DBC\) 所成的角。</p>
+                <p>以锥顶 \(S\) 在平面 \(ABC\) 上的射影为原点 \(O\)，直线 \(AC\) 为 \(x\) 轴（\(C\) 在正半轴一侧），\(OS\) 为 \(z\) 轴（过锥顶），平面 \(ABC\) 为 \(xOy\) 面，建立空间直角坐标系。取 \(BC=1\)，由第（1）问的几何关系得</p>
+                <div class="formula-block">$$
+                \overrightarrow{CB}=\bigl(-\dfrac{\sqrt{2}}{2},\,-\dfrac{\sqrt{2}}{2},\,0\bigr),\qquad
+                \overrightarrow{CD}=(-\sqrt{2},\,0,\,\sqrt{2}).
+                $$</div>
+                <p>平面 \(DBC\) 的一个法向量</p>
+                <div class="formula-block">$$\vec n=\overrightarrow{CB}\times\overrightarrow{CD}=\bigl(-1,\,1,\,-1\bigr).$$</div>
+                <p>直线 \(AC\) 的方向向量取 \(\vec v=(1,0,0)\)。设线面角为 \(\varphi\)，则</p>
+                <div class="formula-block">$$\sin\varphi=\dfrac{|\vec v\cdot\vec n|}{|\vec v|\,|\vec n|}=\dfrac{1}{1\cdot\sqrt{3}}=\dfrac{\sqrt{3}}{3}.$$</div>
+            </div>
+            <div class="result-box">直线 \(DF\) 与平面 \(DBC\) 所成角的正弦值为 \(\dfrac{\sqrt{3}}{3}\)。</div>
+            <div class="motto">\(DF\parallel AC\) 把方向换简单；正弦用法向量，不要写成余弦。</div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>先补锥顶；平行两次出手</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">来路</div>
+                    <strong>补回锥顶 \(S\)</strong>
+                    <div class="give">台体 → 砍顶的三棱锥</div>
+                </article>
+                <div class="arrow">（1）</div>
+                <article>
+                    <div class="tag">平行 + 直角</div>
+                    <strong>\(EF\parallel BC\perp DB\)</strong>
+                    <div class="give">铅垂面投影落在 \(AC\) 上</div>
+                </article>
+                <div class="arrow">（2）</div>
+                <article>
+                    <div class="tag">线面角</div>
+                    <strong>\(DF\parallel AC\)</strong>
+                    <div class="give">法向量取正弦</div>
+                </article>
+            </div>
+            <div class="motto">两问都先用台体的平行；第（1）问再落直角，第（2）问再取正弦。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">写</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> 三棱台 \(DEF\text{-}ABC\) 的侧棱延长交于一点，故 \(DEF\parallel ABC\)，从而 \(EF\parallel BC\)。</p>
+                <p>设 \(D\) 在平面 \(ABC\) 上的射影为 \(M\)。由平面 \(ADFC\perp\) 平面 \(ABC\)，交线为 \(AC\)，得 \(M\) 在 \(AC\) 上，且 \(DM\perp\) 平面 \(ABC\)。</p>
+                <p>令 \(BC=1\)，则 \(DC=2\)。在 \(Rt\triangle DMC\) 中，\(\angle ACD=45^{\circ}\)，故 \(MC=DM=\sqrt{2}\)。在 \(\triangle MBC\) 中，\(BC=1\)，\(\angle MCB=45^{\circ}\)，\(MC=\sqrt{2}\)，由余弦定理得 \(MB=1\)。于是 \(MB^{2}+BC^{2}=MC^{2}\)，故 \(MB\perp BC\)。</p>
+                <p>又 \(DM\perp BC\)，所以 \(BC\perp\) 平面 \(DMB\)，从而 \(BC\perp DB\)。结合 \(EF\parallel BC\)，得 \(EF\perp DB\)。</p>
+
+                <p><strong>（2）</strong> 由 \(DEF\parallel ABC\)，得 \(DF\parallel AC\)。故直线 \(DF\) 与平面 \(DBC\) 所成角等于直线 \(AC\) 与平面 \(DBC\) 所成角。</p>
+                <p>以锥顶 \(S\) 在平面 \(ABC\) 上的射影为原点，\(AC\) 为 \(x\) 轴（\(C\) 在正半轴一侧），\(OS\) 为 \(z\) 轴（过锥顶）。取 \(BC=1\)，则</p>
+                <div class="formula-block">$$\overrightarrow{CB}=\bigl(-\dfrac{\sqrt{2}}{2},-\dfrac{\sqrt{2}}{2},0\bigr),\qquad \overrightarrow{CD}=(-\sqrt{2},0,\sqrt{2}).$$</div>
+                <p>平面 \(DBC\) 的法向量 \(\vec n=\overrightarrow{CB}\times\overrightarrow{CD}=(-1,1,-1)\)。取 \(\vec v=(1,0,0)\)。设线面角为 \(\varphi\)，则</p>
+                <div class="formula-block">$$\sin\varphi=\dfrac{|\vec v\cdot\vec n|}{|\vec v|\,|\vec n|}=\dfrac{\sqrt{3}}{3}.$$</div>
+            </div>
+        </section>
+    </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../js/three/three.module.js?v=1",
+    "three/addons/": "../../js/three/addons/"
+  }
+}
+</script>
+<script type="module" src="藏起来的锥顶.js?v=6"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('nowAsking');
+            var label = document.getElementById('nowLabel');
+            var slot = document.getElementById('nowText');
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll('section[data-q]'));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector('.ask');
+                return { label: section.getAttribute('data-q'), html: ask ? ask.innerHTML : '' };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise
+                    ? MathJax.typesetPromise([slot])
+                    : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty('--ask-space', bar.offsetHeight + 'px');
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise
+                ? MathJax.startup.promise
+                : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=13"></script>
+</body>
+</html>
