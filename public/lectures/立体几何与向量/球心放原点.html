@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="../../css/site.css?v=13">
+    <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../icons/favicon.ico" sizes="32x32">
+    <title>空间向量 · 球心放原点</title>
+    <style>
+        body.lecture .stage-view {
+            position: relative;
+            height: min(68vh, 640px);
+            min-height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#fbfdff, #f0f5fb);
+            border: 1px solid var(--border);
+        }
+        body.lecture .stage-view canvas { width: 100%; height: 100%; display: block; }
+        body.lecture .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0.35rem 0 0.75rem;
+        }
+        body.lecture .stage-toolbar button {
+            appearance: none;
+            border: 1px solid #d6deea;
+            background: #fff;
+            color: #263247;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px #0000000a;
+        }
+        body.lecture .stage-toolbar button.active {
+            color: #fff;
+            background: #2457c5;
+            border-color: #2457c5;
+        }
+        body.lecture .stage-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            margin: 0;
+            color: #64748b;
+        }
+        @media (max-width: 800px) {
+            body.lecture .stage-view { min-height: 360px; height: 58vh; }
+        }
+        body.lecture .stage-shot { display: none; width: 100%; height: auto; }
+        @media print {
+            body.lecture .stage-view {
+                display: block;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                background: #fff;
+                border: none;
+            }
+            body.lecture .stage-view canvas,
+            body.lecture .stage-view .print-hide,
+            body.lecture .stage-toolbar,
+            body.lecture .stage-view + .cap { display: none !important; }
+            body.lecture .stage-shot { display: block; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+        (function () {
+            var sources = [
+                '../../vendor/tex-svg.js?v=1',
+                'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js',
+                'https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js'
+            ];
+            function giveUp() {
+                var note = document.createElement('p');
+                note.textContent = '数学公式未能渲染。请确认能访问到 vendor/tex-svg.js。';
+                note.style.cssText = 'width:min(1440px,calc(100% - 1.5rem));margin:1rem auto;padding:0.8rem 1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;color:#92400e;';
+                document.body.prepend(note);
+            }
+            function load(i) {
+                if (i >= sources.length) {
+                    if (document.body) giveUp();
+                    else document.addEventListener('DOMContentLoaded', giveUp);
+                    return;
+                }
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = sources[i];
+                s.onload = function () {
+                    if (!window.MathJax || !window.MathJax.version) load(i + 1);
+                };
+                s.onerror = function () { load(i + 1); };
+                document.head.appendChild(s);
+            }
+            load(0);
+        })();
+    </script>
+</head>
+<body class="lecture" data-path-note="有球：原点给球心。第（1）问先钉面面垂直。第（2）问拆开 1+√3，对称点成对出现。">
+    <div class="now-asking" id="nowAsking">
+        <div class="bar-tools">
+            <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
+            <button type="button" class="home-link" onclick="printProblems()">打印题目</button>
+            <a class="home-link" href="../../index.html">返回目录</a>
+        </div>
+        <div class="now-inner">
+            <span class="now-label" id="nowLabel">原题</span>
+            <div class="now-text" id="nowText">如图，在四棱锥 $P\text{-}ABCD$ 中，$PA\perp$ 平面 $ABCD$，$AB\perp AD$，$BC\parallel AD$。<strong>（1）</strong> 求证：平面 $PAB\perp$ 平面 $PAD$。<strong>（2）</strong> 设 $PA=AB=\sqrt{2}$，$BC=2$，$AD=1+\sqrt{3}$，点 $P$、$B$、$C$、$D$ 都在球 $O$ 的球面上。① 求证：点 $O$ 在平面 $ABCD$ 内；② 求直线 $AC$ 与直线 $PO$ 所成角的余弦值。</div>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="section-kicker">空间向量</div>
+            <h1>球心放原点</h1>
+            <p>有球就把原点给球心；整数加根号先拆开；待证可先当已知想。</p>
+            <p>第（1）问用垂直钉正交。第（2）问按球体破局法则：球心为原点，\(AD=1+\sqrt{3}\) 拆成 \(1\) 与 \(\sqrt{3}\)。</p>
+            <div class="badge-group">
+                <span class="badge">球心原点</span>
+                <span class="badge">面面垂直</span>
+                <span class="badge">对称点</span>
+                <span class="badge">拆开根号</span>
+            </div>
+        </header>
+
+        <section class="card problem-box">
+            <div class="problem-title">原题 <span class="src">出处：立体几何与向量</span></div>
+            <div class="problem-content">
+                <p>如图，在四棱锥 \(P\text{-}ABCD\) 中，\(PA\perp\) 平面 \(ABCD\)，\(AB\perp AD\)，\(BC\parallel AD\)。</p>
+                <p><strong>（1）</strong> 求证：平面 \(PAB\perp\) 平面 \(PAD\)。</p>
+                <p><strong>（2）</strong> 设 \(PA=AB=\sqrt{2}\)，\(BC=2\)，\(AD=1+\sqrt{3}\)，点 \(P\)、\(B\)、\(C\)、\(D\) 都在球 \(O\) 的球面上。</p>
+                <p>① 求证：点 \(O\) 在平面 \(ABCD\) 内；</p>
+                <p>② 求直线 \(AC\) 与直线 \(PO\) 所成角的余弦值。</p>
+            </div>
+        </section>
+
+        <section class="card" data-nav="想">
+            <div class="section-header">
+                <span class="step-num">想</span>
+                <h2>先认来路：锥是屋顶一角；有球则原点给球心</h2>
+            </div>
+            <p>第（1）问先钉面面垂直。第（2）问出现球：对称中心是球心，不是锥顶。先看 \(B\)、\(C\) 对称（\(BC=2\)），再拆开 \(AD=1+\sqrt{3}\) 定出球心在 \(AD\) 上的位置，然后<strong>不妨设</strong>原点就在那里——据此建系，不盲目从锥顶或 \(A\) 开算。</p>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>出题人的来路是：正交屋顶 + 以外接球心为对称中心。球心由 \(B\)、\(C\) 点对称钉住；\(BC=2\) 与 \(AD=1+\sqrt{3}\) 把位置凑死，让你把原点直接放在那里。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>以为对称中心在锥顶，把原点钉在 \(P\) 或 \(A\) 上硬算。球心看的是 \(B\)、\(C\) 对称，不是锥顶。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>四问：为什么只让 \(P,B,C,D\) 共球？为什么 \(BC=2\)、\(AD=1+\sqrt{3}\)？他想让你还原哪个几何原型？答：\(B\)、\(C\) 关于过球心的中垂面对称；球心在 \(AD\) 上，\(AO=1\)、\(OD=\sqrt{3}\)；原点不妨就设在球心。</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>考点一：面面垂直</h4>
+                    <p>\(PA\perp\) 底面与 \(AB\perp AD\) 合起来，证明平面 \(PAB\perp\) 平面 \(PAD\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点二：球心放原点</h4>
+                    <p>待证「\(O\) 在底面」先当已知想：则 \(O\) 是 \(\triangle BCD\) 一类的对称中心；拆开 \(1+\sqrt{3}\) 对上 \(AO\)、\(OD\)。</p>
+                </div>
+                <div class="case-card">
+                    <h4>考点三：线线角</h4>
+                    <p>原点在球心后，\(\overrightarrow{AC}\)、\(\overrightarrow{PO}\) 直接点积求余弦。</p>
+                </div>
+            </div>
+            <div class="matryoshka-box translate-block">
+                <div class="matryoshka-title">对暗号 · 翻译对照</div>
+                <p class="translate-lead">认出暗号 → 翻成白话 → 写成能动手的式子。</p>
+                <div class="translate-wrap">
+                    <table class="translate-table">
+                        <thead>
+                            <tr>
+                                <th>原题说<span>暗号</span></th>
+                                <th>白话<span>翻出来</span></th>
+                                <th>执行<span>动手算</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="原题说">\(PA\perp\) 底面，\(AB\perp AD\)</td>
+                                <td data-label="白话">三棱两两垂直，屋顶正交</td>
+                                <td data-label="执行">证 \(AD\perp\) 平面 \(PAB\)，得面面垂直</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">点 \(P,B,C,D\) 在球 \(O\) 上</td>
+                                <td data-label="白话">原点优先给球心</td>
+                                <td data-label="执行">取 \(O=(0,0,0)\)，\(OP=OB=OC=OD\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">\(AD=1+\sqrt{3}\)</td>
+                                <td data-label="白话">整数加根号，先拆开</td>
+                                <td data-label="执行">拆成 \(1+\sqrt{3}\)：对上 \(AO=1\)，\(OD=\sqrt{3}\)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="原题说">求证 \(O\) 在平面 \(ABCD\) 内</td>
+                                <td data-label="白话">「想」里先当已知：球心在底面</td>
+                                <td data-label="执行">令 \(z_O=0\) 试算；或解出 \(z_O=0\)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="motto">有球：待证当已知先定球心，再以球心为原点建系；不要盲目从顶点开算。</div>
+        </section>
+
+        <section class="card" data-q="第（1）问">
+            <div class="section-header">
+                <span class="step-num">1</span>
+                <h2>第（1）问：面面垂直钉正交</h2>
+            </div>
+            <div class="ask">求证：平面 \(PAB\perp\) 平面 \(PAD\)。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>用已知垂直推出两张侧面互相垂直，把正交基底立住，给第（2）问建系用。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>急着建系写数量积，却忘了第（1）问本身就是在证「可以正交建系」。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>\(PA\perp\) 底面招呼线面垂直；\(AB\perp AD\) 招呼底面直角。合起来：一条棱垂直于另一张面。</p>
+            </div>
+            <div class="solution-step">
+                <p>因为 \(PA\perp\) 平面 \(ABCD\)，所以</p>
+                <div class="formula-block">$$PA\perp AB,\qquad PA\perp AD.$$</div>
+                <p>又已知 \(AB\perp AD\)。于是 \(AD\) 垂直于平面 \(PAB\) 内的两条相交直线 \(PA\)、\(AB\)，故</p>
+                <div class="formula-block">$$AD\perp\text{平面 }PAB.$$</div>
+                <p>而 \(AD\subset\) 平面 \(PAD\)，所以</p>
+                <div class="formula-block">$$\text{平面 }PAD\perp\text{平面 }PAB.$$</div>
+            </div>
+            <div class="result-box">平面 \(PAB\perp\) 平面 \(PAD\)。</div>
+            <div class="motto">垂直是建系的底线：先把正交立住。</div>
+        </section>
+
+        <section class="card" data-q="第（2）问">
+            <div class="section-header">
+                <span class="step-num">2</span>
+                <h2>第（2）问：球心放原点；拆开再对号</h2>
+            </div>
+            <div class="ask">设 \(PA=AB=\sqrt{2}\)，\(BC=2\)，\(AD=1+\sqrt{3}\)，点 \(P\)、\(B\)、\(C\)、\(D\) 都在球 \(O\) 的球面上。① 求证点 \(O\) 在平面 \(ABCD\) 内；② 求直线 \(AC\) 与直线 \(PO\) 所成角的余弦值。</div>
+            <div class="mindset-box setter-note">
+                <div class="mindset-title">出题人究竟想干嘛？</div>
+                <p>先用 \(B\)、\(C\) 对称把球心钉在 \(AD\) 上，再拆开长度定位置，然后不妨设原点就在球心——据此建 \(xyz\) 解题。</p>
+            </div>
+            <div class="mindset-box pit">
+                <div class="mindset-title">出题人挖的坑是什么？</div>
+                <p>把锥顶当成对称中心，或还没看清 \(BC\) 对称就从 \(A\) 盲目列方程。</p>
+            </div>
+            <div class="mindset-box">
+                <div class="mindset-title">如何与出题人对暗号？</div>
+                <p>\(OB=OC\) → \(B\)、\(C\) 点对称；\(BC=2\) + \(AD=1+\sqrt{3}\) → \(AO=1\)、\(OD=\sqrt{3}\)；位置定了，原点不妨设在 \(O\)。</p>
+            </div>
+
+            <div class="interactive-panel">
+                <div class="interactive-title" id="viewNote2">原点在球心 \(O\)。红轴 \(+x\) 沿 \(AD\)；绿轴 \(+y\) 是 \(AB\) 的反向（故 \(AB\) 沿 \(-y\)，\(B,C\) 在 \(-y\) 一侧）；蓝轴 \(+z\) 沿 \(AP\)。</div>
+                <div class="stage-toolbar">
+                    <button type="button" id="real2" class="active">真实 3D</button>
+                    <button type="button" id="paper2">高考斜二测</button>
+                    <button type="button" id="all2" class="active">整体</button>
+                    <button type="button" id="base2">实体与棱</button>
+                    <button type="button" id="vectors2">线段</button>
+                    <button type="button" id="plane2">球面</button>
+                    <button type="button" id="labels2">隐藏标注</button>
+                    <button type="button" id="reset2">重置视角</button>
+                </div>
+                <div id="view2" class="stage-view">
+                    <p id="viewFallback2" class="stage-fallback print-hide">图像未能载入。</p>
+                    <canvas id="canvas2"></canvas>
+                    <img id="viewShot2" class="stage-shot" alt="球心放原点：四棱锥与外接球">
+                </div>
+                <p class="cap">轴与棱对齐：\(AD\to +x\)，\(AB\to -y\)（故 \(+y\) 是 \(AB\) 反向），\(AP\to +z\)。橙线是 \(AC\) 与 \(PO\)。</p>
+            </div>
+
+            <div class="solution-step">
+                <p><strong>想：对称先钉球心，再设坐标系。</strong></p>
+                <p>球心是对称中心，不是锥顶 \(P\)。共球点里最显眼的一对是 \(B\)、\(C\)：\(BC=2\)，且 \(BC\parallel AD\)。若球心 \(O\) 使 \(OB=OC\)，则 \(O\) 在 \(BC\) 的中垂面上。把①的求证先当已知——\(O\) 在底面内——则 \(O\) 落在底面内 \(BC\) 的中垂线上。这条中垂线垂直于 \(AD\)，与 \(AD\) 交于一点；再要 \(OB=OD\)，交点就是球心在 \(AD\) 上的位置。</p>
+                <p>\(BC\) 的中点到 \(AD\) 的垂足，沿 \(AD\) 去量：从 \(A\) 走 \(1\)（因为 \(AB\perp AD\)、\(BC=2\)，中点在「半个 \(BC\)」正对的位置），再往 \(D\) 走还剩 \(\sqrt{3}\)。于是 \(AD=1+\sqrt{3}\) 被拆开：</p>
+                <div class="formula-block">$$AO=1,\qquad OD=\sqrt{3}.$$</div>
+                <p>位置定了，就可以<strong>不妨设</strong>坐标系：原点放在球心 \(O\)；\(AD\) 正向为 \(+x\)；\(AB\) 的反向为 \(+y\)（故 \(\overrightarrow{AB}\) 沿 \(-y\)，\(B\)、\(C\) 在 \(-y\) 一侧，关于 \(y\) 轴对称）；\(AP\) 正向为 \(+z\)。图上红、绿、蓝箭头分别对应 \(+x\)、\(+y\)、\(+z\)。不必先从 \(A\) 盲目列方程。</p>
+                <div class="formula-block">$$O=(0,0,0),\quad A=(-1,0,0),\quad D=(\sqrt{3},0,0),\quad B=(-1,-\sqrt{2},0),\quad C=(1,-\sqrt{2},0),\quad P=(-1,0,\sqrt{2}).$$</div>
+                <p>立刻验半径：</p>
+                <div class="formula-block">$$OB=OC=OD=OP=\sqrt{3}.$$</div>
+                <p>四点共球，且 \(A,B,C,D\) 的竖坐标都是 \(0\)，故 \(O\) 在平面 \(ABCD\) 内。① 得证。</p>
+
+                <p><strong>② 求余弦。</strong>同一坐标系里</p>
+                <div class="formula-block">$$\overrightarrow{AC}=(2,-\sqrt{2},0),\qquad \overrightarrow{PO}=(1,0,-\sqrt{2}).$$</div>
+                <div class="formula-block">$$\cos\theta=\dfrac{|\overrightarrow{AC}\cdot\overrightarrow{PO}|}{|\overrightarrow{AC}|\,|\overrightarrow{PO}|}=\dfrac{|2|}{\sqrt{6}\cdot\sqrt{3}}=\dfrac{\sqrt{2}}{3}.$$</div>
+
+                <p><strong>试卷上①的写法。</strong>若需要方程形式：以 \(A\) 为原点、\(AD\) 为 \(x\) 轴写出各点，设 \(O=(x,y,z)\)，由 \(OB=OC=OD=OP\) 解得 \(O=(1,0,0)\)。那是把「\(BC\) 对称 + 拆开 \(1+\sqrt{3}\)」已经看清的位置，改写成计算；发现球心靠的是对称，不是盲目硬算。</p>
+            </div>
+            <div class="result-box">① 点 \(O\) 在平面 \(ABCD\) 内；② 所求余弦值为 \(\dfrac{\sqrt{2}}{3}\)。</div>
+            <div class="motto">先对称、再设系，才是人的认知；先盲目列方程，不是。</div>
+        </section>
+
+        <section class="card" data-nav="连">
+            <div class="section-header">
+                <span class="step-num">连</span>
+                <h2>先正交，再把球心放到对称中心</h2>
+            </div>
+            <div class="handoff">
+                <article>
+                    <div class="tag">（1）</div>
+                    <strong>面面垂直</strong>
+                    <div class="give">\(AD\perp\) 平面 \(PAB\) → 正交屋顶</div>
+                </article>
+                <div class="arrow">有球</div>
+                <article>
+                    <div class="tag">（2）①</div>
+                    <strong>球心在底</strong>
+                    <div class="give">拆开 \(1+\sqrt{3}\)；\(O\) 在 \(AD\) 上</div>
+                </article>
+                <div class="arrow">原点</div>
+                <article>
+                    <div class="tag">（2）②</div>
+                    <strong>球心放原点</strong>
+                    <div class="give">\(\overrightarrow{AC}\cdot\overrightarrow{PO}\) → \(\dfrac{\sqrt{2}}{3}\)</div>
+                </article>
+            </div>
+            <div class="motto">球体破局：原点给球心；待证可先当已知；整数加根号先拆开；多找对称点；垂直是底线。</div>
+        </section>
+
+        <section class="card paper-card">
+            <div class="section-header">
+                <span class="step-num">卷</span>
+                <h2>标准解答</h2>
+            </div>
+            <p class="paper-note">这一部分是规范的解题书写示范。前面是看懂思路的笔记，口语不必写进试卷。下面按试卷来写，步骤留全。</p>
+            <div class="paper">
+                <p><strong>（1）</strong> 因为 \(PA\perp\) 平面 \(ABCD\)，所以 \(PA\perp AB\)，\(PA\perp AD\)。又 \(AB\perp AD\)，故 \(AD\perp\) 平面 \(PAB\)。而 \(AD\subset\) 平面 \(PAD\)，所以平面 \(PAD\perp\) 平面 \(PAB\)。</p>
+                <p><strong>（2）①</strong> 设球心为 \(O\)。由 \(P,B,C,D\) 在球面上，有 \(OB=OC=OD=OP\)。先说明 \(O\) 在平面 \(ABCD\) 内：以 \(A\) 为原点，射线 \(AD\)、\(AB\) 的反向、\(AP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向，则 \(D=(1+\sqrt{3},0,0)\)，\(B=(0,-\sqrt{2},0)\)，\(C=(2,-\sqrt{2},0)\)，\(P=(0,0,\sqrt{2})\)。设 \(O=(x,y,z)\)，由 \(OB=OC\) 得 \(x=1\)；由 \(OB=OD\) 得 \(y=0\)；由 \(OB=OP\) 得 \(z=0\)。故 \(O=(1,0,0)\)，在平面 \(ABCD\) 内。</p>
+                <p>（思考时可先假定 \(O\) 在底面，并把 \(AD=1+\sqrt{3}\) 拆成 \(AO=1\)、\(OD=\sqrt{3}\)，验得 \(OB=OC=OD=OP=\sqrt{3}\)，从而直接认定球心位置，再改写成上面的方程。）</p>
+                <p><strong>（2）②</strong> 以 \(O\) 为原点，\(AD\) 正向为 \(x\) 轴，\(AB\) 反向为 \(y\) 轴，\(AP\) 为 \(z\) 轴，则</p>
+                <div class="formula-block">$$A=(-1,0,0),\quad B=(-1,-\sqrt{2},0),\quad C=(1,-\sqrt{2},0),\quad P=(-1,0,\sqrt{2}).$$</div>
+                <p>于是 \(\overrightarrow{AC}=(2,-\sqrt{2},0)\)，\(\overrightarrow{PO}=(1,0,-\sqrt{2})\)，</p>
+                <div class="formula-block">$$\cos\theta=\dfrac{|\overrightarrow{AC}\cdot\overrightarrow{PO}|}{|\overrightarrow{AC}|\,|\overrightarrow{PO}|}=\dfrac{\sqrt{2}}{3}.$$</div>
+            </div>
+        </section>
+    </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../js/three/three.module.js?v=1",
+    "three/addons/": "../../js/three/addons/"
+  }
+}
+</script>
+<script type="module" src="球心放原点.js?v=4"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('nowAsking');
+            var label = document.getElementById('nowLabel');
+            var slot = document.getElementById('nowText');
+            if (!bar || !slot) return;
+            var sections = [].slice.call(document.querySelectorAll('section[data-q]'));
+            var saved = sections.map(function (section) {
+                var ask = section.querySelector('.ask');
+                return { label: section.getAttribute('data-q'), html: ask ? ask.innerHTML : '' };
+            });
+            var home = { label: label.textContent, html: slot.innerHTML };
+            var current = null;
+            function fill(item) {
+                if (current === item) return;
+                current = item;
+                label.textContent = item.label;
+                slot.innerHTML = item.html;
+                var done = window.MathJax && MathJax.typesetPromise
+                    ? MathJax.typesetPromise([slot])
+                    : Promise.resolve();
+                done.then(function () {
+                    document.documentElement.style.setProperty('--ask-space', bar.offsetHeight + 'px');
+                }).catch(function () {});
+            }
+            function render() {
+                var line = bar.getBoundingClientRect().bottom;
+                var pick = -1;
+                sections.forEach(function (section, i) {
+                    if (section.getBoundingClientRect().top < line) pick = i;
+                });
+                fill(pick === -1 ? home : saved[pick]);
+            }
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', function () { current = null; render(); });
+            var start = window.MathJax && MathJax.startup && MathJax.startup.promise
+                ? MathJax.startup.promise
+                : Promise.resolve();
+            start.then(function () { current = null; render(); }).catch(function () { render(); });
+        })();
+    </script>
+    <script src="../../js/site.js?v=13"></script>
+</body>
+</html>
