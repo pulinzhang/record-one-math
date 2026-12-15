@@ -1,10 +1,73 @@
 /**
- * 只读访问日志。需环境变量 VISITS_ADMIN_KEY。
- * 打开：/admin/visits?key=你的密钥
- * 不链到目录页。
+ * Workers + 静态资源入口：记 IP/城市到 D1，再交给 ASSETS。
+ * 管理页：/admin/visits?key=…（环境变量 VISITS_ADMIN_KEY）
  */
 
-const LIMIT = 100;
+const SKIP_PREFIXES = [
+  "/css/",
+  "/js/",
+  "/vendor/",
+  "/icons/",
+  "/admin/"
+];
+
+const SKIP_EXTS = [
+  ".css",
+  ".js",
+  ".mjs",
+  ".map",
+  ".ico",
+  ".svg",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".woff",
+  ".woff2",
+  ".ttf",
+  ".json",
+  ".pdf",
+  ".txt",
+  ".xml"
+];
+
+const ADMIN_LIMIT = 100;
+
+function shouldLog(pathname) {
+  if (!pathname || pathname === "/favicon.ico") return false;
+  const lower = pathname.toLowerCase();
+  for (const p of SKIP_PREFIXES) {
+    if (lower.startsWith(p)) return false;
+  }
+  for (const ext of SKIP_EXTS) {
+    if (lower.endsWith(ext)) return false;
+  }
+  if (pathname === "/" || lower.endsWith(".html") || lower.endsWith("/")) {
+    return true;
+  }
+  return false;
+}
+
+function logVisit(env, request, path) {
+  if (!env.DB) return Promise.resolve();
+  const cf = request.cf || {};
+  return env.DB.prepare(
+    `INSERT INTO visits (visited_at, path, ip, city, country, region, user_agent)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  )
+    .bind(
+      new Date().toISOString(),
+      path,
+      request.headers.get("CF-Connecting-IP") || "",
+      cf.city || "",
+      cf.country || "",
+      cf.region || "",
+      request.headers.get("User-Agent") || ""
+    )
+    .run()
+    .catch(() => {});
+}
 
 function authorized(request, env) {
   const expected = env.VISITS_ADMIN_KEY;
@@ -56,7 +119,7 @@ function renderHtml(rows) {
 </head>
 <body>
   <h1>访问日志</h1>
-  <p class="meta">最近 ${rows.length} 条（最多 ${LIMIT}）</p>
+  <p class="meta">最近 ${rows.length} 条（最多 ${ADMIN_LIMIT}）</p>
   <table>
     <thead>
       <tr>
@@ -71,20 +134,21 @@ function renderHtml(rows) {
 </html>`;
 }
 
-export async function onRequestGet(context) {
-  const { request, env } = context;
-
+async function handleAdmin(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", { status: 405 });
+  }
   if (!authorized(request, env)) {
     return new Response("Unauthorized", { status: 401 });
   }
-
   if (!env.DB) {
     return new Response("D1 binding DB missing", { status: 500 });
   }
 
   const url = new URL(request.url);
-  const wantJson = url.searchParams.get("format") === "json"
-    || (request.headers.get("Accept") || "").includes("application/json");
+  const wantJson =
+    url.searchParams.get("format") === "json" ||
+    (request.headers.get("Accept") || "").includes("application/json");
 
   try {
     const { results } = await env.DB.prepare(
@@ -93,15 +157,13 @@ export async function onRequestGet(context) {
        ORDER BY id DESC
        LIMIT ?`
     )
-      .bind(LIMIT)
+      .bind(ADMIN_LIMIT)
       .all();
 
     const rows = results || [];
-
     if (wantJson) {
       return Response.json({ ok: true, rows });
     }
-
     return new Response(renderHtml(rows), {
       headers: { "Content-Type": "text/html; charset=utf-8" }
     });
@@ -109,3 +171,20 @@ export async function onRequestGet(context) {
     return new Response(String(err?.message || err), { status: 500 });
   }
 }
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+
+    if (path === "/admin/visits" || path === "/admin/visits/") {
+      return handleAdmin(request, env);
+    }
+
+    if (shouldLog(path)) {
+      ctx.waitUntil(logVisit(env, request, path));
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
