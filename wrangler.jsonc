@@ -13,5 +13,8 @@
       "database_name": "record-one-math",
       "database_id": "c0dfd3f8-3a7f-43a3-8430-59c804fd9074"
     }
-  ]
+  ],
+  "vars": {
+    "VISITS_ADMIN_KEY": "jy-visits-7k3m9p2x"
+  }
 }
