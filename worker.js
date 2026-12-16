@@ -202,6 +202,24 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+/** 入库仍是 UTC；前端显示北京时间（东八区） */
+function formatBeijingTime(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso ?? "");
+  const parts = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).formatToParts(d);
+  const get = (type) => parts.find((p) => p.type === type)?.value || "";
+  return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")}`;
+}
+
 function renderLogin(error) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -236,7 +254,7 @@ function renderHtml(rows) {
   const tr = rows
     .map(
       (r) => `<tr>
-      <td>${escapeHtml(r.visited_at)}</td>
+      <td>${escapeHtml(formatBeijingTime(r.visited_at))}</td>
       <td>${escapeHtml(r.ip)}</td>
       <td>${escapeHtml(r.city)}</td>
       <td>${escapeHtml(r.country)}</td>
@@ -274,7 +292,7 @@ function renderHtml(rows) {
   <table>
     <thead>
       <tr>
-        <th>时间</th><th>IP</th><th>城市</th><th>国家</th><th>地区</th><th>页面</th>
+        <th>时间（北京）</th><th>IP</th><th>城市</th><th>国家</th><th>地区</th><th>页面</th>
       </tr>
     </thead>
     <tbody>
