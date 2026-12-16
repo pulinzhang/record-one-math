@@ -254,21 +254,59 @@ function likeContains(s) {
   return `%${String(s).replace(/[%_\\]/g, "")}%`;
 }
 
-/** 北京日历日 → UTC 半开区间 [start, end) */
-function beijingDayToUtcRange(day) {
-  const start = new Date(`${day}T00:00:00+08:00`);
-  if (Number.isNaN(start.getTime())) return null;
-  const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
-  return { start: start.toISOString(), end: end.toISOString() };
+/** Date → datetime-local 用的北京时间字符串 YYYY-MM-DDTHH:mm */
+function formatBeijingDateTimeLocal(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type)?.value || "";
+  const hour = get("hour") === "24" ? "00" : get("hour");
+  return `${get("year")}-${get("month")}-${get("day")}T${hour}:${get("minute")}`;
+}
+
+/** 默认：当前起近一个月（北京时间填进表单） */
+function defaultTimeRange() {
+  const end = new Date();
+  const start = new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
+  return {
+    from: formatBeijingDateTimeLocal(start),
+    to: formatBeijingDateTimeLocal(end)
+  };
+}
+
+/** 把北京时间的 datetime-local 转成 Date */
+function parseBeijingDateTimeLocal(s) {
+  const raw = String(s || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)) return null;
+  const normalized = raw.length === 16 ? `${raw}:00` : raw.slice(0, 19);
+  const d = new Date(`${normalized}+08:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return d;
 }
 
 function readFilters(url) {
+  const defaults = defaultTimeRange();
+  const hasRange =
+    url.searchParams.has("from") || url.searchParams.has("to");
+  let from = (url.searchParams.get("from") || "").trim();
+  let to = (url.searchParams.get("to") || "").trim();
+  if (!hasRange) {
+    from = defaults.from;
+    to = defaults.to;
+  }
   return {
     page: (url.searchParams.get("page") || "").trim(),
     ip: (url.searchParams.get("ip") || "").trim(),
     city: (url.searchParams.get("city") || "").trim(),
     country: (url.searchParams.get("country") || "").trim(),
-    date: (url.searchParams.get("date") || "").trim()
+    from,
+    to
   };
 }
 
@@ -291,12 +329,15 @@ function buildVisitQuery(filters) {
     where.push("country LIKE ?");
     binds.push(likeContains(filters.country));
   }
-  if (filters.date) {
-    const range = beijingDayToUtcRange(filters.date);
-    if (range) {
-      where.push("visited_at >= ? AND visited_at < ?");
-      binds.push(range.start, range.end);
-    }
+  const fromAt = parseBeijingDateTimeLocal(filters.from);
+  const toAt = parseBeijingDateTimeLocal(filters.to);
+  if (fromAt) {
+    where.push("visited_at >= ?");
+    binds.push(fromAt.toISOString());
+  }
+  if (toAt) {
+    where.push("visited_at <= ?");
+    binds.push(toAt.toISOString());
   }
   const sql = `SELECT visited_at, ip, city, country, region, path
     FROM visits
@@ -341,13 +382,14 @@ function renderHtml(rows, filters) {
     .filters { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
     .filters label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
     .filters input { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
+    .filters input[type="datetime-local"] { min-width: 12.5rem; }
     .filters .actions { display: flex; gap: 0.5rem; align-items: center; }
     .purge { margin-bottom: 1rem; }
   </style>
 </head>
 <body>
   <h1>访问日志</h1>
-  <p class="meta">显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · <a class="out" href="/admin/visits?logout=1">退出</a></p>
+  <p class="meta">显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · 默认近一个月 · <a class="out" href="/admin/visits?logout=1">退出</a></p>
   <form class="filters" method="get" action="/admin/visits">
     <label>页面
       <input name="page" type="search" value="${escapeHtml(f.page || "")}" placeholder="如 讲义、等体积">
@@ -361,12 +403,15 @@ function renderHtml(rows, filters) {
     <label>国家
       <input name="country" type="search" value="${escapeHtml(f.country || "")}" placeholder="如 CN">
     </label>
-    <label>日期（北京）
-      <input name="date" type="date" value="${escapeHtml(f.date || "")}">
+    <label>开始（北京）
+      <input name="from" type="datetime-local" value="${escapeHtml(f.from || "")}">
+    </label>
+    <label>结束（北京）
+      <input name="to" type="datetime-local" value="${escapeHtml(f.to || "")}">
     </label>
     <div class="actions">
       <button type="submit">筛选</button>
-      <a class="out" href="/admin/visits">清除</a>
+      <a class="out" href="/admin/visits">近一个月</a>
     </div>
   </form>
   <form class="purge" method="post" action="/admin/visits">
