@@ -29,10 +29,15 @@ function normalizePath(pathname) {
     return "";
   }
   let path = raw;
-  try {
-    path = decodeURIComponent(raw);
-  } catch {
-    return "";
+  // 反复解码，避免 %E7%AB%8B 这类编码进库
+  for (let i = 0; i < 3; i++) {
+    try {
+      const next = decodeURIComponent(path);
+      if (next === path) break;
+      path = next;
+    } catch {
+      return "";
+    }
   }
   if (path.includes("..")) return "";
   // 去掉多余斜杠，保留开头单个 /
@@ -51,7 +56,7 @@ function isContentDir(path) {
   );
 }
 
-/** 讲义等常省略 .html：规范成带后缀的路径再入库 */
+/** 讲义等常省略 .html：规范成带后缀的 URL 路径（解码后的中文） */
 function canonicalLogPath(pathname) {
   const path = normalizePath(pathname);
   if (!path) return "";
@@ -64,6 +69,37 @@ function canonicalLogPath(pathname) {
   // 无扩展名 → 视为 .html 页面（与静态资源 html_handling 一致）
   if (!/\.[a-z0-9]+$/i.test(path)) return `${path}.html`;
   return "";
+}
+
+/**
+ * 入库给人看的中文标题，例如：
+ * 讲义 · 立体几何与向量 · 底面先出直角
+ */
+function friendlyPath(pathname) {
+  const path = canonicalLogPath(pathname);
+  if (!path) return "";
+  if (path === "/") return "首页";
+  if (path === "/assistant.html") return "助手";
+
+  let kind = "";
+  let rest = path;
+  if (rest.startsWith("/lectures/")) {
+    kind = "讲义";
+    rest = rest.slice("/lectures/".length);
+  } else if (rest.startsWith("/方法/")) {
+    kind = "方法";
+    rest = rest.slice("/方法/".length);
+  } else if (rest.startsWith("/exercises/")) {
+    kind = "练习";
+    rest = rest.slice("/exercises/".length);
+  } else {
+    return path;
+  }
+  if (rest.toLowerCase().endsWith(".html")) {
+    rest = rest.slice(0, -5);
+  }
+  const parts = rest.split("/").filter(Boolean);
+  return [kind, ...parts].join(" · ");
 }
 
 /** 只记本站真实页面；扫站乱撞的路径一律不记 */
@@ -238,7 +274,7 @@ function renderHtml(rows) {
   <table>
     <thead>
       <tr>
-        <th>时间</th><th>IP</th><th>城市</th><th>国家</th><th>地区</th><th>路径</th>
+        <th>时间</th><th>IP</th><th>城市</th><th>国家</th><th>地区</th><th>页面</th>
       </tr>
     </thead>
     <tbody>
@@ -258,14 +294,17 @@ function clearCookieHeader() {
 }
 
 async function purgeNoise(env) {
-  // 新写入已是解码路径；编码形式留给清旧垃圾
+  // 保留中文友好标题，以及旧版 URL 路径；清掉扫站乱撞
   return env.DB.prepare(
     `DELETE FROM visits
-     WHERE path NOT IN ('/', '/index.html', '/assistant.html')
+     WHERE path NOT IN ('/', '首页', '/index.html', '/assistant.html', '助手')
        AND path NOT LIKE '/lectures/%'
        AND path NOT LIKE '/方法/%'
        AND path NOT LIKE '/%E6%96%B9%E6%B3%95/%'
-       AND path NOT LIKE '/exercises/%'`
+       AND path NOT LIKE '/exercises/%'
+       AND path NOT LIKE '讲义 · %'
+       AND path NOT LIKE '方法 · %'
+       AND path NOT LIKE '练习 · %'`
   ).run();
 }
 
@@ -400,13 +439,14 @@ export default {
 
     const response = await env.ASSETS.fetch(assetRequest);
 
+    const title = friendlyPath(path);
     if (
-      logPath &&
+      title &&
       shouldLog(path) &&
       response.ok &&
       isHtmlResponse(response)
     ) {
-      ctx.waitUntil(logVisit(env, request, logPath));
+      ctx.waitUntil(logVisit(env, request, title));
     }
 
     return response;
