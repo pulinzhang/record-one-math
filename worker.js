@@ -425,10 +425,12 @@ export default {
       return handleAdmin(request, env);
     }
 
-    // 省略 .html 时改去拉真实文件，避免记成别的路径或记不上
+    // 省略 .html：内部改拉真实文件。配合 assets.html_handling=none，避免
+    // .html ↔ 无后缀互跳造成浏览器「重定向次数过多」。
     const logPath = canonicalLogPath(path);
+    const normalized = normalizePath(path);
     let assetRequest = request;
-    if (logPath && logPath !== normalizePath(path) && logPath.endsWith(".html")) {
+    if (logPath && logPath !== normalized && logPath.endsWith(".html")) {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = logPath
         .split("/")
@@ -437,7 +439,17 @@ export default {
       assetRequest = new Request(assetUrl.toString(), request);
     }
 
-    const response = await env.ASSETS.fetch(assetRequest);
+    let response = await env.ASSETS.fetch(assetRequest);
+
+    // 兜底：若仍返回 3xx，绝不把重定向交给浏览器（会死循环）
+    if (response.status >= 300 && response.status < 400) {
+      if (assetRequest !== request) {
+        response = await env.ASSETS.fetch(request);
+      }
+      if (response.status >= 300 && response.status < 400) {
+        return new Response("Not Found", { status: 404 });
+      }
+    }
 
     const title = friendlyPath(path);
     if (
