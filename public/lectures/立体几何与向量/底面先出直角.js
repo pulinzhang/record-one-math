@@ -19,8 +19,9 @@ const B = [0, SQ5, 0];
 const P = [0, 0, SQ5];
 const A = [-2 * SQ5 / 5, SQ5 / 5, 0];
 const D = [8 * SQ5 / 5, -4 * SQ5 / 5, 0];
-
-// 法向量（数学坐标）：n1 = (1,0,0)，n2 ∥ (-1,-2,-2)
+// PB 中点 M：同时也是 H、C 到棱 PB 的垂足
+const M = [0, SQ5 / 2, SQ5 / 2];
+// 法向量对照（数学坐标）：n1 = (1,0,0)，n2 ∥ (-1,-2,-2)
 const N1_DIR = [1, 0, 0];
 const N2_DIR = [-1, -2, -2];
 
@@ -244,8 +245,9 @@ function mountFigure(cfg) {
     const group = new THREE.Group();
     const pointGroup = new THREE.Group();
     const vectorGroup = new THREE.Group();
+    const normalGroup = new THREE.Group();
     const planeGroup = new THREE.Group();
-    scene.add(group, pointGroup, vectorGroup, planeGroup);
+    scene.add(group, pointGroup, vectorGroup, normalGroup, planeGroup);
 
     function axisRay(from, to, color) {
         const a = toThree(from);
@@ -271,13 +273,14 @@ function mountFigure(cfg) {
     grid.position.y = -0.02;
     scene.add(grid);
 
-    let showBase = true, showVectors = true, showPlane = true, showLabels = true;
+    let showBase = true, showVectors = true, showNormals = true, showPlane = true, showLabels = true;
     let viewMode = 'real';
 
     function buildScene() {
         empty(group);
         empty(pointGroup);
         empty(vectorGroup);
+        empty(normalGroup);
         empty(planeGroup);
 
         drawPyramidSkeleton(group);
@@ -288,27 +291,38 @@ function mountFigure(cfg) {
             [C, 'C', [2 * SQ5 + 0.35, -0.35, 0.12]],
             [D, 'D', [8 * SQ5 / 5 + 0.35, -4 * SQ5 / 5 - 0.35, 0.12]],
             [H, 'H', [0.28, -0.38, 0.1]],
-            [P, 'P', [0.28, -0.28, SQ5 + 0.32]]
+            [P, 'P', [0.28, -0.28, SQ5 + 0.32]],
+            [M, 'M', [0.42, SQ5 / 2 + 0.2, SQ5 / 2 + 0.18]]
         ];
         labels.forEach(([pt, name, at]) => {
-            dot(pointGroup, pt);
-            addLabel(pointGroup, name, at, '#152238', 0.22);
+            dot(pointGroup, pt, name === 'M' ? 0.08 : 0.06);
+            addLabel(pointGroup, name, at, name === 'M' ? '#b91c4a' : '#152238', 0.22);
         });
 
-        polygon(planeGroup, [P, B, C], 0.28);
-        polygon(planeGroup, [P, B, H], 0.3, 0x7c5cff);
+        polygon(planeGroup, [P, B, C], 0.22);
+        polygon(planeGroup, [P, B, H], 0.24, 0x7c5cff);
+        // 截面 △CMH：PB ⊥ 平面 CMH，∠CMH 即平面角
+        polygon(vectorGroup, [C, M, H], 0.42, 0xff7a59);
         line(group, P, B, EDGE);
-        // n1 沿 +x（垂直于 yOz=平面 PBH）；n2 指向含 H 一侧
+        line(vectorGroup, C, M, NORMAL);
+        line(vectorGroup, H, M, NORMAL);
+        line(vectorGroup, C, H, TARGET);
+        addLabel(vectorGroup, '∠CMH', mid(C, H, [-0.15, 0.55, 0.55]), '#b91c4a', 0.2);
+        addLabel(vectorGroup, 'CM', mid(C, M, [0.2, -0.25, 0.12]), '#b91c4a', 0.16);
+        addLabel(vectorGroup, 'HM', mid(H, M, [-0.35, 0.15, 0.12]), '#b91c4a', 0.16);
+
+        // 代数对照：两法向量
         const o1 = mid(P, mid(H, B), [0.2, 0.1, 0.05]);
         const o2 = mid(P, mid(B, C), [0.1, 0.15, 0.1]);
         const tip1 = add(o1, scale(N1_DIR, 1.1));
         const tip2 = add(o2, scale(N2_DIR, 0.55));
-        arrow(vectorGroup, o1, tip1, NORMAL);
-        arrow(vectorGroup, o2, tip2, TARGET);
-        addLabel(pointGroup, 'n₁', add(tip1, [0.2, 0.08, 0.08]), '#b91c4a', 0.18);
-        addLabel(pointGroup, 'n₂', add(tip2, [0.12, 0.08, 0.08]), '#15803d', 0.18);
-        addLabel(pointGroup, 'PBH=yOz', mid(P, H, [-0.7, 0.35, 0.08]), '#5b21b6', 0.16);
+        arrow(normalGroup, o1, tip1, NORMAL);
+        arrow(normalGroup, o2, tip2, TARGET);
+        addLabel(normalGroup, 'n₁', add(tip1, [0.2, 0.08, 0.08]), '#b91c4a', 0.18);
+        addLabel(normalGroup, 'n₂', add(tip2, [0.12, 0.08, 0.08]), '#15803d', 0.18);
+
         addLabel(pointGroup, '平面 PBC', mid(P, C, [0.25, 0.45, 0.1]), '#2457c5', 0.16);
+        addLabel(pointGroup, '平面 PBH', mid(P, H, [-0.55, 0.35, 0.08]), '#5b21b6', 0.16);
         addLabel(pointGroup, 'PH=√5', mid(P, H, [0.48, -0.08, 0]), '#475569', 0.17);
         addLabel(pointGroup, '棱 PB', mid(P, B, [0.45, 0.4, 0.1]), '#b45309', 0.17);
 
@@ -329,8 +343,11 @@ function mountFigure(cfg) {
         group.visible = showBase;
         pointGroup.visible = true;
         vectorGroup.visible = showVectors;
+        normalGroup.visible = showNormals;
         planeGroup.visible = showPlane;
         pointGroup.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
+        vectorGroup.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
+        normalGroup.traverse((o) => { if (o.isSprite) o.visible = showLabels; });
     }
 
     function frameScene() {
@@ -378,12 +395,18 @@ function mountFigure(cfg) {
     function sync() {
         group.visible = showBase;
         vectorGroup.visible = showVectors;
+        normalGroup.visible = showNormals;
         planeGroup.visible = showPlane;
-        ['all', 'base', 'vectors', 'plane'].forEach((key) => {
+        const allOn = showBase && showVectors && showNormals && showPlane;
+        ['all', 'base', 'vectors', 'normals', 'plane'].forEach((key) => {
             const el = $(key);
             if (el) el.classList.remove('active');
         });
-        $('all').classList.add('active');
+        if (allOn) $('all').classList.add('active');
+        if ($('base')) $('base').classList.toggle('active', showBase);
+        if ($('vectors')) $('vectors').classList.toggle('active', showVectors);
+        if ($('normals')) $('normals').classList.toggle('active', showNormals);
+        if ($('plane')) $('plane').classList.toggle('active', showPlane);
     }
 
     $('real').onclick = () => setView('real');
@@ -391,6 +414,7 @@ function mountFigure(cfg) {
     $('all').onclick = () => {
         showBase = true;
         showVectors = true;
+        showNormals = true;
         showPlane = true;
         applyVis();
         sync();
@@ -405,6 +429,13 @@ function mountFigure(cfg) {
         vectorGroup.visible = showVectors;
         sync();
     };
+    if ($('normals')) {
+        $('normals').onclick = () => {
+            showNormals = !showNormals;
+            normalGroup.visible = showNormals;
+            sync();
+        };
+    }
     $('plane').onclick = () => {
         showPlane = !showPlane;
         planeGroup.visible = showPlane;
@@ -422,6 +453,7 @@ function mountFigure(cfg) {
     resize();
     frameScene();
     setView('real');
+    sync();
 
     function activeCamera() {
         return viewMode === 'real' ? persp : oblique;
@@ -448,13 +480,13 @@ const fig2 = mountFigure({
     fallbackId: 'viewFallback2',
     shotId: 'viewShot2',
     noteId: 'viewNote2',
-    noteHtml: '第（2）问：平面 \\(PBC\\) 与平面 \\(PBH\\) 交于 \\(PB\\)。图上画出两法向量 \\(\\vec n_1\\)、\\(\\vec n_2\\)。',
+    noteHtml: '第（2）问：几何主线看 \\(\\triangle CMH\\)；代数对照看法向量 \\(\\vec n_1\\)、\\(\\vec n_2\\)。',
     eye: [2.4, -7.8, 5.3],
     at: [1.5, 0.75, 0.95],
     ids: {
         real: 'real2', paper: 'paper2',
         all: 'all2', base: 'base2', vectors: 'vectors2',
-        plane: 'plane2', labels: 'labels2', reset: 'reset2'
+        normals: 'normals2', plane: 'plane2', labels: 'labels2', reset: 'reset2'
     }
 });
 

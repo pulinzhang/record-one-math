@@ -110,7 +110,7 @@
         })();
     </script>
 </head>
-<body class="lecture" data-path-note="先认屋顶。第（1）问俯视图：斜率乘积为 -1 得 HB⊥HC，再抬到 CH⊥PB。第（2）问体积定高，再看法向量。">
+<body class="lecture" data-path-note="先认屋顶。第（1）问俯视图：斜率乘积为 -1 得 HB⊥HC，再抬到 CH⊥PB。第（2）问几何主线（M 中点+△CMH）；代数对照（坐标→法向量）保留不删。">
     <div class="now-asking" id="nowAsking">
         <div class="bar-tools">
             <button type="button" class="home-link" onclick="printLecture()">打印讲义</button>
@@ -127,7 +127,7 @@
             <div class="section-kicker">空间向量</div>
             <h1>底面先出直角</h1>
             <p>先低头看俯视图：两条斜率乘积为 \(-1\)，底面直角就落地；再抬到空间。</p>
-            <p>第（1）问不需要高。第（2）问体积定高后，才改用 \(HC\)、\(HB\) 当坐标轴求二面角的大小。</p>
+            <p>第（1）问不需要高。第（2）问体积定高后，先取 \(PB\) 中点 \(M\) 作平面角；法向量放在后面对照。</p>
             <div class="badge-group">
                 <span class="badge">屋顶</span>
                 <span class="badge">底面直角</span>
@@ -174,8 +174,8 @@
                     <p>平面里：斜率乘积为 \(-1\) \(\iff\) 两线垂直。\(HB\)、\(HC\) 的斜率乘起来刚好是 \(-1\)。</p>
                 </div>
                 <div class="case-card">
-                    <h4>考点三：体积定高 · 二面角</h4>
-                    <p>体积定 \(PH\)；再换用 \(HC\)、\(HB\) 当轴求二面角的大小。</p>
+                    <h4>考点三：体积定高 · 两种求角</h4>
+                    <p>体积定 \(PH\)。几何：\(M\) 中点作 \(\angle CMH\)。代数：\(HC\)、\(HB\) 建系看法向量。</p>
                 </div>
             </div>
             <div class="matryoshka-box translate-block">
@@ -208,8 +208,8 @@
                             </tr>
                             <tr>
                                 <td data-label="原题说">体积 \(\dfrac{10\sqrt{5}}{3}\)，求二面角的<strong>大小</strong></td>
-                                <td data-label="白话">体积只定高；要的是角本身，不是正弦</td>
-                                <td data-label="执行">定 \(PH\)；法向量得 \(\cos\theta\)；用反余弦写出角的大小</td>
+                                <td data-label="白话">体积只定高；几何作平面角，向量可对照</td>
+                                <td data-label="执行">定 \(PH\)；主线取棱中点作 \(\triangle CMH\)；对照再看法向量</td>
                             </tr>
                         </tbody>
                     </table>
@@ -265,61 +265,75 @@
         <section class="card" data-q="第（2）问">
             <div class="section-header">
                 <span class="step-num">2</span>
-                <h2>第（2）问：体积定高，棱上取法向量</h2>
+                <h2>第（2）问：体积定高，棱上取中点作平面角</h2>
             </div>
             <div class="ask">若四棱锥 \(P\text{-}ABCD\) 的体积为 \(\dfrac{10\sqrt{5}}{3}\)，求二面角 \(C\text{-}PB\text{-}H\) 的大小。</div>
             <div class="mindset-box setter-note">
                 <div class="mindset-title">出题人究竟想干嘛？</div>
-                <p>已知体积，所求是二面角 \(C\text{-}PB\text{-}H\) 的<strong>大小</strong>——要角本身，不是正弦。体积先定高；角在棱 \(PB\) 两侧。</p>
+                <p>已知体积，所求是二面角 \(C\text{-}PB\text{-}H\) 的<strong>大小</strong>。体积先定高；平面角要在垂直于棱 \(PB\) 的截面里量。法向量是同一问的代数对照。</p>
             </div>
             <div class="mindset-box pit">
                 <div class="mindset-title">出题人挖的坑是什么？</div>
-                <p>算出 \(\cos\theta\) 就停笔，或习惯性交正弦。题干写「大小」，最后必须用反余弦把角写出来。法向量朝哪边不核对，补角还会写反。</p>
+                <p>只会一种写法。体积定高后若恰好 \(PH=HB\)，几何更省；向量则要核对法向量朝向，补角容易写反。</p>
             </div>
             <div class="mindset-box">
                 <div class="mindset-title">如何与出题人对暗号？</div>
-                <p>体积配底面积：招呼定高。「大小」：招呼反余弦写出角。二面角记号：招呼棱 \(PB\) 两侧取法向量。</p>
+                <p>体积：定高。定高后 \(PH\) 与 \(HB\) 相等，再加上第（1）问 \(CH\perp PB\)：招呼棱上中点可同时当垂足，截面法与向量法都能收工。</p>
             </div>
             <div class="interactive-panel">
-                <div class="interactive-title" id="viewNote2">第（2）问：平面 \(PBC\) 与平面 \(PBH\) 交于 \(PB\)。图上画出两法向量 \(\vec n_1\)、\(\vec n_2\)。</div>
+                <div class="interactive-title" id="viewNote2">第（2）问：几何主线看 \(\triangle CMH\)；代数对照看法向量 \(\vec n_1\)、\(\vec n_2\)。</div>
                 <div class="stage-toolbar">
                     <button type="button" id="real2" class="active">真实 3D</button>
                     <button type="button" id="paper2">高考斜二测</button>
                     <button type="button" id="all2" class="active">整体</button>
                     <button type="button" id="base2">棱锥骨架</button>
-                    <button type="button" id="vectors2">法向量</button>
-                    <button type="button" id="plane2">二面角</button>
+                    <button type="button" id="vectors2" class="active">平面角</button>
+                    <button type="button" id="normals2" class="active">法向量</button>
+                    <button type="button" id="plane2" class="active">二面角</button>
                     <button type="button" id="labels2">隐藏标注</button>
                     <button type="button" id="reset2">重置视角</button>
                 </div>
                 <div id="view2" class="stage-view">
                     <p id="viewFallback2" class="stage-fallback print-hide">图像未能载入。</p>
                     <canvas id="canvas2"></canvas>
-                    <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 C-PB-H">
+                    <img id="viewShot2" class="stage-shot" alt="第（2）问：二面角 C-PB-H，平面角与法向量对照">
                 </div>
-                <p class="cap">可旋转查看棱 \(PB\) 两侧的两个平面。</p>
+                <p class="cap">可旋转对照：红线 \(CM\)、\(HM\) 夹出平面角；箭头是两面的法向量。</p>
             </div>
             <div class="solution-step">
-                <p><strong>定高。</strong>底面积 \(AD\cdot AB=5\cdot 2=10\)。设 \(PH=h\)（\(h&gt;0\)），由体积</p>
+                <p><strong>定高（两法共用）。</strong>底面积 \(AD\cdot AB=5\cdot 2=10\)。设 \(PH=h\)（\(h&gt;0\)），由体积</p>
                 <div class="formula-block">$$\dfrac{1}{3}\cdot 10\cdot h=\dfrac{10\sqrt{5}}{3}\implies h=\sqrt{5}.$$</div>
-                <p><strong>换轴建系（与第（1）问俯视图不同）。</strong>第（1）问俯视图用的是 \(AD\) 为横轴；这里改用已经垂直的 \(HC\)、\(HB\) 当轴，好让平面 \(PBH\) 变成坐标面。以 \(H\) 为原点，\(HC\) 为 \(x\) 轴正方向，\(HB\) 为 \(y\) 轴正方向，\(HP\) 为 \(z\) 轴正方向。由</p>
-                <div class="formula-block">$$HB=\sqrt{1^{2}+2^{2}}=\sqrt{5},\qquad HC=\sqrt{4^{2}+2^{2}}=2\sqrt{5}$$</div>
-                <p>得</p>
+                <p>又 \(HB=\sqrt{AH^{2}+AB^{2}}=\sqrt{5}\)，\(HC=\sqrt{HD^{2}+AB^{2}}=2\sqrt{5}\)。于是 \(PH=HB=\sqrt{5}\)，且</p>
+                <div class="formula-block">$$PB=\sqrt{PH^{2}+HB^{2}}=\sqrt{10}.$$</div>
+
+                <p><strong>1. 几何主线：中点 \(M\) → \(\triangle CMH\)</strong></p>
+                <p>取棱 \(PB\) 的中点 \(M\)。先证 \(PB\perp\) 平面 \(CMH\)（从而 \(\angle CMH\) 就是二面角 \(C\text{-}PB\text{-}H\) 的平面角）。</p>
+                <p>因为 \(PH\perp\) 底面，故 \(PH\perp HB\)，\(\triangle PHB\) 是直角三角形，直角在 \(H\)。又 \(PH=HB\)，故 \(\triangle PHB\) 是等腰直角三角形：斜边上的中线也是高，即 \(HM\perp PB\)——中点 \(M\) 同时也是 \(H\) 到 \(PB\) 的垂足。用数量积核对同一件事：</p>
+                <div class="formula-block">$$\overrightarrow{HM}\cdot\overrightarrow{PB}=\dfrac{1}{2}\bigl(\overrightarrow{HP}+\overrightarrow{HB}\bigr)\cdot\bigl(\overrightarrow{HB}-\overrightarrow{HP}\bigr)=\dfrac{1}{2}\bigl(|HB|^{2}-|HP|^{2}\bigr)=0.$$</div>
+                <p>再由第（1）问 \(CH\perp PB\)，以及 \(HB\perp HC\)、\(PH\perp HC\)，得</p>
+                <div class="formula-block">$$\overrightarrow{PB}\cdot\overrightarrow{HC}=\bigl(\overrightarrow{HB}-\overrightarrow{HP}\bigr)\cdot\overrightarrow{HC}=0,$$</div>
+                <p>从而 \(\overrightarrow{PB}\cdot\overrightarrow{CM}=\overrightarrow{PB}\cdot\bigl(\overrightarrow{HM}-\overrightarrow{HC}\bigr)=0\)，即 \(CM\perp PB\)。于是 \(PB\) 垂直于平面 \(CMH\) 内两条相交直线 \(CM\)、\(HM\)，故</p>
+                <div class="formula-block">$$PB\perp\text{平面 }CMH.$$</div>
+                <p>理论依据：棱垂直于截面，截面内两条交线所夹的角才是二面角的平面角。这里 \(CM\subset\) 平面 \(PBC\)，\(HM\subset\) 平面 \(PBH\)，所以 \(\angle CMH\) 即为所求。</p>
+                <p>直角三角形斜边中线等于斜边一半，故 \(HM=\dfrac{PB}{2}=\dfrac{\sqrt{10}}{2}\)。又 \(PH\perp HC\)，故 \(PC=\sqrt{PH^{2}+HC^{2}}=5\)；且 \(CM\perp PB\)，\(PM=\dfrac{\sqrt{10}}{2}\)，得</p>
+                <div class="formula-block">$$CM=\sqrt{PC^{2}-PM^{2}}=\sqrt{25-\dfrac{5}{2}}=\sqrt{\dfrac{45}{2}}=\dfrac{3\sqrt{10}}{2},\qquad CH=HC=2\sqrt{5}.$$</div>
+                <p>在 \(\triangle CMH\) 中，由余弦定理</p>
+                <div class="formula-block">$$\cos\angle CMH=\dfrac{CM^{2}+HM^{2}-CH^{2}}{2\cdot CM\cdot HM}=\dfrac{\dfrac{45}{2}+\dfrac{5}{2}-20}{2\cdot\dfrac{3\sqrt{10}}{2}\cdot\dfrac{\sqrt{10}}{2}}=\dfrac{5}{15}=\dfrac{1}{3}.$$</div>
+                <p>题干求<strong>大小</strong>，写成 \(\theta=\arccos\dfrac{1}{3}\)。</p>
+
+                <p><strong>2. 代数对照：坐标 → 法向量</strong></p>
+                <p>这条路线保留，方便与几何主线比较。它不依赖「中点恰是垂足」；代价是建系、叉积，还要核对法向量朝向。</p>
+                <p>换轴建系（与第（1）问俯视图不同）：以 \(H\) 为原点，\(HC\) 为 \(x\) 轴正方向，\(HB\) 为 \(y\) 轴正方向，\(HP\) 为 \(z\) 轴正方向。由 \(HB=\sqrt{5}\)、\(HC=2\sqrt{5}\) 得</p>
                 <div class="formula-block">$$H=(0,0,0),\quad C=(2\sqrt{5},0,0),\quad B=(0,\sqrt{5},0),\quad P=(0,0,\sqrt{5}).$$</div>
-                <p>二面角 \(C\text{-}PB\text{-}H\) 的两个面是平面 \(PBC\) 与平面 \(PBH\)。\(P\)、\(B\)、\(H\) 的 \(x\) 坐标都是 \(0\)，故平面 \(PBH\) 就是 \(yOz\) 面，取</p>
-                <div class="formula-block">$$\vec n_1=(1,0,0).$$</div>
-                <p>再取</p>
+                <p>平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)。再取</p>
                 <div class="formula-block">$$\overrightarrow{PB}=(0,\sqrt{5},-\sqrt{5}),\qquad \overrightarrow{PC}=(2\sqrt{5},0,-\sqrt{5}),$$</div>
                 <div class="formula-block">$$\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10).$$</div>
-                <p>则</p>
-                <div class="formula-block">$$\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}.$$</div>
-                <p><strong>核对朝向。</strong>\(\vec n_1\) 指向含 \(C\) 的一侧，\(\vec n_2\cdot\overrightarrow{BH}&gt;0\) 指向含 \(H\) 的一侧——两法向量都朝二面角内侧，故二面角 \(\theta\) 与法向量夹角互补：</p>
-                <div class="formula-block">$$\cos\theta=\dfrac{1}{3}.$$</div>
-                <p>题干求<strong>大小</strong>，写成</p>
-                <div class="formula-block">$$\theta=\arccos\dfrac{1}{3}.$$</div>
+                <p>则 \(\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}\)。\(\vec n_1\) 指向含 \(C\) 的一侧，\(\vec n_2\cdot\overrightarrow{BH}&gt;0\) 指向含 \(H\) 的一侧——两法向量都朝二面角内侧，故二面角 \(\theta\) 与法向量夹角互补：</p>
+                <div class="formula-block">$$\cos\theta=\dfrac{1}{3},\qquad\theta=\arccos\dfrac{1}{3}.$$</div>
+                <p>与几何主线终点相同。</p>
             </div>
             <div class="result-box">二面角 \(C\text{-}PB\text{-}H\) 的大小为 \(\arccos\dfrac{1}{3}\)。</div>
-            <div class="motto">求大小：\(\cos\theta\) 算完还要写成 \(\theta=\arccos(\cdots)\)，不是交正弦。</div>
+            <div class="motto">几何看 \(\triangle CMH\)；向量看法向量。两条路都到 \(\arccos\dfrac{1}{3}\)，用来互相核对。</div>
         </section>
 
         <section class="card" data-nav="连">
@@ -335,18 +349,18 @@
                 </article>
                 <div class="arrow">定高</div>
                 <article>
-                    <div class="tag">（2）体积</div>
-                    <strong>\(PH=\sqrt{5}\)</strong>
-                    <div class="give">\(HC\) 为 \(x\)、\(HB\) 为 \(y\)；\(PBH\) 即 \(yOz\)</div>
+                    <div class="tag">（2）几何</div>
+                    <strong>\(\triangle CMH\)</strong>
+                    <div class="give">\(M\) 中点且垂足；三边余弦</div>
                 </article>
-                <div class="arrow">结论</div>
+                <div class="arrow">对照</div>
                 <article>
-                    <div class="tag">二面角</div>
-                    <strong>法向量 + 半空间</strong>
-                    <div class="give">内侧法向量取补角</div>
+                    <div class="tag">向量法</div>
+                    <strong>两法向量</strong>
+                    <div class="give">\(HC\)、\(HB\) 建系；核对朝向后取补角</div>
                 </article>
             </div>
-            <div class="motto">第（1）问先压成俯视图；第（2）问才让体积上场。</div>
+            <div class="motto">第（1）问先压成俯视图；第（2）问几何主线在前，法向量对照在后。</div>
         </section>
 
         <section class="card paper-card">
@@ -362,11 +376,13 @@
 
                 <p><strong>（2）</strong> 底面面积为 \(AD\cdot AB=10\)。设 \(PH=h\)（\(h&gt;0\)），由</p>
                 <div class="formula-block">$$\dfrac{1}{3}\cdot 10\cdot h=\dfrac{10\sqrt{5}}{3}$$</div>
-                <p>得 \(h=\sqrt{5}\)。</p>
-                <p>由（1）知 \(HB\perp HC\)。以 \(H\) 为原点，\(HC\)、\(HB\)、\(HP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向（与（1）的俯视图不同：那里 \(AD\) 为横轴）。由 \(HB=\sqrt{5}\)、\(HC=2\sqrt{5}\) 得</p>
-                <div class="formula-block">$$H=(0,0,0),\quad C=(2\sqrt{5},0,0),\quad B=(0,\sqrt{5},0),\quad P=(0,0,\sqrt{5}).$$</div>
-                <p>平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)。又 \(\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10)\)，故 \(\cos\langle\vec n_1,\vec n_2\rangle=-\dfrac{1}{3}\)。两法向量均指向二面角内侧，故 \(\cos\theta=\dfrac{1}{3}\)。题干求大小，因此</p>
+                <p>得 \(h=\sqrt{5}\)。又 \(HB=\sqrt{5}\)，\(HC=2\sqrt{5}\)，故 \(PB=\sqrt{10}\)。</p>
+                <p>取 \(PB\) 的中点 \(M\)。因为 \(PH\perp HB\) 且 \(PH=HB\)，\(\triangle PHB\) 是等腰直角三角形，斜边上的中线也是高，故 \(HM\perp PB\)。又由（1）知 \(CH\perp PB\)，且 \(HB\perp HC\)、\(PH\perp HC\)，故 \(\overrightarrow{PB}\cdot\overrightarrow{HC}=0\)，从而 \(\overrightarrow{PB}\cdot\overrightarrow{CM}=\overrightarrow{PB}\cdot\bigl(\overrightarrow{HM}-\overrightarrow{HC}\bigr)=0\)，即 \(CM\perp PB\)。于是 \(PB\perp\) 平面 \(CMH\)。又 \(CM\subset\) 平面 \(PBC\)，\(HM\subset\) 平面 \(PBH\)，所以 \(\angle CMH\) 是二面角 \(C\text{-}PB\text{-}H\) 的平面角。</p>
+                <p>在 \(\mathrm{Rt}\triangle PHB\) 中，斜边中线等于斜边一半，得 \(HM=\dfrac{\sqrt{10}}{2}\)。又 \(PC=\sqrt{PH^{2}+HC^{2}}=5\)，且 \(CM\perp PB\)，故</p>
+                <div class="formula-block">$$CM=\sqrt{PC^{2}-PM^{2}}=\sqrt{25-\dfrac{5}{2}}=\dfrac{3\sqrt{10}}{2},\qquad CH=2\sqrt{5}.$$</div>
+                <p>在 \(\triangle CMH\) 中，由余弦定理得 \(\cos\angle CMH=\dfrac{1}{3}\)。题干求大小，因此</p>
                 <div class="formula-block">$$\theta=\arccos\dfrac{1}{3}.$$</div>
+                <p><strong>另解（法向量）。</strong>以 \(H\) 为原点，\(HC\)、\(HB\)、\(HP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向，得 \(C=(2\sqrt{5},0,0)\)，\(B=(0,\sqrt{5},0)\)，\(P=(0,0,\sqrt{5})\)。平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)；又 \(\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10)\)，故 \(\cos\langle\vec n_1,\vec n_2\rangle=-\dfrac{1}{3}\)。两法向量均指向二面角内侧，故 \(\cos\theta=\dfrac{1}{3}\)，同样有 \(\theta=\arccos\dfrac{1}{3}\)。</p>
             </div>
         </section>
     </div>
@@ -446,7 +462,7 @@
   }
 }
 </script>
-<script type="module" src="底面先出直角.js?v=4"></script>
+<script type="module" src="底面先出直角.js?v=6"></script>
     <script>
         (function () {
             var bar = document.getElementById('nowAsking');
