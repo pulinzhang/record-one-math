@@ -250,7 +250,65 @@ function renderLogin(error) {
 </html>`;
 }
 
-function renderHtml(rows) {
+function likeContains(s) {
+  return `%${String(s).replace(/[%_\\]/g, "")}%`;
+}
+
+/** 北京日历日 → UTC 半开区间 [start, end) */
+function beijingDayToUtcRange(day) {
+  const start = new Date(`${day}T00:00:00+08:00`);
+  if (Number.isNaN(start.getTime())) return null;
+  const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+  return { start: start.toISOString(), end: end.toISOString() };
+}
+
+function readFilters(url) {
+  return {
+    page: (url.searchParams.get("page") || "").trim(),
+    ip: (url.searchParams.get("ip") || "").trim(),
+    city: (url.searchParams.get("city") || "").trim(),
+    country: (url.searchParams.get("country") || "").trim(),
+    date: (url.searchParams.get("date") || "").trim()
+  };
+}
+
+function buildVisitQuery(filters) {
+  const where = [];
+  const binds = [];
+  if (filters.page) {
+    where.push("path LIKE ?");
+    binds.push(likeContains(filters.page));
+  }
+  if (filters.ip) {
+    where.push("ip LIKE ?");
+    binds.push(likeContains(filters.ip));
+  }
+  if (filters.city) {
+    where.push("city LIKE ?");
+    binds.push(likeContains(filters.city));
+  }
+  if (filters.country) {
+    where.push("country LIKE ?");
+    binds.push(likeContains(filters.country));
+  }
+  if (filters.date) {
+    const range = beijingDayToUtcRange(filters.date);
+    if (range) {
+      where.push("visited_at >= ? AND visited_at < ?");
+      binds.push(range.start, range.end);
+    }
+  }
+  const sql = `SELECT visited_at, ip, city, country, region, path
+    FROM visits
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+    ORDER BY id DESC
+    LIMIT ?`;
+  binds.push(ADMIN_LIMIT);
+  return { sql, binds };
+}
+
+function renderHtml(rows, filters) {
+  const f = filters || {};
   const tr = rows
     .map(
       (r) => `<tr>
@@ -279,13 +337,39 @@ function renderHtml(rows) {
     tr:nth-child(even) { background: #f6f8fa; }
     .meta { color: #555; margin-bottom: 1rem; }
     a.out { color: #555; font-size: 0.875rem; }
-    button { margin-bottom: 1rem; padding: 0.45rem 0.8rem; cursor: pointer; }
+    button { padding: 0.45rem 0.8rem; cursor: pointer; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
+    .filters label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
+    .filters input { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
+    .filters .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .purge { margin-bottom: 1rem; }
   </style>
 </head>
 <body>
   <h1>访问日志</h1>
-  <p class="meta">最近 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · <a class="out" href="/admin/visits?logout=1">退出</a></p>
-  <form method="post" action="/admin/visits">
+  <p class="meta">显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · <a class="out" href="/admin/visits?logout=1">退出</a></p>
+  <form class="filters" method="get" action="/admin/visits">
+    <label>页面
+      <input name="page" type="search" value="${escapeHtml(f.page || "")}" placeholder="如 讲义、等体积">
+    </label>
+    <label>IP
+      <input name="ip" type="search" value="${escapeHtml(f.ip || "")}" placeholder="如 117.143">
+    </label>
+    <label>城市
+      <input name="city" type="search" value="${escapeHtml(f.city || "")}" placeholder="如 Shanghai">
+    </label>
+    <label>国家
+      <input name="country" type="search" value="${escapeHtml(f.country || "")}" placeholder="如 CN">
+    </label>
+    <label>日期（北京）
+      <input name="date" type="date" value="${escapeHtml(f.date || "")}">
+    </label>
+    <div class="actions">
+      <button type="submit">筛选</button>
+      <a class="out" href="/admin/visits">清除</a>
+    </div>
+  </form>
+  <form class="purge" method="post" action="/admin/visits">
     <input type="hidden" name="action" value="purge_noise">
     <button type="submit">清理扫站垃圾（只留首页/讲义/方法/练习）</button>
   </form>
@@ -296,7 +380,7 @@ function renderHtml(rows) {
       </tr>
     </thead>
     <tbody>
-      ${tr || "<tr><td colspan=\"6\">暂无记录</td></tr>"}
+      ${tr || "<tr><td colspan=\"6\">没有符合条件的记录</td></tr>"}
     </tbody>
   </table>
 </body>
@@ -401,20 +485,15 @@ async function handleAdmin(request, env) {
   const wantJson =
     url.searchParams.get("format") === "json" ||
     (request.headers.get("Accept") || "").includes("application/json");
+  const filters = readFilters(url);
 
   try {
-    const { results } = await env.DB.prepare(
-      `SELECT visited_at, ip, city, country, region, path
-       FROM visits
-       ORDER BY id DESC
-       LIMIT ?`
-    )
-      .bind(ADMIN_LIMIT)
-      .all();
+    const { sql, binds } = buildVisitQuery(filters);
+    const { results } = await env.DB.prepare(sql).bind(...binds).all();
 
     const rows = results || [];
     if (wantJson) {
-      return Response.json({ ok: true, rows });
+      return Response.json({ ok: true, filters, rows });
     }
 
     const headers = { "Content-Type": "text/html; charset=utf-8" };
@@ -423,7 +502,7 @@ async function handleAdmin(request, env) {
       headers["Set-Cookie"] = cookieHeader(qKey);
     }
 
-    return new Response(renderHtml(rows), { headers });
+    return new Response(renderHtml(rows, filters), { headers });
   } catch (err) {
     return new Response(String(err?.message || err), { status: 500 });
   }
