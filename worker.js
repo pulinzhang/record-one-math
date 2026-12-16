@@ -441,12 +441,14 @@ export default {
 
     let response = await env.ASSETS.fetch(assetRequest);
 
-    // 兜底：若仍返回 3xx，绝不把重定向交给浏览器（会死循环）
-    if (response.status >= 300 && response.status < 400) {
+    // 只拦真正的跳转（301/302/…）。304 Not Modified 也是 3xx，
+    // 若当成重定向改成 404，刷新时 CSS/JS 会隔一次挂掉。
+    const isRedirect = [301, 302, 303, 307, 308].includes(response.status);
+    if (isRedirect) {
       if (assetRequest !== request) {
         response = await env.ASSETS.fetch(request);
       }
-      if (response.status >= 300 && response.status < 400) {
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
         return new Response("Not Found", { status: 404 });
       }
     }
