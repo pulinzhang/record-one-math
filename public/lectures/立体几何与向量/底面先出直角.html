@@ -328,8 +328,13 @@
                 <p>平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)。再取</p>
                 <div class="formula-block">$$\overrightarrow{PB}=(0,\sqrt{5},-\sqrt{5}),\qquad \overrightarrow{PC}=(2\sqrt{5},0,-\sqrt{5}),$$</div>
                 <div class="formula-block">$$\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10).$$</div>
-                <p>则 \(\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}\)。\(\vec n_1\) 指向含 \(C\) 的一侧，\(\vec n_2\cdot\overrightarrow{BH}&gt;0\) 指向含 \(H\) 的一侧——两法向量都朝二面角内侧，故二面角 \(\theta\) 与法向量夹角互补：</p>
-                <div class="formula-block">$$\cos\theta=\dfrac{1}{3},\qquad\theta=\arccos\dfrac{1}{3}.$$</div>
+                <p>数量积有两种算法。分量：\(\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3\)；几何：\(\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\langle\vec a,\vec b\rangle\)。先用分量算点积与模长：</p>
+                <div class="formula-block">$$\vec n_1\cdot\vec n_2=1\cdot(-5)+0\cdot(-10)+0\cdot(-10)=-5,$$</div>
+                <div class="formula-block">$$|\vec n_1|=1,\qquad |\vec n_2|=\sqrt{(-5)^{2}+(-10)^{2}+(-10)^{2}}=\sqrt{225}=15.$$</div>
+                <p>再由几何定义解出夹角余弦：</p>
+                <div class="formula-block">$$\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1|\,|\vec n_2|}=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}.$$</div>
+                <p>\(\vec n_1\) 指向含 \(C\) 的一侧；又 \(\vec n_2\cdot\overrightarrow{BH}=(-5,-10,-10)\cdot(0,-\sqrt{5},0)=10\sqrt{5}&gt;0\)，故 \(\vec n_2\) 指向含 \(H\) 的一侧。两法向量都朝二面角内侧，故二面角 \(\theta\) 与法向量夹角互补：</p>
+                <div class="formula-block">$$\cos\theta=-\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{1}{3},\qquad\theta=\arccos\dfrac{1}{3}.$$</div>
                 <p>与几何主线终点相同。</p>
             </div>
             <div class="result-box">二面角 \(C\text{-}PB\text{-}H\) 的大小为 \(\arccos\dfrac{1}{3}\)。</div>
@@ -382,7 +387,15 @@
                 <div class="formula-block">$$CM=\sqrt{PC^{2}-PM^{2}}=\sqrt{25-\dfrac{5}{2}}=\dfrac{3\sqrt{10}}{2},\qquad CH=2\sqrt{5}.$$</div>
                 <p>在 \(\triangle CMH\) 中，由余弦定理得 \(\cos\angle CMH=\dfrac{1}{3}\)。题干求大小，因此</p>
                 <div class="formula-block">$$\theta=\arccos\dfrac{1}{3}.$$</div>
-                <p><strong>另解（法向量）。</strong>以 \(H\) 为原点，\(HC\)、\(HB\)、\(HP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向，得 \(C=(2\sqrt{5},0,0)\)，\(B=(0,\sqrt{5},0)\)，\(P=(0,0,\sqrt{5})\)。平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)；又 \(\vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10)\)，故 \(\cos\langle\vec n_1,\vec n_2\rangle=-\dfrac{1}{3}\)。两法向量均指向二面角内侧，故 \(\cos\theta=\dfrac{1}{3}\)，同样有 \(\theta=\arccos\dfrac{1}{3}\)。</p>
+                <p><strong>另解（法向量）。</strong>以 \(H\) 为原点，\(HC\)、\(HB\)、\(HP\) 分别为 \(x\)、\(y\)、\(z\) 轴正方向，得</p>
+                <div class="formula-block">$$C=(2\sqrt{5},0,0),\quad B=(0,\sqrt{5},0),\quad P=(0,0,\sqrt{5}).$$</div>
+                <p>平面 \(PBH\) 即 \(yOz\) 面，取 \(\vec n_1=(1,0,0)\)。又</p>
+                <div class="formula-block">$$\overrightarrow{PB}=(0,\sqrt{5},-\sqrt{5}),\qquad \overrightarrow{PC}=(2\sqrt{5},0,-\sqrt{5}),\qquad \vec n_2=\overrightarrow{PB}\times\overrightarrow{PC}=(-5,-10,-10).$$</div>
+                <p>数量积：分量式 \(\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3\)；几何式 \(\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\langle\vec a,\vec b\rangle\)。先算</p>
+                <div class="formula-block">$$\vec n_1\cdot\vec n_2=1\cdot(-5)+0\cdot(-10)+0\cdot(-10)=-5,\qquad |\vec n_1|=1,\qquad |\vec n_2|=\sqrt{25+100+100}=15,$$</div>
+                <div class="formula-block">$$\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1|\,|\vec n_2|}=\dfrac{-5}{1\cdot 15}=-\dfrac{1}{3}.$$</div>
+                <p>\(\vec n_1\) 指向含 \(C\) 的一侧；\(\vec n_2\cdot\overrightarrow{BH}=10\sqrt{5}&gt;0\)，故 \(\vec n_2\) 指向含 \(H\) 的一侧。两法向量均指向二面角内侧，因此二面角 \(\theta\) 与法向量夹角互补：</p>
+                <div class="formula-block">$$\cos\theta=-\cos\langle\vec n_1,\vec n_2\rangle=\dfrac{1}{3},\qquad\theta=\arccos\dfrac{1}{3}.$$</div>
             </div>
         </section>
     </div>
