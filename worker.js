@@ -10,7 +10,8 @@ const DEDUP_MS = 60_000;
 
 /** 已知扫站 IP：进 Worker 即 403，不 fetch 静态资源 */
 const BLOCKED_IPS = new Set([
-  "103.218.240.222"
+  "103.218.240.222",
+  "152.32.135.105"
 ]);
 
 /** isolate 内短时去重：(ip, path) → 过期时间戳 */
@@ -42,21 +43,32 @@ function normalizePath(pathname) {
   return path;
 }
 
-/** 只记本站真实页面；扫站乱撞的路径一律不记 */
-function shouldLog(pathname) {
-  const path = normalizePath(pathname);
-  if (!path) return false;
-  if (path === "/" || path === "/index.html" || path === "/assistant.html") {
-    return true;
-  }
-  if (
+function isContentDir(path) {
+  return (
     path.startsWith("/lectures/") ||
     path.startsWith("/方法/") ||
     path.startsWith("/exercises/")
-  ) {
-    return path.toLowerCase().endsWith(".html");
+  );
+}
+
+/** 讲义等常省略 .html：规范成带后缀的路径再入库 */
+function canonicalLogPath(pathname) {
+  const path = normalizePath(pathname);
+  if (!path) return "";
+  if (path === "/" || path === "/index.html" || path === "/assistant.html") {
+    return path === "/index.html" ? "/" : path;
   }
-  return false;
+  if (!isContentDir(path)) return "";
+  const lower = path.toLowerCase();
+  if (lower.endsWith(".html")) return path;
+  // 无扩展名 → 视为 .html 页面（与静态资源 html_handling 一致）
+  if (!/\.[a-z0-9]+$/i.test(path)) return `${path}.html`;
+  return "";
+}
+
+/** 只记本站真实页面；扫站乱撞的路径一律不记 */
+function shouldLog(pathname) {
+  return Boolean(canonicalLogPath(pathname));
 }
 
 function isHtmlResponse(response) {
@@ -374,8 +386,19 @@ export default {
       return handleAdmin(request, env);
     }
 
-    const response = await env.ASSETS.fetch(request);
-    const logPath = normalizePath(path);
+    // 省略 .html 时改去拉真实文件，避免记成别的路径或记不上
+    const logPath = canonicalLogPath(path);
+    let assetRequest = request;
+    if (logPath && logPath !== normalizePath(path) && logPath.endsWith(".html")) {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = logPath
+        .split("/")
+        .map((seg) => (seg ? encodeURIComponent(seg) : ""))
+        .join("/");
+      assetRequest = new Request(assetUrl.toString(), request);
+    }
+
+    const response = await env.ASSETS.fetch(assetRequest);
 
     if (
       logPath &&
