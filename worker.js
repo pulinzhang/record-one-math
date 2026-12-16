@@ -1,21 +1,51 @@
 /**
  * Workers + 静态资源入口：记 IP/城市到 D1，再交给 ASSETS。
  * 查看页：https://math.shpubing.com/admin/visits （输入密钥，不进 Cloudflare）
- * 只记本站真实页面（首页 / 讲义 / 方法 / 练习），且仅在 200 时写入。
+ * 白名单 + 200 + text/html；解码路径入库；扫站 IP 直接 403；同 IP+路径 60s 去重。
  */
 
 const ADMIN_LIMIT = 100;
 const COOKIE_NAME = "visits_key";
+const DEDUP_MS = 60_000;
+
+/** 已知扫站 IP：进 Worker 即 403，不 fetch 静态资源 */
+const BLOCKED_IPS = new Set([
+  "103.218.240.222"
+]);
+
+/** isolate 内短时去重：(ip, path) → 过期时间戳 */
+const recentLogs = new Map();
+
+function normalizePath(pathname) {
+  if (!pathname) return "";
+  const raw = String(pathname);
+  const lowerRaw = raw.toLowerCase();
+  if (
+    raw.includes("..") ||
+    lowerRaw.includes("%2e%2e") ||
+    lowerRaw.includes("%252e")
+  ) {
+    return "";
+  }
+  let path = raw;
+  try {
+    path = decodeURIComponent(raw);
+  } catch {
+    return "";
+  }
+  if (path.includes("..")) return "";
+  // 去掉多余斜杠，保留开头单个 /
+  path = path.replace(/\/{2,}/g, "/");
+  if (path.length > 1 && path.endsWith("/")) {
+    path = path.slice(0, -1);
+  }
+  return path;
+}
 
 /** 只记本站真实页面；扫站乱撞的路径一律不记 */
 function shouldLog(pathname) {
-  if (!pathname) return false;
-  let path = pathname;
-  try {
-    path = decodeURIComponent(pathname);
-  } catch {
-    /* keep raw */
-  }
+  const path = normalizePath(pathname);
+  if (!path) return false;
   if (path === "/" || path === "/index.html" || path === "/assistant.html") {
     return true;
   }
@@ -29,8 +59,29 @@ function shouldLog(pathname) {
   return false;
 }
 
+function isHtmlResponse(response) {
+  const ct = (response.headers.get("content-type") || "").toLowerCase();
+  return ct.includes("text/html");
+}
+
+function shouldSkipDedup(ip, path) {
+  const key = `${ip}\0${path}`;
+  const now = Date.now();
+  const exp = recentLogs.get(key);
+  if (exp && exp > now) return true;
+  recentLogs.set(key, now + DEDUP_MS);
+  if (recentLogs.size > 2000) {
+    for (const [k, v] of recentLogs) {
+      if (v <= now) recentLogs.delete(k);
+    }
+  }
+  return false;
+}
+
 function logVisit(env, request, path) {
   if (!env.DB) return Promise.resolve();
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  if (shouldSkipDedup(ip, path)) return Promise.resolve();
   const cf = request.cf || {};
   return env.DB.prepare(
     `INSERT INTO visits (visited_at, path, ip, city, country, region, user_agent)
@@ -39,7 +90,7 @@ function logVisit(env, request, path) {
     .bind(
       new Date().toISOString(),
       path,
-      request.headers.get("CF-Connecting-IP") || "",
+      ip,
       cf.city || "",
       cf.country || "",
       cf.region || "",
@@ -57,7 +108,11 @@ function parseCookies(header) {
     if (i < 0) continue;
     const k = part.slice(0, i).trim();
     const v = part.slice(i + 1).trim();
-    out[k] = decodeURIComponent(v);
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch {
+      out[k] = v;
+    }
   }
   return out;
 }
@@ -71,10 +126,24 @@ function submittedKey(request, url) {
   return cookies[COOKIE_NAME] || "";
 }
 
+/** 恒定时间比较，避免简单 !== 的时序差异 */
+function keysMatch(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const enc = new TextEncoder();
+  const aa = enc.encode(a);
+  const bb = enc.encode(b);
+  if (aa.byteLength !== bb.byteLength) {
+    // 仍做一次等长比较，削弱长度泄漏
+    crypto.subtle.timingSafeEqual(aa, aa);
+    return false;
+  }
+  return crypto.subtle.timingSafeEqual(aa, bb);
+}
+
 function authorized(request, env, url) {
   const expected = env.VISITS_ADMIN_KEY;
   if (!expected) return false;
-  return submittedKey(request, url) === expected;
+  return keysMatch(submittedKey(request, url), expected);
 }
 
 function escapeHtml(s) {
@@ -177,7 +246,7 @@ function clearCookieHeader() {
 }
 
 async function purgeNoise(env) {
-  // 只保留本站路径；扫站撞的 /TikTok、/Pay_Index 等全部删掉
+  // 新写入已是解码路径；编码形式留给清旧垃圾
   return env.DB.prepare(
     `DELETE FROM visits
      WHERE path NOT IN ('/', '/index.html', '/assistant.html')
@@ -211,7 +280,7 @@ async function handleAdmin(request, env) {
     const key = form.get("key") || submittedKey(request, url);
     const action = form.get("action") || "";
 
-    if (!expected || key !== expected) {
+    if (!expected || !keysMatch(key, expected)) {
       return new Response(renderLogin("密钥不对"), {
         status: 401,
         headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -281,7 +350,7 @@ async function handleAdmin(request, env) {
 
     const headers = { "Content-Type": "text/html; charset=utf-8" };
     const qKey = url.searchParams.get("key");
-    if (qKey && qKey === env.VISITS_ADMIN_KEY) {
+    if (qKey && keysMatch(qKey, env.VISITS_ADMIN_KEY)) {
       headers["Set-Cookie"] = cookieHeader(qKey);
     }
 
@@ -293,6 +362,11 @@ async function handleAdmin(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    if (BLOCKED_IPS.has(ip)) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
     const url = new URL(request.url);
     const path = url.pathname;
 
@@ -301,10 +375,15 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
+    const logPath = normalizePath(path);
 
-    // 只记真实页面，且页面真的打开成功（躲开扫站 404）
-    if (shouldLog(path) && response.ok) {
-      ctx.waitUntil(logVisit(env, request, path));
+    if (
+      logPath &&
+      shouldLog(path) &&
+      response.ok &&
+      isHtmlResponse(response)
+    ) {
+      ctx.waitUntil(logVisit(env, request, logPath));
     }
 
     return response;
