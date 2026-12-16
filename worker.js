@@ -569,12 +569,19 @@ export default {
 
     // 省略 .html：内部改拉真实文件。配合 assets.html_handling=none，避免
     // .html ↔ 无后缀互跳造成浏览器「重定向次数过多」。
+    // 首页：html_handling=none 时 / 不会自动落到 index.html；若跟跳转会被下面拦成 404。
     const logPath = canonicalLogPath(path);
     const normalized = normalizePath(path);
     let assetRequest = request;
-    if (logPath && logPath !== normalized && logPath.endsWith(".html")) {
+    let assetPath = "";
+    if (normalized === "/" || normalized === "") {
+      assetPath = "/index.html";
+    } else if (logPath && logPath !== normalized && logPath.endsWith(".html")) {
+      assetPath = logPath;
+    }
+    if (assetPath) {
       const assetUrl = new URL(request.url);
-      assetUrl.pathname = logPath
+      assetUrl.pathname = assetPath
         .split("/")
         .map((seg) => (seg ? encodeURIComponent(seg) : ""))
         .join("/");
