@@ -1,51 +1,30 @@
 /**
  * Workers + 静态资源入口：记 IP/城市到 D1，再交给 ASSETS。
  * 查看页：https://math.shpubing.com/admin/visits （输入密钥，不进 Cloudflare）
+ * 只记本站真实页面（首页 / 讲义 / 方法 / 练习），且仅在 200 时写入。
  */
-
-const SKIP_PREFIXES = [
-  "/css/",
-  "/js/",
-  "/vendor/",
-  "/icons/",
-  "/admin/"
-];
-
-const SKIP_EXTS = [
-  ".css",
-  ".js",
-  ".mjs",
-  ".map",
-  ".ico",
-  ".svg",
-  ".png",
-  ".jpg",
-  ".jpeg",
-  ".webp",
-  ".gif",
-  ".woff",
-  ".woff2",
-  ".ttf",
-  ".json",
-  ".pdf",
-  ".txt",
-  ".xml"
-];
 
 const ADMIN_LIMIT = 100;
 const COOKIE_NAME = "visits_key";
 
+/** 只记本站真实页面；扫站乱撞的路径一律不记 */
 function shouldLog(pathname) {
-  if (!pathname || pathname === "/favicon.ico") return false;
-  const lower = pathname.toLowerCase();
-  for (const p of SKIP_PREFIXES) {
-    if (lower.startsWith(p)) return false;
+  if (!pathname) return false;
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    /* keep raw */
   }
-  for (const ext of SKIP_EXTS) {
-    if (lower.endsWith(ext)) return false;
-  }
-  if (pathname === "/" || lower.endsWith(".html") || lower.endsWith("/")) {
+  if (path === "/" || path === "/index.html" || path === "/assistant.html") {
     return true;
+  }
+  if (
+    path.startsWith("/lectures/") ||
+    path.startsWith("/方法/") ||
+    path.startsWith("/exercises/")
+  ) {
+    return path.toLowerCase().endsWith(".html");
   }
   return false;
 }
@@ -131,7 +110,7 @@ function renderLogin(error) {
     <button type="submit">查看</button>
   </form>
   ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
-  <p class="hint">不链到目录。密钥在部署配置里的 VISITS_ADMIN_KEY。</p>
+  <p class="hint">不链到目录。只统计本站讲义等真实页面。</p>
 </body>
 </html>`;
 }
@@ -165,11 +144,16 @@ function renderHtml(rows) {
     tr:nth-child(even) { background: #f6f8fa; }
     .meta { color: #555; margin-bottom: 1rem; }
     a.out { color: #555; font-size: 0.875rem; }
+    button { margin-bottom: 1rem; padding: 0.45rem 0.8rem; cursor: pointer; }
   </style>
 </head>
 <body>
   <h1>访问日志</h1>
   <p class="meta">最近 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · <a class="out" href="/admin/visits?logout=1">退出</a></p>
+  <form method="post" action="/admin/visits">
+    <input type="hidden" name="action" value="purge_noise">
+    <button type="submit">清理扫站垃圾（只留首页/讲义/方法/练习）</button>
+  </form>
   <table>
     <thead>
       <tr>
@@ -184,19 +168,24 @@ function renderHtml(rows) {
 </html>`;
 }
 
-async function readFormKey(request) {
-  const ct = request.headers.get("Content-Type") || "";
-  if (!ct.includes("application/x-www-form-urlencoded")) return "";
-  const text = await request.text();
-  return new URLSearchParams(text).get("key") || "";
-}
-
 function cookieHeader(key) {
   return `${COOKIE_NAME}=${encodeURIComponent(key)}; Path=/admin; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`;
 }
 
 function clearCookieHeader() {
   return `${COOKIE_NAME}=; Path=/admin; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
+async function purgeNoise(env) {
+  // 只保留本站路径；扫站撞的 /TikTok、/Pay_Index 等全部删掉
+  return env.DB.prepare(
+    `DELETE FROM visits
+     WHERE path NOT IN ('/', '/index.html', '/assistant.html')
+       AND path NOT LIKE '/lectures/%'
+       AND path NOT LIKE '/方法/%'
+       AND path NOT LIKE '/%E6%96%B9%E6%B3%95/%'
+       AND path NOT LIKE '/exercises/%'`
+  ).run();
 }
 
 async function handleAdmin(request, env) {
@@ -213,14 +202,33 @@ async function handleAdmin(request, env) {
   }
 
   if (request.method === "POST") {
-    const key = await readFormKey(request);
+    const ct = request.headers.get("Content-Type") || "";
+    let form = new URLSearchParams();
+    if (ct.includes("application/x-www-form-urlencoded")) {
+      form = new URLSearchParams(await request.text());
+    }
     const expected = env.VISITS_ADMIN_KEY;
+    const key = form.get("key") || submittedKey(request, url);
+    const action = form.get("action") || "";
+
     if (!expected || key !== expected) {
       return new Response(renderLogin("密钥不对"), {
         status: 401,
         headers: { "Content-Type": "text/html; charset=utf-8" }
       });
     }
+
+    if (action === "purge_noise") {
+      if (!env.DB) {
+        return new Response("D1 binding DB missing", { status: 500 });
+      }
+      await purgeNoise(env).catch(() => {});
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/admin/visits" }
+      });
+    }
+
     return new Response(null, {
       status: 302,
       headers: {
@@ -292,10 +300,13 @@ export default {
       return handleAdmin(request, env);
     }
 
-    if (shouldLog(path)) {
+    const response = await env.ASSETS.fetch(request);
+
+    // 只记真实页面，且页面真的打开成功（躲开扫站 404）
+    if (shouldLog(path) && response.ok) {
       ctx.waitUntil(logVisit(env, request, path));
     }
 
-    return env.ASSETS.fetch(request);
+    return response;
   }
 };
