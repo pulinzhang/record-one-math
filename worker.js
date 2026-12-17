@@ -876,7 +876,15 @@ async function handleAdmin(request, env) {
       listBlockedIps(env)
     ]);
 
-    const rows = visitResult.results || [];
+    const blockedSet = new Set(
+      (blockedRows || [])
+        .filter((r) => Number(r.enabled) === 1)
+        .map((r) => r.ip)
+        .filter(Boolean)
+    );
+    const rows = (visitResult.results || []).filter(
+      (r) => !blockedSet.has(r.ip)
+    );
     if (wantJson) {
       return Response.json({
         ok: true,
