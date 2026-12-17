@@ -181,6 +181,14 @@ function shouldCountForRateLimit(pathname) {
   return true;
 }
 
+/** 已知搜索引擎爬虫：不计入扫站限流，避免误杀 */
+function isSearchCrawler(request) {
+  const ua = request.headers.get("User-Agent") || "";
+  return /googlebot|bingbot|baiduspider|yandex|duckduckbot|slurp|applebot/i.test(
+    ua
+  );
+}
+
 function normalizePolicy(row) {
   const windowSeconds = Math.max(
     1,
@@ -288,8 +296,11 @@ function upsertBlockedIp(env, { ip, reason, source, hitCount, city, country }) {
  * 滑窗计数；超阈值则立刻写入内存黑名单，并返回需 waitUntil 的 D1 Promise。
  * @returns {{ blockedNow: boolean, persist: Promise<void>|null }}
  */
-function noteRateHit(env, ip, cf, pathname) {
+function noteRateHit(env, ip, cf, pathname, request) {
   if (!ip || !shouldCountForRateLimit(pathname)) {
+    return { blockedNow: false, persist: null };
+  }
+  if (request && isSearchCrawler(request)) {
     return { blockedNow: false, persist: null };
   }
   const policy = policyCache.policy || DEFAULT_POLICY;
@@ -942,7 +953,8 @@ export default {
       env,
       ip,
       request.cf || {},
-      path
+      path,
+      request
     );
     if (persist) ctx.waitUntil(persist);
     if (!isAdminPath && blockedNow) {
