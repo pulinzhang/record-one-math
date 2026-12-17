@@ -2,20 +2,35 @@
  * Workers + 静态资源入口：记 IP/城市到 D1，再交给 ASSETS。
  * 查看页：https://math.shpubing.com/admin/visits （输入密钥，不进 Cloudflare）
  * 白名单 + 200 + text/html；解码路径入库；扫站 IP 直接 403；同 IP+路径 60s 去重。
+ * 黑名单/策略存 D1（blocked_ips、block_policy）；默认 30s 内超 30 次自动拉黑。
  */
 
 const ADMIN_LIMIT = 100;
 const COOKIE_NAME = "visits_key";
 const DEDUP_MS = 60_000;
+const BLOCK_CACHE_TTL_MS = 10_000;
+const DEFAULT_POLICY = {
+  window_seconds: 30,
+  max_requests: 30,
+  auto_enabled: 1
+};
 
-/** 已知扫站 IP：进 Worker 即 403，不 fetch 静态资源 */
-const BLOCKED_IPS = new Set([
-  "103.218.240.222",
-  "152.32.135.105"
-]);
+/** 迁移前兜底；建表后以 D1 为准 */
+const SEED_BLOCKED_IPS = ["103.218.240.222", "152.32.135.105"];
 
 /** isolate 内短时去重：(ip, path) → 过期时间戳 */
 const recentLogs = new Map();
+
+/** isolate 缓存：黑名单 / 策略；滑窗计数 ip → 时间戳[] */
+const blockedCache = {
+  set: new Set(SEED_BLOCKED_IPS),
+  loadedAt: 0
+};
+const policyCache = {
+  policy: { ...DEFAULT_POLICY },
+  loadedAt: 0
+};
+const ipHitTimes = new Map();
 
 function normalizePath(pathname) {
   if (!pathname) return "";
@@ -146,6 +161,248 @@ function logVisit(env, request, path) {
     )
     .run()
     .catch(() => {});
+}
+
+function nowIso() {
+  return new Date().toISOString();
+}
+
+/** 静态资源不计入扫站频率（一页讲义可轻松 >30 个 js/css） */
+function isStaticAssetPath(pathname) {
+  return /\.(js|mjs|cjs|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|eot|wasm|json|txt|xml|mp[34]|webm|pdf)$/i.test(
+    pathname || ""
+  );
+}
+
+function shouldCountForRateLimit(pathname) {
+  const path = normalizePath(pathname) || pathname || "";
+  if (!path || path.startsWith("/admin")) return false;
+  if (isStaticAssetPath(path)) return false;
+  return true;
+}
+
+function normalizePolicy(row) {
+  const windowSeconds = Math.max(
+    1,
+    Math.min(3600, Number(row?.window_seconds) || DEFAULT_POLICY.window_seconds)
+  );
+  const maxRequests = Math.max(
+    1,
+    Math.min(10_000, Number(row?.max_requests) || DEFAULT_POLICY.max_requests)
+  );
+  const autoEnabled = Number(row?.auto_enabled) ? 1 : 0;
+  return {
+    window_seconds: windowSeconds,
+    max_requests: maxRequests,
+    auto_enabled: autoEnabled,
+    updated_at: row?.updated_at || ""
+  };
+}
+
+async function refreshPolicyCache(env, force = false) {
+  const now = Date.now();
+  if (!force && now - policyCache.loadedAt < BLOCK_CACHE_TTL_MS) {
+    return policyCache.policy;
+  }
+  if (!env.DB) {
+    policyCache.policy = { ...DEFAULT_POLICY };
+    policyCache.loadedAt = now;
+    return policyCache.policy;
+  }
+  try {
+    const row = await env.DB.prepare(
+      `SELECT window_seconds, max_requests, auto_enabled, updated_at
+       FROM block_policy WHERE id = 1`
+    ).first();
+    policyCache.policy = normalizePolicy(row || DEFAULT_POLICY);
+  } catch {
+    policyCache.policy = { ...DEFAULT_POLICY };
+  }
+  policyCache.loadedAt = now;
+  return policyCache.policy;
+}
+
+async function refreshBlockedCache(env, force = false) {
+  const now = Date.now();
+  if (!force && now - blockedCache.loadedAt < BLOCK_CACHE_TTL_MS) {
+    return blockedCache.set;
+  }
+  if (!env.DB) {
+    blockedCache.set = new Set(SEED_BLOCKED_IPS);
+    blockedCache.loadedAt = now;
+    return blockedCache.set;
+  }
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT ip FROM blocked_ips WHERE enabled = 1`
+    ).all();
+    // 表已存在则以 D1 为准（含解除）；SEED 仅在查表失败时兜底
+    blockedCache.set = new Set(
+      (results || []).map((r) => r.ip).filter(Boolean)
+    );
+  } catch {
+    blockedCache.set = new Set(SEED_BLOCKED_IPS);
+  }
+  blockedCache.loadedAt = now;
+  return blockedCache.set;
+}
+
+async function ensureBlockCaches(env) {
+  await Promise.all([
+    refreshPolicyCache(env),
+    refreshBlockedCache(env)
+  ]);
+}
+
+function upsertBlockedIp(env, { ip, reason, source, hitCount, city, country }) {
+  if (!env.DB || !ip) return Promise.resolve();
+  const at = nowIso();
+  return env.DB.prepare(
+    `INSERT INTO blocked_ips
+      (ip, reason, source, hit_count, city, country, created_at, updated_at, enabled)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+     ON CONFLICT(ip) DO UPDATE SET
+       reason = excluded.reason,
+       source = excluded.source,
+       hit_count = excluded.hit_count,
+       city = CASE WHEN excluded.city != '' THEN excluded.city ELSE blocked_ips.city END,
+       country = CASE WHEN excluded.country != '' THEN excluded.country ELSE blocked_ips.country END,
+       updated_at = excluded.updated_at,
+       enabled = 1`
+  )
+    .bind(
+      ip,
+      reason || "",
+      source || "manual",
+      hitCount ?? null,
+      city || "",
+      country || "",
+      at,
+      at
+    )
+    .run()
+    .catch(() => {});
+}
+
+/**
+ * 滑窗计数；超阈值则立刻写入内存黑名单，并返回需 waitUntil 的 D1 Promise。
+ * @returns {{ blockedNow: boolean, persist: Promise<void>|null }}
+ */
+function noteRateHit(env, ip, cf, pathname) {
+  if (!ip || !shouldCountForRateLimit(pathname)) {
+    return { blockedNow: false, persist: null };
+  }
+  const policy = policyCache.policy || DEFAULT_POLICY;
+  if (!policy.auto_enabled) {
+    return { blockedNow: false, persist: null };
+  }
+  if (blockedCache.set.has(ip)) {
+    return { blockedNow: true, persist: null };
+  }
+
+  const now = Date.now();
+  const windowMs = policy.window_seconds * 1000;
+  let hits = ipHitTimes.get(ip) || [];
+  hits = hits.filter((t) => t > now - windowMs);
+  hits.push(now);
+  ipHitTimes.set(ip, hits);
+
+  if (ipHitTimes.size > 5000) {
+    for (const [k, arr] of ipHitTimes) {
+      const kept = arr.filter((t) => t > now - windowMs);
+      if (!kept.length) ipHitTimes.delete(k);
+      else ipHitTimes.set(k, kept);
+    }
+  }
+
+  if (hits.length <= policy.max_requests) {
+    return { blockedNow: false, persist: null };
+  }
+
+  blockedCache.set.add(ip);
+  const reason = `${policy.window_seconds}s 内 ${hits.length} 次访问（阈值 ${policy.max_requests}）`;
+  const persist = upsertBlockedIp(env, {
+    ip,
+    reason,
+    source: "auto",
+    hitCount: hits.length,
+    city: cf?.city || "",
+    country: cf?.country || ""
+  });
+  return { blockedNow: true, persist };
+}
+
+async function listBlockedIps(env) {
+  if (!env.DB) return [];
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT ip, reason, source, hit_count, city, country, created_at, updated_at, enabled
+       FROM blocked_ips
+       ORDER BY updated_at DESC
+       LIMIT 200`
+    ).all();
+    return results || [];
+  } catch {
+    return [];
+  }
+}
+
+async function updateBlockPolicy(env, form) {
+  const policy = normalizePolicy({
+    window_seconds: form.get("window_seconds"),
+    max_requests: form.get("max_requests"),
+    auto_enabled: form.get("auto_enabled") === "1" ? 1 : 0
+  });
+  const at = nowIso();
+  await env.DB.prepare(
+    `INSERT INTO block_policy (id, window_seconds, max_requests, auto_enabled, updated_at)
+     VALUES (1, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET
+       window_seconds = excluded.window_seconds,
+       max_requests = excluded.max_requests,
+       auto_enabled = excluded.auto_enabled,
+       updated_at = excluded.updated_at`
+  )
+    .bind(
+      policy.window_seconds,
+      policy.max_requests,
+      policy.auto_enabled,
+      at
+    )
+    .run();
+  policyCache.policy = { ...policy, updated_at: at };
+  policyCache.loadedAt = Date.now();
+  return policy;
+}
+
+async function setBlockedEnabled(env, ip, enabled) {
+  const at = nowIso();
+  await env.DB.prepare(
+    `UPDATE blocked_ips SET enabled = ?, updated_at = ? WHERE ip = ?`
+  )
+    .bind(enabled ? 1 : 0, at, ip)
+    .run();
+  if (enabled) blockedCache.set.add(ip);
+  else blockedCache.set.delete(ip);
+  blockedCache.loadedAt = Date.now();
+}
+
+async function manualBlockIp(env, form) {
+  const ip = String(form.get("ip") || "").trim();
+  if (!/^[0-9a-fA-F:.]+$/.test(ip) || ip.length > 45) {
+    throw new Error("IP 格式不对");
+  }
+  const reason = String(form.get("reason") || "手动拉黑").trim().slice(0, 200);
+  await upsertBlockedIp(env, {
+    ip,
+    reason: reason || "手动拉黑",
+    source: "manual",
+    hitCount: null,
+    city: "",
+    country: ""
+  });
+  blockedCache.set.add(ip);
+  blockedCache.loadedAt = Date.now();
 }
 
 function parseCookies(header) {
@@ -348,8 +605,9 @@ function buildVisitQuery(filters) {
   return { sql, binds };
 }
 
-function renderHtml(rows, filters) {
+function renderHtml(rows, filters, policy, blockedRows) {
   const f = filters || {};
+  const p = policy || DEFAULT_POLICY;
   const tr = rows
     .map(
       (r) => `<tr>
@@ -363,6 +621,28 @@ function renderHtml(rows, filters) {
     )
     .join("\n");
 
+  const blockedTr = (blockedRows || [])
+    .map((r) => {
+      const on = Number(r.enabled) === 1;
+      return `<tr class="${on ? "" : "off"}">
+      <td>${escapeHtml(r.ip)}</td>
+      <td>${escapeHtml(r.source)}</td>
+      <td>${escapeHtml(r.reason)}</td>
+      <td>${r.hit_count == null ? "—" : escapeHtml(r.hit_count)}</td>
+      <td>${escapeHtml(r.city || "")} ${escapeHtml(r.country || "")}</td>
+      <td>${escapeHtml(formatBeijingTime(r.updated_at))}</td>
+      <td>${on ? "生效" : "已解除"}</td>
+      <td>
+        <form method="post" action="/admin/visits" style="display:inline">
+          <input type="hidden" name="action" value="${on ? "unblock_ip" : "reblock_ip"}">
+          <input type="hidden" name="ip" value="${escapeHtml(r.ip)}">
+          <button type="submit">${on ? "解除" : "重新拉黑"}</button>
+        </form>
+      </td>
+    </tr>`;
+    })
+    .join("\n");
+
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -372,24 +652,73 @@ function renderHtml(rows, filters) {
   <style>
     body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1a1a1a; }
     h1 { font-size: 1.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.6rem; }
     table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
     th, td { border: 1px solid #ccc; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; word-break: break-all; }
     th { background: #1e3a5f; color: #fff; }
     tr:nth-child(even) { background: #f6f8fa; }
+    tr.off { opacity: 0.55; }
     .meta { color: #555; margin-bottom: 1rem; }
     a.out { color: #555; font-size: 0.875rem; }
     button { padding: 0.45rem 0.8rem; cursor: pointer; }
-    .filters { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
-    .filters label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
-    .filters input { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
+    .filters, .panel { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
+    .filters label, .panel label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
+    .filters input, .panel input[type="search"], .panel input[type="number"], .panel input[type="text"] { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
     .filters input[type="datetime-local"] { min-width: 12.5rem; }
-    .filters .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .filters .actions, .panel .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .panel .check { flex-direction: row; align-items: center; gap: 0.4rem; margin-bottom: 0.15rem; }
+    .hint { color: #555; font-size: 0.8rem; margin: -0.4rem 0 1rem; }
     .purge { margin-bottom: 1rem; }
   </style>
 </head>
 <body>
   <h1>访问日志</h1>
   <p class="meta">显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · 默认近一个月 · <a class="out" href="/admin/visits?logout=1">退出</a></p>
+
+  <h2>拉黑策略</h2>
+  <p class="hint">非静态资源路径计入；同 IP 在窗口内超过阈值则立即 403 并写入 D1。静态 js/css/图等不计。</p>
+  <form class="panel" method="post" action="/admin/visits">
+    <input type="hidden" name="action" value="update_policy">
+    <label>窗口（秒）
+      <input name="window_seconds" type="number" min="1" max="3600" value="${escapeHtml(p.window_seconds)}">
+    </label>
+    <label>阈值（次）
+      <input name="max_requests" type="number" min="1" max="10000" value="${escapeHtml(p.max_requests)}">
+    </label>
+    <label class="check">
+      <input name="auto_enabled" type="checkbox" value="1"${p.auto_enabled ? " checked" : ""}>
+      开启自动拉黑
+    </label>
+    <div class="actions">
+      <button type="submit">保存策略</button>
+    </div>
+  </form>
+
+  <h2>黑名单</h2>
+  <form class="panel" method="post" action="/admin/visits">
+    <input type="hidden" name="action" value="block_ip">
+    <label>IP
+      <input name="ip" type="text" required placeholder="如 1.2.3.4" autocomplete="off">
+    </label>
+    <label>原因
+      <input name="reason" type="text" placeholder="手动拉黑" maxlength="200">
+    </label>
+    <div class="actions">
+      <button type="submit">手动拉黑</button>
+    </div>
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th>IP</th><th>来源</th><th>原因</th><th>次数</th><th>地区</th><th>更新（北京）</th><th>状态</th><th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${blockedTr || "<tr><td colspan=\"8\">暂无黑名单（请先执行 d1-block.sql）</td></tr>"}
+    </tbody>
+  </table>
+
+  <h2>访问记录</h2>
   <form class="filters" method="get" action="/admin/visits">
     <label>页面
       <input name="page" type="search" value="${escapeHtml(f.page || "")}" placeholder="如 讲义、等体积">
@@ -485,24 +814,31 @@ async function handleAdmin(request, env) {
       });
     }
 
-    if (action === "purge_noise") {
-      if (!env.DB) {
-        return new Response("D1 binding DB missing", { status: 500 });
-      }
-      await purgeNoise(env).catch(() => {});
-      return new Response(null, {
-        status: 302,
-        headers: { Location: "/admin/visits" }
-      });
+    if (!env.DB && action) {
+      return new Response("D1 binding DB missing", { status: 500 });
     }
 
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: "/admin/visits",
-        "Set-Cookie": cookieHeader(key)
+    try {
+      if (action === "purge_noise") {
+        await purgeNoise(env).catch(() => {});
+      } else if (action === "update_policy") {
+        await updateBlockPolicy(env, form);
+      } else if (action === "block_ip") {
+        await manualBlockIp(env, form);
+      } else if (action === "unblock_ip") {
+        const ip = String(form.get("ip") || "").trim();
+        if (ip) await setBlockedEnabled(env, ip, false);
+      } else if (action === "reblock_ip") {
+        const ip = String(form.get("ip") || "").trim();
+        if (ip) await setBlockedEnabled(env, ip, true);
       }
-    });
+    } catch (err) {
+      return new Response(String(err?.message || err), { status: 400 });
+    }
+
+    const headers = { Location: "/admin/visits" };
+    if (!action) headers["Set-Cookie"] = cookieHeader(key);
+    return new Response(null, { status: 302, headers });
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -534,11 +870,21 @@ async function handleAdmin(request, env) {
 
   try {
     const { sql, binds } = buildVisitQuery(filters);
-    const { results } = await env.DB.prepare(sql).bind(...binds).all();
+    const [visitResult, policy, blockedRows] = await Promise.all([
+      env.DB.prepare(sql).bind(...binds).all(),
+      refreshPolicyCache(env, true),
+      listBlockedIps(env)
+    ]);
 
-    const rows = results || [];
+    const rows = visitResult.results || [];
     if (wantJson) {
-      return Response.json({ ok: true, filters, rows });
+      return Response.json({
+        ok: true,
+        filters,
+        policy,
+        blocked: blockedRows,
+        rows
+      });
     }
 
     const headers = { "Content-Type": "text/html; charset=utf-8" };
@@ -547,7 +893,9 @@ async function handleAdmin(request, env) {
       headers["Set-Cookie"] = cookieHeader(qKey);
     }
 
-    return new Response(renderHtml(rows, filters), { headers });
+    return new Response(renderHtml(rows, filters, policy, blockedRows), {
+      headers
+    });
   } catch (err) {
     return new Response(String(err?.message || err), { status: 500 });
   }
@@ -556,14 +904,31 @@ async function handleAdmin(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const ip = request.headers.get("CF-Connecting-IP") || "";
-    if (BLOCKED_IPS.has(ip)) {
-      return new Response("Forbidden", { status: 403 });
-    }
-
     const url = new URL(request.url);
     const path = url.pathname;
 
-    if (path === "/admin/visits" || path === "/admin/visits/") {
+    await ensureBlockCaches(env);
+
+    const isAdminPath =
+      path === "/admin/visits" || path === "/admin/visits/";
+
+    // 管理页放行，避免误拉黑后无法自救
+    if (!isAdminPath && blockedCache.set.has(ip)) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
+    const { blockedNow, persist } = noteRateHit(
+      env,
+      ip,
+      request.cf || {},
+      path
+    );
+    if (persist) ctx.waitUntil(persist);
+    if (!isAdminPath && blockedNow) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
+    if (isAdminPath) {
       return handleAdmin(request, env);
     }
 
