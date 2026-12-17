@@ -1,7 +1,7 @@
 /**
  * Workers + 静态资源入口：记 IP/城市到 D1，再交给 ASSETS。
  * 查看页：https://math.shpubing.com/admin/visits （输入密钥，不进 Cloudflare）
- * 白名单 + 200 + text/html；解码路径入库；扫站 IP 直接 403；同 IP+路径 60s 去重。
+ * 白名单 + 200 + text/html；解码路径入库；浏览器刷新不记；扫站 IP 直接 403；同 IP+路径 60s 去重。
  * 黑名单/策略存 D1（blocked_ips、block_policy）；默认 30s 内超 30 次自动拉黑。
  */
 
@@ -141,8 +141,22 @@ function shouldSkipDedup(ip, path) {
   return false;
 }
 
+/** 浏览器刷新：F5 / Ctrl+R 会带 Cache-Control: max-age=0；强制刷新常带 no-cache / Pragma */
+function isBrowserRefresh(request) {
+  const cacheControl = (request.headers.get("Cache-Control") || "").toLowerCase();
+  if (
+    cacheControl.includes("max-age=0") ||
+    cacheControl.includes("no-cache")
+  ) {
+    return true;
+  }
+  const pragma = (request.headers.get("Pragma") || "").toLowerCase();
+  return pragma.includes("no-cache");
+}
+
 function logVisit(env, request, path) {
   if (!env.DB) return Promise.resolve();
+  if (isBrowserRefresh(request)) return Promise.resolve();
   const ip = request.headers.get("CF-Connecting-IP") || "";
   if (shouldSkipDedup(ip, path)) return Promise.resolve();
   const cf = request.cf || {};
