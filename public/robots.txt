@@ -1,4 +1,35 @@
 User-agent: *
 Allow: /
 
+# 主流搜索引擎：明确允许抓取（覆盖托管段里对个别搜索 UA 的 Disallow）
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-render
+Allow: /
+
+User-agent: Sogou
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
 Sitemap: https://math.shpubing.com/sitemap.xml
