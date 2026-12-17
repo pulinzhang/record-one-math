@@ -629,9 +629,22 @@ function buildVisitQuery(filters) {
   return { sql, binds };
 }
 
-function renderHtml(rows, filters, policy, blockedRows) {
+function normalizeAdminTab(raw) {
+  const t = String(raw || "").trim();
+  if (t === "policy" || t === "blocked") return t;
+  return "visits";
+}
+
+function adminTabHref(tab) {
+  if (tab === "policy") return "/admin/visits?tab=policy";
+  if (tab === "blocked") return "/admin/visits?tab=blocked";
+  return "/admin/visits?tab=visits";
+}
+
+function renderHtml(rows, filters, policy, blockedRows, tab) {
   const f = filters || {};
   const p = policy || DEFAULT_POLICY;
+  const active = normalizeAdminTab(tab);
   const tr = rows
     .map(
       (r) => `<tr>
@@ -659,6 +672,7 @@ function renderHtml(rows, filters, policy, blockedRows) {
       <td>
         <form method="post" action="/admin/visits" style="display:inline">
           <input type="hidden" name="action" value="${on ? "unblock_ip" : "reblock_ip"}">
+          <input type="hidden" name="tab" value="blocked">
           <input type="hidden" name="ip" value="${escapeHtml(r.ip)}">
           <button type="submit">${on ? "解除" : "重新拉黑"}</button>
         </form>
@@ -667,42 +681,27 @@ function renderHtml(rows, filters, policy, blockedRows) {
     })
     .join("\n");
 
-  return `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>访问日志</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1a1a1a; }
-    h1 { font-size: 1.25rem; }
-    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.6rem; }
-    table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
-    th, td { border: 1px solid #ccc; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; word-break: break-all; }
-    th { background: #1e3a5f; color: #fff; }
-    tr:nth-child(even) { background: #f6f8fa; }
-    tr.off { opacity: 0.55; }
-    .meta { color: #555; margin-bottom: 1rem; }
-    a.out { color: #555; font-size: 0.875rem; }
-    button { padding: 0.45rem 0.8rem; cursor: pointer; }
-    .filters, .panel { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
-    .filters label, .panel label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
-    .filters input, .panel input[type="search"], .panel input[type="number"], .panel input[type="text"] { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
-    .filters input[type="datetime-local"] { min-width: 12.5rem; }
-    .filters .actions, .panel .actions { display: flex; gap: 0.5rem; align-items: center; }
-    .panel .check { flex-direction: row; align-items: center; gap: 0.4rem; margin-bottom: 0.15rem; }
-    .hint { color: #555; font-size: 0.8rem; margin: -0.4rem 0 1rem; }
-    .purge { margin-bottom: 1rem; }
-  </style>
-</head>
-<body>
-  <h1>访问日志</h1>
-  <p class="meta">显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · 默认近一个月 · <a class="out" href="/admin/visits?logout=1">退出</a></p>
+  const title =
+    active === "policy"
+      ? "拉黑策略"
+      : active === "blocked"
+        ? "黑名单"
+        : "访问记录";
 
-  <h2>拉黑策略</h2>
+  const meta =
+    active === "visits"
+      ? `显示 ${rows.length} 条（最多 ${ADMIN_LIMIT}） · 默认近一个月 · <a class="out" href="/admin/visits?logout=1">退出</a>`
+      : active === "policy"
+        ? `当前 ${escapeHtml(p.window_seconds)} 秒 / ${escapeHtml(p.max_requests)} 次 · 自动拉黑 ${p.auto_enabled ? "开" : "关"} · <a class="out" href="/admin/visits?logout=1">退出</a>`
+        : `共 ${(blockedRows || []).length} 条 · <a class="out" href="/admin/visits?logout=1">退出</a>`;
+
+  let panel = "";
+  if (active === "policy") {
+    panel = `
   <p class="hint">非静态资源路径计入；同 IP 在窗口内超过阈值则立即 403 并写入 D1。静态 js/css/图等不计。</p>
   <form class="panel" method="post" action="/admin/visits">
     <input type="hidden" name="action" value="update_policy">
+    <input type="hidden" name="tab" value="policy">
     <label>窗口（秒）
       <input name="window_seconds" type="number" min="1" max="3600" value="${escapeHtml(p.window_seconds)}">
     </label>
@@ -716,11 +715,12 @@ function renderHtml(rows, filters, policy, blockedRows) {
     <div class="actions">
       <button type="submit">保存策略</button>
     </div>
-  </form>
-
-  <h2>黑名单</h2>
+  </form>`;
+  } else if (active === "blocked") {
+    panel = `
   <form class="panel" method="post" action="/admin/visits">
     <input type="hidden" name="action" value="block_ip">
+    <input type="hidden" name="tab" value="blocked">
     <label>IP
       <input name="ip" type="text" required placeholder="如 1.2.3.4" autocomplete="off">
     </label>
@@ -740,10 +740,11 @@ function renderHtml(rows, filters, policy, blockedRows) {
     <tbody>
       ${blockedTr || "<tr><td colspan=\"8\">暂无黑名单（请先执行 d1-block.sql）</td></tr>"}
     </tbody>
-  </table>
-
-  <h2>访问记录</h2>
+  </table>`;
+  } else {
+    panel = `
   <form class="filters" method="get" action="/admin/visits">
+    <input type="hidden" name="tab" value="visits">
     <label>页面
       <input name="page" type="search" value="${escapeHtml(f.page || "")}" placeholder="如 讲义、等体积">
     </label>
@@ -764,11 +765,12 @@ function renderHtml(rows, filters, policy, blockedRows) {
     </label>
     <div class="actions">
       <button type="submit">筛选</button>
-      <a class="out" href="/admin/visits">近一个月</a>
+      <a class="out" href="/admin/visits?tab=visits">近一个月</a>
     </div>
   </form>
   <form class="purge" method="post" action="/admin/visits">
     <input type="hidden" name="action" value="purge_noise">
+    <input type="hidden" name="tab" value="visits">
     <button type="submit">清理扫站垃圾（只留首页/讲义/方法/练习）</button>
   </form>
   <table>
@@ -780,7 +782,48 @@ function renderHtml(rows, filters, policy, blockedRows) {
     <tbody>
       ${tr || "<tr><td colspan=\"6\">没有符合条件的记录</td></tr>"}
     </tbody>
-  </table>
+  </table>`;
+  }
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)} · 管理</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1a1a1a; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; word-break: break-all; }
+    th { background: #1e3a5f; color: #fff; }
+    tr:nth-child(even) { background: #f6f8fa; }
+    tr.off { opacity: 0.55; }
+    .meta { color: #555; margin-bottom: 1rem; }
+    a.out { color: #555; font-size: 0.875rem; }
+    button { padding: 0.45rem 0.8rem; cursor: pointer; }
+    .tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; margin: 0 0 1rem; border-bottom: 1px solid #dbe2ea; padding-bottom: 0.55rem; }
+    .tabs a { display: inline-block; padding: 0.45rem 0.85rem; border-radius: 6px 6px 0 0; text-decoration: none; color: #334; background: #eef2f6; border: 1px solid transparent; }
+    .tabs a.on { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+    .filters, .panel { display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem; align-items: end; margin: 0 0 1rem; padding: 0.85rem; background: #f6f8fa; border: 1px solid #dbe2ea; border-radius: 8px; }
+    .filters label, .panel label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #445; }
+    .filters input, .panel input[type="search"], .panel input[type="number"], .panel input[type="text"] { min-width: 8rem; padding: 0.35rem 0.5rem; font-size: 0.875rem; }
+    .filters input[type="datetime-local"] { min-width: 12.5rem; }
+    .filters .actions, .panel .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .panel .check { flex-direction: row; align-items: center; gap: 0.4rem; margin-bottom: 0.15rem; }
+    .hint { color: #555; font-size: 0.8rem; margin: 0 0 1rem; }
+    .purge { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <nav class="tabs" aria-label="管理页签">
+    <a href="${adminTabHref("visits")}" class="${active === "visits" ? "on" : ""}">访问记录</a>
+    <a href="${adminTabHref("policy")}" class="${active === "policy" ? "on" : ""}">拉黑策略</a>
+    <a href="${adminTabHref("blocked")}" class="${active === "blocked" ? "on" : ""}">黑名单</a>
+  </nav>
+  <p class="meta">${meta}</p>
+  ${panel}
 </body>
 </html>`;
 }
@@ -842,25 +885,33 @@ async function handleAdmin(request, env) {
       return new Response("D1 binding DB missing", { status: 500 });
     }
 
+    let redirectTab = "visits";
     try {
       if (action === "purge_noise") {
         await purgeNoise(env).catch(() => {});
+        redirectTab = "visits";
       } else if (action === "update_policy") {
         await updateBlockPolicy(env, form);
+        redirectTab = "policy";
       } else if (action === "block_ip") {
         await manualBlockIp(env, form);
+        redirectTab = "blocked";
       } else if (action === "unblock_ip") {
         const ip = String(form.get("ip") || "").trim();
         if (ip) await setBlockedEnabled(env, ip, false);
+        redirectTab = "blocked";
       } else if (action === "reblock_ip") {
         const ip = String(form.get("ip") || "").trim();
         if (ip) await setBlockedEnabled(env, ip, true);
+        redirectTab = "blocked";
       }
+      const formTab = normalizeAdminTab(form.get("tab"));
+      if (form.get("tab")) redirectTab = formTab;
     } catch (err) {
       return new Response(String(err?.message || err), { status: 400 });
     }
 
-    const headers = { Location: "/admin/visits" };
+    const headers = { Location: adminTabHref(redirectTab) };
     if (!action) headers["Set-Cookie"] = cookieHeader(key);
     return new Response(null, { status: 302, headers });
   }
@@ -891,6 +942,7 @@ async function handleAdmin(request, env) {
     url.searchParams.get("format") === "json" ||
     (request.headers.get("Accept") || "").includes("application/json");
   const filters = readFilters(url);
+  const tab = normalizeAdminTab(url.searchParams.get("tab"));
 
   try {
     const { sql, binds } = buildVisitQuery(filters);
@@ -912,6 +964,7 @@ async function handleAdmin(request, env) {
     if (wantJson) {
       return Response.json({
         ok: true,
+        tab,
         filters,
         policy,
         blocked: blockedRows,
@@ -925,9 +978,10 @@ async function handleAdmin(request, env) {
       headers["Set-Cookie"] = cookieHeader(qKey);
     }
 
-    return new Response(renderHtml(rows, filters, policy, blockedRows), {
-      headers
-    });
+    return new Response(
+      renderHtml(rows, filters, policy, blockedRows, tab),
+      { headers }
+    );
   } catch (err) {
     return new Response(String(err?.message || err), { status: 500 });
   }
