@@ -511,6 +511,18 @@ function likeContains(s) {
   return `%${String(s).replace(/[%_\\]/g, "")}%`;
 }
 
+/** Date → 北京日历日 YYYY-MM-DD */
+function formatBeijingYmd(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type)?.value || "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
 /** Date → datetime-local 用的北京时间字符串 YYYY-MM-DDTHH:mm */
 function formatBeijingDateTimeLocal(date) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -527,21 +539,22 @@ function formatBeijingDateTimeLocal(date) {
   return `${get("year")}-${get("month")}-${get("day")}T${hour}:${get("minute")}`;
 }
 
-/** 默认：当前起近一个月（北京时间填进表单） */
+/** 默认：近一个月至今天 23:59（北京时间；查询按 23:59:59） */
 function defaultTimeRange() {
   const end = new Date();
   const start = new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
   return {
     from: formatBeijingDateTimeLocal(start),
-    to: formatBeijingDateTimeLocal(end)
+    to: `${formatBeijingYmd(end)}T23:59`
   };
 }
 
-/** 把北京时间的 datetime-local 转成 Date */
-function parseBeijingDateTimeLocal(s) {
+/** 把北京时间的 datetime-local 转成 Date；结束时刻缺秒时用 :59 */
+function parseBeijingDateTimeLocal(s, { endOfMinute = false } = {}) {
   const raw = String(s || "").trim();
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)) return null;
-  const normalized = raw.length === 16 ? `${raw}:00` : raw.slice(0, 19);
+  const sec = endOfMinute ? "59" : "00";
+  const normalized = raw.length === 16 ? `${raw}:${sec}` : raw.slice(0, 19);
   const d = new Date(`${normalized}+08:00`);
   if (Number.isNaN(d.getTime())) return null;
   return d;
@@ -587,7 +600,7 @@ function buildVisitQuery(filters) {
     binds.push(likeContains(filters.country));
   }
   const fromAt = parseBeijingDateTimeLocal(filters.from);
-  const toAt = parseBeijingDateTimeLocal(filters.to);
+  const toAt = parseBeijingDateTimeLocal(filters.to, { endOfMinute: true });
   if (fromAt) {
     where.push("visited_at >= ?");
     binds.push(fromAt.toISOString());
